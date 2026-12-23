@@ -1,0 +1,128 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ingest github > renders cap from only a fixture 1`] = `
+"# GitHub ingest · preview
+
+Mode: dry_run · Inventory: fixture
+
+## Kept the warning on empty results
+
+**Choice** — We kept the warning on empty results
+
+**Reason** — project filters can hide every capped search result.
+
+**Scope** — src/search.ts
+
+**Evidence**
+
+- [pr:42](https://github.com/example-labs/fictional-search/pull/42) — “We kept the warning on empty results because project filters can hide every capped search result.”
+
+Selected because the merged change and cited text document a choice and its rationale. Check the interpretation against the source.
+
+[example-labs/fictional-search #42](https://github.com/example-labs/fictional-search/pull/42) · Merge 4242424242424242424242424242424242424242
+
+Merged 2026-01-05T12:00:00Z · Observed 2026-01-06T12:00:00Z
+
+Source key: ghpr:v1:90000000000000001:42
+
+Revision: sha256:b7da299ac7c253cba01e4fa1b1a9aade289f3fcce8e6d707f8c56d6379784b68
+
+Extractor: rules rules-v1
+
+Next: Review the excerpts and scope before requesting a live proposal."
+`;
+
+exports[`ingest github > renders cap from only a fixture 2`] = `
+{
+  "candidate": {
+    "appliesTo": [
+      "src/search.ts",
+    ],
+    "choice": "We kept the warning on empty results",
+    "citations": [
+      {
+        "evidenceId": "pr:42",
+        "excerpt": "We kept the warning on empty results because project filters can hide every capped search result.",
+        "url": "https://github.com/example-labs/fictional-search/pull/42",
+      },
+    ],
+    "key": "ghpr:v1:90000000000000001:42",
+    "reason": "project filters can hide every capped search result.",
+    "title": "Kept the warning on empty results",
+  },
+  "engine": {
+    "model": null,
+    "name": "rules",
+    "revision": "rules-v1",
+  },
+  "inventory": "fixture",
+  "matches": [],
+  "memoryId": null,
+  "memoryUrl": null,
+  "mode": "dry_run",
+  "outcome": "preview",
+  "reasons": [],
+  "source": {
+    "contentHash": "b7da299ac7c253cba01e4fa1b1a9aade289f3fcce8e6d707f8c56d6379784b68",
+    "mergeSha": "4242424242424242424242424242424242424242",
+    "mergedAt": "2026-01-05T12:00:00Z",
+    "observedAt": "2026-01-06T12:00:00Z",
+    "paths": [
+      "src/search.ts",
+    ],
+    "pr": 42,
+    "repo": "example-labs/fictional-search",
+    "repoId": "90000000000000001",
+    "url": "https://github.com/example-labs/fictional-search/pull/42",
+  },
+  "version": 1,
+  "warnings": [],
+}
+`;
+
+exports[`ingest github > renders routine from only a fixture 1`] = `
+"# GitHub ingest · skipped
+
+Mode: dry_run · Inventory: fixture
+
+[example-labs/fictional-search #43](https://github.com/example-labs/fictional-search/pull/43) · ghpr:v1:90000000000000001:43
+
+Reason: no_decision
+
+Next: Leave the vault unchanged. Select a PR with a supported decision and reason."
+`;
+
+exports[`ingest github > renders routine from only a fixture 2`] = `
+{
+  "candidate": null,
+  "engine": {
+    "model": null,
+    "name": "rules",
+    "revision": "rules-v1",
+  },
+  "inventory": "fixture",
+  "matches": [],
+  "memoryId": null,
+  "memoryUrl": null,
+  "mode": "dry_run",
+  "outcome": "skipped",
+  "reasons": [
+    "no_decision",
+  ],
+  "source": {
+    "contentHash": "a8bc301b7f8dab097c7d0e6b8c29ede84919aa1a5311e94623300f38a2eb0582",
+    "mergeSha": "4343434343434343434343434343434343434343",
+    "mergedAt": "2026-01-05T12:00:00Z",
+    "observedAt": "2026-01-06T12:00:00Z",
+    "paths": [
+      "README.md",
+    ],
+    "pr": 43,
+    "repo": "example-labs/fictional-search",
+    "repoId": "90000000000000001",
+    "url": "https://github.com/example-labs/fictional-search/pull/43",
+  },
+  "version": 1,
+  "warnings": [],
+}
+`;

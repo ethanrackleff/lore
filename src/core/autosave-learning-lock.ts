@@ -65,12 +65,12 @@ function lockAcquireMaxAttempts(): number {
   return lockAcquireMaxAttemptsForTests ?? LOCK_ACQUIRE_MAX_ATTEMPTS
 }
 
-function lockPath(lockKey: string): string {
-  return join(lockDir(), `${lockDigest(lockKey)}.lock.d`)
+function lockPath(lockKey: string, directory = lockDir()): string {
+  return join(directory, `${lockDigest(lockKey)}.lock.d`)
 }
 
-function legacyLockPath(lockKey: string): string {
-  return join(lockDir(), `${lockDigest(lockKey)}.lock`)
+function legacyLockPath(lockKey: string, directory: string): string {
+  return join(directory, `${lockDigest(lockKey)}.lock`)
 }
 
 function contenderPath(path: string, pid: number, token: string): string {
@@ -196,9 +196,9 @@ function refreshLock(path: string, record: LockRecord): void {
   }
 }
 
-async function acquireLock(lockKey: string): Promise<HeldLock> {
-  const path = lockPath(lockKey)
-  const oldPath = legacyLockPath(lockKey)
+async function acquireLock(lockKey: string, directory: string): Promise<HeldLock> {
+  const path = lockPath(lockKey, directory)
+  const oldPath = legacyLockPath(lockKey, directory)
   mkdirSync(path, { recursive: true })
   const token = randomUUID()
   const pid = process.pid
@@ -266,7 +266,15 @@ export async function withAutosaveLearningLock<T>(
 ): Promise<T> {
   if (!lockKey) return fn()
 
-  const lock = await acquireLock(lockKey)
+  return withLocalLock(lockDir(), lockKey, fn)
+}
+
+export async function withLocalLock<T>(
+  directory: string,
+  lockKey: string,
+  fn: () => Promise<T>
+): Promise<T> {
+  const lock = await acquireLock(lockKey, directory)
   const heartbeat = setInterval(
     () => refreshLock(lock.path, lock.record),
     LOCK_HEARTBEAT_MS

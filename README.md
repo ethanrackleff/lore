@@ -16,6 +16,10 @@ Facts. The same domain services power three surfaces: an MCP server for
 AI assistants, a CLI for humans, and hook commands that wire automatic
 context loading and session saving into supported hosts.
 
+## Engineering memory in this fork
+
+Build this checkout with Node 22 and run `node dist/cli.js ingest github --fixture tests/fixtures/ingest/cap.json` to preview a cited engineering lesson offline. The [ingest guide](docs/ingest.md) covers public pull requests, local extraction and inbox review. The published package below describes upstream Lore.
+
 ## Quick Start
 
 ### 1. Install Lore

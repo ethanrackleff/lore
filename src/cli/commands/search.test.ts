@@ -261,6 +261,20 @@ describe("searchCommand", () => {
     )
   })
 
+  it("keeps uncapped empty results free of a partial-results warning", async () => {
+    vi.mocked(initServices).mockResolvedValue({
+      projects: { findByName: vi.fn() },
+      context: { project: null },
+      memories: {
+        searchWithMeta: vi.fn().mockResolvedValue({ memories: [], capped: false }),
+      },
+    } as never)
+    await searchCommand.parseAsync(["ordinary"], { from: "user" })
+    const output = logSpy.mock.calls.flat().join("\n")
+    expect(output).toContain('No memories found for: "ordinary"')
+    expect(output).not.toContain("Search reached a candidate-window cap")
+  })
+
   it("surfaces capped empty results in human output", async () => {
     const search = vi.fn()
     const searchWithMeta = vi.fn().mockResolvedValue({

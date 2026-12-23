@@ -43,6 +43,7 @@ in [`../../docs/cli.md`](../../docs/cli.md) must stay in sync.
 | [`commands/decision.ts`](commands/decision.ts)     | `lore decision create`                                        |
 | [`commands/ask.ts`](commands/ask.ts)               | `lore ask <entity>`                                           |
 | [`commands/mine.ts`](commands/mine.ts)             | `lore mine [path]`                                            |
+| [`commands/ingest.ts`](commands/ingest.ts)         | `lore ingest github`                                          |
 | [`commands/inbox.ts`](commands/inbox.ts)           | `lore inbox list/approve/reject/archive`                      |
 | [`commands/pinned.ts`](commands/pinned.ts)         | `lore pinned list`                                            |
 | [`commands/status.ts`](commands/status.ts)         | `lore status`                                                 |

@@ -402,6 +402,12 @@ export class MemoryCreate {
           insert_content: { content: decoded.content },
         })
       } catch (bodyWriteError) {
+        if (input.preserveOnBodyFailure) {
+          throw new MemoryCreatePartialFailureError(
+            "Memory body write was not confirmed. Verify the existing page before retrying.",
+            { pageId: page.id, cleanedUp: false, bodyWriteError }
+          )
+        }
         // Direct `pages.update` rather than `MemoryService.archive()`:
         // the page was just created in this same call, so the
         // title-cache delete-then-tombstone-set discipline `archive()`

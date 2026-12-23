@@ -11,6 +11,10 @@ log is the canonical source for those.
 
 ## [Unreleased]
 
+### Added
+
+- `lore ingest github` previews a cited engineering lesson from one merged public PR or an offline fixture. Explicit writes create a proposed note for the existing review inbox. See the [guide](docs/ingest.md) for duplicate checks, local models and recovery.
+
 ## [1.0.0] - 2026-08-04
 
 ### Changed

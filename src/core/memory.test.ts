@@ -663,6 +663,24 @@ describe("MemoryService.create — partial-failure on body write (issue #190)", 
     return { client, createSpy, updateMarkdownSpy, updateSpy }
   }
 
+  it("keeps a proposed row intact when the caller owns reconciliation", async () => {
+    const bodyWriteError = new Error("response lost")
+    const { client, updateSpy, createSpy, updateMarkdownSpy } = makePartialFailureClient({
+      bodyWriteError,
+    })
+    await expect(
+      new MemoryService(client, db).create({
+        title: "x",
+        content: "body",
+        status: "proposed",
+        preserveOnBodyFailure: true,
+      })
+    ).rejects.toMatchObject({ pageId: "mem-orphan", cleanedUp: false, bodyWriteError })
+    expect(createSpy).toHaveBeenCalledOnce()
+    expect(updateMarkdownSpy).toHaveBeenCalledOnce()
+    expect(updateSpy).not.toHaveBeenCalled()
+  })
+
   it("body-write failure with successful cleanup: archives the orphan and throws MemoryCreatePartialFailureError(cleanedUp=true)", async () => {
     const bodyWriteError = new Error("Notion body update failed (502)")
     const { client, updateSpy, updateMarkdownSpy } = makePartialFailureClient({

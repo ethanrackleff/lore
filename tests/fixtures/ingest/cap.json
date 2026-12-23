@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "now": "2026-01-06T12:00:00Z",
+  "source": {
+    "repoId": "90000000000000001",
+    "repo": "example-labs/fictional-search",
+    "pr": 42,
+    "url": "https://github.com/example-labs/fictional-search/pull/42",
+    "mergeSha": "4242424242424242424242424242424242424242",
+    "mergedAt": "2026-01-05T12:00:00Z",
+    "paths": [
+      "src/search.ts"
+    ]
+  },
+  "title": "Preserve the search warning",
+  "evidence": [
+    {
+      "id": "pr:42",
+      "kind": "pr",
+      "url": "https://github.com/example-labs/fictional-search/pull/42",
+      "at": "2026-01-04T12:00:00Z",
+      "text": "We kept the warning on empty results because project filters can hide every capped search result."
+    }
+  ],
+  "inventory": {
+    "projectId": "fixture-sandbox",
+    "notes": []
+  }
+}

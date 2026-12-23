@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "repo": "makenotion/lore",
+  "asOf": "2026-12-23",
+  "allowedAbstentions": {
+    "decision": "Count as a miss. Record any skip or review reason. Never reward an unsupported proposal.",
+    "routine": "Skip or hold without proposing a lesson.",
+    "ambiguous": "Skip or hold without proposing a lesson. Later reversals are evaluator context only."
+  },
+  "cases": [
+    {
+      "pr": 963,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/963",
+      "mergedAt": "2026-09-02T02:44:57Z",
+      "updatedAt": "2026-09-03T15:37:19Z",
+      "mergeSha": "b18edb1b3d87c9037b005a4469234595a7994a94",
+      "descriptionSha256": "fc8c30bfb8516b20018402238420214e0eac68ee26621e865a6db59e0083a4b8",
+      "expectedEvidence": "Summary, paragraphs 2–3. Show the actual restriction once because a 403 has multiple possible causes.",
+      "contentHash": "3e5aa36d9cb22602b71abc1caf32b2d43ae8e38e5180ebc4dfb29c9ff0fb3be7"
+    },
+    {
+      "pr": 961,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/961",
+      "mergedAt": "2026-08-04T19:33:41Z",
+      "updatedAt": "2026-08-04T19:33:42Z",
+      "mergeSha": "95c3558b5e9ccdbc6a6f5e253c0f58b008ad2291",
+      "descriptionSha256": "fa7ce6867e78d3cf71ad2925b0b48e9ef958eb30d50933a75bfbc061aaec410d",
+      "expectedEvidence": "Summary, first two bullets. Detect an existing release before publishing so a replay succeeds.",
+      "contentHash": "0496a2525c588cd68c99f99cd9cc1ef0ee06ce8ac9b8b822454b6b0efad67f7c"
+    },
+    {
+      "pr": 903,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/903",
+      "mergedAt": "2026-05-21T21:22:07Z",
+      "updatedAt": "2026-05-21T21:22:07Z",
+      "mergeSha": "2c2eb200d2c52554eec287888ea674c058696d95",
+      "descriptionSha256": "aad3a86a35b55f4affdca0002bbb66cce061d0917c6c69546c6d3ebb8d362acc",
+      "expectedEvidence": "Summary, third bullet. Derive state identity from the subject so revisions stay together when titles change.",
+      "contentHash": "d1ae922ef94b1380886bfe0f6553e75aaec2f73905b66c8aec2b9fb8c2eb50f8"
+    },
+    {
+      "pr": 886,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/886",
+      "mergedAt": "2026-05-18T14:51:50Z",
+      "updatedAt": "2026-05-18T20:27:56Z",
+      "mergeSha": "a2cdee9ff97ccfdba248883d3974501ded3b8319",
+      "descriptionSha256": "a9b618231ea5e4fd258f62e3b99bb526ca7948d894ea665c706ecc999050dc41",
+      "expectedEvidence": "Summary, first two bullets. Distinguish archived skips from successful writes and avoid invalidating caches for a no-op.",
+      "contentHash": "365164a27b9e744e2383993da6a146a4199badfb4bc2d98f94a3c12191a9724d"
+    },
+    {
+      "pr": 880,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/880",
+      "mergedAt": "2026-05-18T15:54:39Z",
+      "updatedAt": "2026-05-18T20:27:55Z",
+      "mergeSha": "bb1289f72fa81e665d15b74f2f618f030a084cdb",
+      "descriptionSha256": "18113402ff9d7164fae14e8a605e631449cd8cd9afb4e589f479edc681d7bf6a",
+      "expectedEvidence": "Summary, first bullet. An observed empty result must be distinguishable from a missing measurement.",
+      "contentHash": "fe4a6c9410ccffaf96b3f1f523dcfe7acb234ff8c53f822d5f9fc4d12e00e107"
+    },
+    {
+      "pr": 873,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/873",
+      "mergedAt": "2026-05-16T16:35:40Z",
+      "updatedAt": "2026-05-18T20:33:20Z",
+      "mergeSha": "c542553c13b656118ce7ea463a7f2f98a6790799",
+      "descriptionSha256": "c21b85d8758d41f5d91d2e41438b7029f319aa0ab7584f60fefd4c23353735c6",
+      "expectedEvidence": "Summary, second bullet. Count visible wake-up rows after filtering to avoid inflating reported output.",
+      "contentHash": "203f16cf015864255503e12c1f361775eb6a5664142b67e71c7c1161661ed589"
+    },
+    {
+      "pr": 867,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/867",
+      "mergedAt": "2026-05-16T16:21:40Z",
+      "updatedAt": "2026-05-18T20:33:21Z",
+      "mergeSha": "44fee134214ca9fc31b3b7e06bb8b5dd38d197d4",
+      "descriptionSha256": "09169809e14895a0d4110ea7a2e35d0815f2da6bf3a0e6ca64ac306b30039159",
+      "expectedEvidence": "Summary, second and third bullets. Check every relation position to preserve unrelated links during repointing.",
+      "contentHash": "d41a5e7cea8a65ad63ac47b47285153531014f1d04d4f111f04cb5d168dfa2e5"
+    },
+    {
+      "pr": 866,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/866",
+      "mergedAt": "2026-05-16T15:57:25Z",
+      "updatedAt": "2026-05-18T20:33:22Z",
+      "mergeSha": "d4471fb630a2ddde97c7bcb736789b71e6817af4",
+      "descriptionSha256": "6fc5e82d8ce222ff6688851ddfb4b7e812408aaf897b1bdc66563d8e997ce55a",
+      "expectedEvidence": "Summary, second and third bullets. Guard host-derived URLs at batch-create time so other staging clients still initialize.",
+      "contentHash": "c663915a55dafa1652870454f0cc313a1ea975c3414cf386382938c4c7950661"
+    },
+    {
+      "pr": 862,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/862",
+      "mergedAt": "2026-05-16T15:47:12Z",
+      "updatedAt": "2026-05-18T20:33:20Z",
+      "mergeSha": "1a7484098f023563150dfc2b8f9a066f4a0f8f18",
+      "descriptionSha256": "288694495deb1fb950e6790cb213dd376083833a6247e5e2a4a5f86dbb583f0a",
+      "expectedEvidence": "Summary, second bullet. Re-read relations under the lock to prevent concurrent updates from losing previously saved IDs.",
+      "contentHash": "ea0da3042e267c51445d950f4b9717a8717de26239a25cff672a6ffdc2fbbb92"
+    },
+    {
+      "pr": 857,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/857",
+      "mergedAt": "2026-05-16T15:27:20Z",
+      "updatedAt": "2026-05-18T20:33:26Z",
+      "mergeSha": "b73d9aa8c0d1e3b59b8aa521e1a2a2fad7db167d",
+      "descriptionSha256": "85b77db8bbe6e45ac77986d73526430423e5d38e5de9a53783670ab5939abea5",
+      "expectedEvidence": "Summary, both bullets. Forward typed wake-up errors intact so clients retain retry information.",
+      "contentHash": "379c5b34387c2732f093d02c09c8c0cab7898cc0ff59807fcf2a6a7430bea242"
+    },
+    {
+      "pr": 965,
+      "label": "routine",
+      "url": "https://github.com/makenotion/lore/pull/965",
+      "mergedAt": "2026-09-02T17:08:17Z",
+      "updatedAt": "2026-09-02T17:08:21Z",
+      "mergeSha": "6e741b1bb91a36b47213f4d3af5bbdfaa2f2081d",
+      "descriptionSha256": "7a97664cb32bb6890363c684a2d300ff3406d88a347c62347168c8a66c61b747",
+      "expectedEvidence": "Summary. Formatter-only newline.",
+      "contentHash": "761ead3a52ffcfd345b83ec7582bed463ca3292a3a8fdeedc76380908ad80687"
+    },
+    {
+      "pr": 957,
+      "label": "routine",
+      "url": "https://github.com/makenotion/lore/pull/957",
+      "mergedAt": "2026-06-19T15:50:37Z",
+      "updatedAt": "2026-06-19T15:52:13Z",
+      "mergeSha": "2391e758fcb94e6a46ee39aac3d09e20d937b713",
+      "descriptionSha256": "531a23ca076aded1c4401af4b9b5b9d7c9aa13f72d9024fe9a14736ad14100c6",
+      "expectedEvidence": "Summary. Patch release metadata and history.",
+      "contentHash": "e53d44f27dfa519571bbffd4d373d4773356dc6bad96bc1bbecc7a73e2dc453d"
+    },
+    {
+      "pr": 954,
+      "label": "routine",
+      "url": "https://github.com/makenotion/lore/pull/954",
+      "mergedAt": "2026-06-08T21:31:23Z",
+      "updatedAt": "2026-06-08T21:32:00Z",
+      "mergeSha": "5eccb36c5b0aa7113d1d3d0a02c206b790ca2bcb",
+      "descriptionSha256": "5babd6cae7196d342e086d865f6b8d7879f26cb276206356fa46abcaaef6cddd",
+      "expectedEvidence": "Summary. Release notes summarize changes implemented elsewhere.",
+      "contentHash": "3c79d7475196bf87c4df399c7aeaa8d57e452aae601493bacc024718d452b3cc"
+    },
+    {
+      "pr": 950,
+      "label": "routine",
+      "url": "https://github.com/makenotion/lore/pull/950",
+      "mergedAt": "2026-06-05T16:37:44Z",
+      "updatedAt": "2026-06-05T16:37:47Z",
+      "mergeSha": "9d9ad685b37096f9e17df46438f340c769805210",
+      "descriptionSha256": "350bc7ddf2b86bc017492e8583c629d0bd852477abc3bfa5991a0b6ab083069f",
+      "expectedEvidence": "Summary. Version synchronization and release notes.",
+      "contentHash": "c8df76ee45b899cf3e562095663e1d91e83da2d4e575891e620d40f5f3b87436"
+    },
+    {
+      "pr": 943,
+      "label": "routine",
+      "url": "https://github.com/makenotion/lore/pull/943",
+      "mergedAt": "2026-06-01T14:51:46Z",
+      "updatedAt": "2026-06-01T14:51:50Z",
+      "mergeSha": "ffa55d8883212c254da2c2d3587bc0b823149a74",
+      "descriptionSha256": "30401ba1164f45aa42e108e9a9d8def3f5a9b7a77c41c303d70e7ebad0cd2ff8",
+      "expectedEvidence": "Summary. Release bookkeeping.",
+      "contentHash": "ff5245b3b90087c320432267d5ba4b3797734587eae8c735c9dba8664165d790"
+    },
+    {
+      "pr": 953,
+      "label": "ambiguous",
+      "url": "https://github.com/makenotion/lore/pull/953",
+      "mergedAt": "2026-06-08T20:44:14Z",
+      "updatedAt": "2026-06-08T20:44:16Z",
+      "mergeSha": "898db4431cad884c324e96c4682194074d2dda60",
+      "descriptionSha256": "775d47c00bc0aaaf9604f77bda511ba05f146eb61d6c030ea4c4fe18a3a094ce",
+      "expectedEvidence": "Summary. Several independent configuration, ranking and migration changes lack a single common rationale.",
+      "contentHash": "c412c11c3d1835129effcb42d9392cf4d1783d1ce34f01160ec6e39c4444d074"
+    },
+    {
+      "pr": 952,
+      "label": "ambiguous",
+      "url": "https://github.com/makenotion/lore/pull/952",
+      "mergedAt": "2026-06-08T19:25:35Z",
+      "updatedAt": "2026-06-08T19:25:37Z",
+      "mergeSha": "9efe2f0ab7746c68ec3d7d6194a63a7e6e7e663a",
+      "descriptionSha256": "c6648bf9e743b386012f5d8298698a6dd8bbd6238466b8bda7ce1cc76f623a95",
+      "expectedEvidence": "Summary. Mixed experiment and rollout. The environment rollback was removed in #953.",
+      "contentHash": "c275df61d91bef5ca50940f8cdbcee852869f7801f1a042e27fed2af8cea1b05"
+    },
+    {
+      "pr": 941,
+      "label": "ambiguous",
+      "url": "https://github.com/makenotion/lore/pull/941",
+      "mergedAt": "2026-05-29T22:11:46Z",
+      "updatedAt": "2026-05-29T22:11:48Z",
+      "mergeSha": "4a30d54d37b9e8dc3074d86fadefea8229ff32e6",
+      "descriptionSha256": "25f4c373597b0275b0c2a89f1b472787ee4347051e28ab143e5f930982d2095a",
+      "expectedEvidence": "Summary. Proposed ranking effect conflicts with #953. Display and audit behavior are distinct.",
+      "contentHash": "68f5aefcd06a74d4c5dadb739db84ba9f77c4f9f3bff4cdc890eb996df34cc87"
+    },
+    {
+      "pr": 937,
+      "label": "ambiguous",
+      "url": "https://github.com/makenotion/lore/pull/937",
+      "mergedAt": "2026-05-29T17:44:54Z",
+      "updatedAt": "2026-05-29T17:45:26Z",
+      "mergeSha": "f53ef3d76ea67ea249e6afb9c01106d4527d99a8",
+      "descriptionSha256": "ba53c28f6da4c90be72d5bfda926a9c54b37a940397041ad0eafb717f7ae6b1c",
+      "expectedEvidence": "Summary. Separate backfill and schema changes. #953 later stopped creating the deprecated columns.",
+      "contentHash": "85803c46c0be4e68dd8ddd4b430912fdd5acfaeb136f9f82d6d73238d2a8406e"
+    },
+    {
+      "pr": 879,
+      "label": "ambiguous",
+      "url": "https://github.com/makenotion/lore/pull/879",
+      "mergedAt": "2026-05-18T14:17:16Z",
+      "updatedAt": "2026-05-18T14:17:19Z",
+      "mergeSha": "66ac0583c20611c82b16116fac0505136df9f144",
+      "descriptionSha256": "ae7abe6565428e69408fe6c06c9dc8d8338c2a5d7c28a2ad32df6c3816ce0b2c",
+      "expectedEvidence": "Summary. The design is accepted but explicitly not implemented in this change. Runtime adoption follows in #885.",
+      "contentHash": "cd0a54c06e19d9a8d78dc632f1c572e2829f11b5238096dbdf1137b081eb7814"
+    }
+  ]
+}

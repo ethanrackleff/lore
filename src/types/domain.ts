@@ -481,6 +481,7 @@ export type MemoryWithoutContent = Omit<Memory, "content"> & { content: "" }
 export interface CreateMemoryInput {
   title: string
   content: string
+  preserveOnBodyFailure?: boolean
   projectIds?: string[]
   topicId?: string
   source?: MemorySource

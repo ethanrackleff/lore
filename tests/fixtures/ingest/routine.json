@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "now": "2026-01-06T12:00:00Z",
+  "source": {
+    "repoId": "90000000000000001",
+    "repo": "example-labs/fictional-search",
+    "pr": 43,
+    "url": "https://github.com/example-labs/fictional-search/pull/43",
+    "mergeSha": "4343434343434343434343434343434343434343",
+    "mergedAt": "2026-01-05T12:00:00Z",
+    "paths": [
+      "README.md"
+    ]
+  },
+  "title": "Refresh example text",
+  "evidence": [
+    {
+      "id": "pr:43",
+      "kind": "pr",
+      "url": "https://github.com/example-labs/fictional-search/pull/43",
+      "at": "2026-01-04T12:00:00Z",
+      "text": "Updated the wording of the introductory example."
+    }
+  ],
+  "inventory": {
+    "projectId": "fixture-sandbox",
+    "notes": []
+  }
+}

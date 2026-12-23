@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { assess, evaluate, manifest } from "./quality.mjs"
+import { assess, evaluate, manifest, holdout } from "./quality.mjs"
 import { compact, localAgent, replay, run, summarize } from "./maintenance.mjs"
 import { tasks, checkPatch, workspace } from "./tasks.mjs"
 
@@ -19,6 +19,16 @@ describe("engineering memory evaluation", () => {
     }
   })
 
+  it("keeps the twelve unseen reviews outside development and the demo", () => {
+    const used = new Set([936, ...manifest.cases.map((r) => r.pr)])
+    expect(holdout.cases).toHaveLength(12)
+    for (const row of holdout.cases) {
+      expect(used.has(row.pr)).toBe(false)
+      used.add(row.pr)
+      expect(row.contentHash).toMatch(/^[0-9a-f]{64}$/)
+    }
+    expect(holdout.cases.filter((r) => r.label === "decision")).toHaveLength(6)
+  })
   it("separates proposals from valid decisions, flags drift and stops at an operational failure", () => {
     const preview = (row) => ({
       version: 1,

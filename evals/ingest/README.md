@@ -2,6 +2,10 @@
 
 Run these checks from a built checkout using Node 22. The harness never writes a vault. Save run output under the ignored `evals/results/` directory. See [the measured development outcomes](OBSERVATIONS.md). Use [the result template](RESULTS.md) to separate extraction quality from downstream behavior.
 
+## Coding performance
+
+For hosted runs, see [OpenAI setup and usage](coding/OPENAI.md). The [24-task benchmark](coding/README.md) compares no note, an automatically injected unrelated note, the relevant note and optional Lore search. It measures hidden-check success, newly broken behavior, paired gains and losses, timing and tokens. See [the controlled experiment](coding/RESULTS.md) for the measured effects and limitations. The original six-task experiment remains reproducible below.
+
 ## A. Candidate quality
 
 The [frozen manifest](manifest.json) has ten explicit engineering decisions, five routine edits and five ambiguous or reversed proposals. Labels and evidence expectations were set from public PRs before previewing extractor output. The development example, [#936](https://github.com/makenotion/lore/pull/936), is excluded. Later reversals are evaluator context only. An importer reading a single PR cannot see later PRs.
@@ -13,6 +17,8 @@ node evals/ingest/quality.mjs --pr 953
 node evals/ingest/quality.mjs > evals/results/ingest-rules.json
 node evals/ingest/quality.mjs --model "$LOCAL_MODEL" > evals/results/ingest-model.json
 ```
+
+Add `--unseen` to use the [12-case holdout](holdout.json) in place of the original manifest. Its labels were frozen before baseline or revised extraction. Compare the [development replay](ACCURACY.md) with [held-out results](HOLDOUT.md). The two sets serve different purposes, so report them separately.
 
 Each invocation runs a fresh read-only CLI preview for each selected case. A full sweep exceeds GitHub's anonymous hourly budget. Use a narrowly scoped public-read `GITHUB_TOKEN` in the environment or run individual cases across multiple rate windows. Operational errors stop the sweep. Invalid model output is recorded per case. Inspect incomplete runs before comparing totals. Sensitive cases with no returned source are reported separately as unverified abstentions.
 

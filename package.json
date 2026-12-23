@@ -47,6 +47,7 @@
     "test": "vitest run",
     "version:check": "node tools/check-version-sync.mjs",
     "test:watch": "vitest",
+    "eval:memory": "vite-node evals/ingest/coding/benchmark.mjs",
     "mcp": "node dist/mcp.js",
     "prepare": "npm run build && node tools/install-git-hooks.mjs",
     "prepublishOnly": "npm run build"

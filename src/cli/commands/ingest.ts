@@ -108,7 +108,7 @@ export async function runIngest(flags: Flags): Promise<Report> {
       report.engine = model.engine
       output = model.output
     } else {
-      report.engine = { name: "rules", model: null, revision: "rules-v1" }
+      report.engine = { name: "rules", model: null, revision: "rules-v2" }
       output = { lesson: rules(packet) }
     }
     const candidate = validateLesson(output, packet, data.source)

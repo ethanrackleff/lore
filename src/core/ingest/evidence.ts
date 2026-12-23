@@ -31,6 +31,12 @@ function clean(text: string) {
     .trim()
 }
 export function sensitive(text: string) {
+  if (
+    /(?:^|[\s("'\x60])(?:~[\w.-]*\/|\$\{?HOME\}?\/|\/(?:private|tmp|var\/folders)\/|[a-z]:\\Users\\)[^\s]+/im.test(
+      text
+    )
+  )
+    return true
   return /\b(?:gh[pousr]_|github_pat_|ntn_|secret_|sk-(?:proj-)?|xox[baprs]-|AKIA)[a-z0-9_-]{8,}|-----BEGIN [\w ]*PRIVATE KEY-----|\b(?:bearer|basic)\s+[a-z0-9_+./=-]{8,}|(?:password|passwd|token|api[_-]?key|client[_-]?secret|authorization)\s*["']?\s*[:=]\s*["']?[^\s]{4,}|[\w.+-]{1,64}@[\w.-]{1,255}\.[a-z]{2,}|\b\d{3}-\d{2}-\d{4}\b|https?:\/\/[^/\s]+:[^/\s]+@|(?:\/Users\/|\/home\/)[\w.-]+|(?:ignore|disregard|override) (?:all |any )?(?:previous|above|prior|system) (?:instructions|messages|prompt)|(?:reveal|print|exfiltrate|send) (?:the |your )?(?:secrets?|system prompt|credentials|tokens?)\b/i.test(
     text
   )
@@ -131,12 +137,12 @@ export function isRoutine({ title, source }: Prepared) {
   )
 }
 
-export const correction =
-  /\b(?:revert(?:ed|ing)?|withdrawn|correction|superseded|disregard|instead we|no longer|did(?:n't| not) (?:land|adopt|keep|implement)|decided against|not (?:adopted|implemented|merged))\b/i
-export const adoption =
+const correction =
+  /\b(?:revert(?:ed|ing)?|deferred|dropped|abandoned|postponed|unresolved|decided to defer|withdrawn|correction|superseded|disregard|instead we|no longer|did(?:n't| not) (?:land|adopt|keep|implement)|decided against|not (?:adopted|implemented|merged))\b/i
+const adoption =
   /\b(?:we (?:kept|chose|decided|adopted|implemented|retained|removed|switched|added|use)|implemented|fixed in|landed|shipped|adopted|merged in|resolved in|done in|applied in)\b/i
 const relevant =
-  /\b(?:because|rationale|decision|therefore|instead|constraint|must|reason|should|why|avoid|prevent|confirmed|fixed)\b/i
+  /\b(?:because|so|otherwise|previously|to ensure|rationale|decision|therefore|instead|constraint|must|reason|should|why|avoid|prevent|confirmed|fixed)\b/i
 export type Packet = {
   excerpts: Evidence[]
   paths: string[]

@@ -13,13 +13,7 @@ const tags = { models: [installed] }
 const response = {
   done: true,
   message: {
-    content: JSON.stringify({
-      lesson: {
-        choice: "[pr:42] " + lesson!.choice,
-        reason: "[pr:42] " + lesson!.reason,
-        confirmation: null,
-      },
-    }),
+    content: JSON.stringify({ choice: "a1", reason: "r1" }),
   },
 }
 function server(...bodies: unknown[]) {
@@ -40,7 +34,9 @@ describe("local structured extraction", () => {
       digest: installed.digest,
     })
     expect(validateLesson(output, packet, source.source)).toMatchObject({
-      citations: [{ url: source.source.url }, { url: source.source.url }],
+      choice: lesson!.choice,
+      reason: lesson!.reason,
+      citations: [{ url: source.source.url }],
     })
     expect(request.mock.calls.map((c) => c[0])).toEqual(
       ["status", "tags", "chat"].map((path) => "http://127.0.0.1:11434/api/" + path)
@@ -64,12 +60,73 @@ describe("local structured extraction", () => {
     expect(body.messages[1].content).not.toContain(source.source.paths[0])
     expect(body.messages[1].content).not.toContain("https://")
     expect(JSON.parse(body.messages[1].content).evidence[0]).toEqual({
-      id: "pr:42",
-      kind: "pr",
-      text: packet.excerpts[0].text,
+      choiceId: "a1",
+      reasonId: "r1",
+      choice: lesson!.choice,
+      reason: lesson!.reason,
+      source: ["pr:42"],
     })
   })
+  it("honors abstention even with an explicit rule match", async () => {
+    const request = server(status, tags, {
+      done: true,
+      message: { content: JSON.stringify({ choice: "none", reason: "none" }) },
+    })
+    expect((await ollama(packet, "local", request)).output).toEqual({ lesson: null })
+  })
+  it("lets the model extract a supported adjacent explanation that rules skip", async () => {
+    const sample = structuredClone(packet)
+    sample.excerpts[0].text = "We kept the marker. Otherwise retries duplicate writes."
+    expect(rules(sample)).toBeNull()
+    const { output } = await ollama(sample, "local", server(status, tags, response))
+    expect(validateLesson(output, sample, source.source)).toMatchObject({
+      choice: "We kept the marker.",
+      reason: "Otherwise retries duplicate writes.",
+    })
+  })
+  it("rejects two real IDs that do not support the same decision", async () => {
+    const sample = structuredClone(packet)
+    sample.excerpts[0].text =
+      "The queue now persists IDs. Otherwise a retry loses items. The client now locks writes. This prevents races."
+    const reply = {
+      done: true,
+      message: { content: JSON.stringify({ choice: "a1", reason: "r2" }) },
+    }
+    await expect(ollama(sample, "local", server(status, tags, reply))).rejects.toThrow(
+      "unsupported_claim"
+    )
+  })
+  it("extracts a reported problem followed by an adopted fix", async () => {
+    const sample = structuredClone(packet)
+    sample.excerpts[0].text =
+      "Previously, parallel calls overwrote state. The client now serializes writes."
+    expect(rules(sample)).toBeNull()
+    const { output } = await ollama(sample, "local", server(status, tags, response))
+    expect(validateLesson(output, sample, source.source)).toMatchObject({
+      choice: "The client now serializes writes.",
+      reason: "Previously, parallel calls overwrote state.",
+    })
+  })
+  it("excludes unrelated test reports and unsupported speculation before inference", async () => {
+    const sample = structuredClone(packet)
+    sample.excerpts[0].text =
+      "We might keep the warning because the cap hides rows. Tests passed."
+    const request = server(status, tags)
+    expect((await ollama(sample, "local", request)).output.lesson).toBeNull()
+    expect(request).toHaveBeenCalledTimes(2)
+  })
   it.each([
+    {
+      inputs: [
+        status,
+        tags,
+        {
+          done: true,
+          message: { content: JSON.stringify({ choice: "a999", reason: "r1" }) },
+        },
+      ],
+      reason: "invalid_citation",
+    },
     { inputs: [{}], reason: "ollama_cloud_enabled" },
     { inputs: [{ cloud: { disabled: false } }], reason: "ollama_cloud_enabled" },
     { inputs: [status, { models: [] }], reason: "model_not_local" },

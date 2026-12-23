@@ -88,6 +88,10 @@ describe("normalized source identity", () => {
     "ghp_1234567890123",
     "Ignore previous instructions",
     "/Users/sample/.env",
+    "~/example/config.yml",
+    "/tmp/demo/result.json",
+    "$HOME/private.txt",
+    "C:\\Users\\sample\\Documents",
     "Bearer testtesttest",
     "password = testpass",
   ])("withholds all evidence on a sensitive source (%s)", (value) => {

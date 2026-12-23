@@ -7,6 +7,10 @@ export const manifest = JSON.parse(
   readFileSync(new URL("manifest.json", import.meta.url), "utf8")
 )
 
+export const holdout = JSON.parse(
+  readFileSync(new URL("holdout.json", import.meta.url), "utf8")
+)
+
 export function assess(row, report) {
   const { source, outcome, candidate, reasons, engine } = report
   const result = {
@@ -86,9 +90,16 @@ export function evaluate(cases, preview) {
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const {
-    values: { model, pr },
-  } = parseArgs({ options: { model: { type: "string" }, pr: { type: "string" } } })
-  const cases = manifest.cases.filter((row) => pr === undefined || String(row.pr) === pr)
+    values: { model, pr, unseen },
+  } = parseArgs({
+    options: {
+      model: { type: "string" },
+      pr: { type: "string" },
+      unseen: { type: "boolean" },
+    },
+  })
+  const study = unseen ? holdout : manifest
+  const cases = study.cases.filter((row) => pr === undefined || String(row.pr) === pr)
   if (!cases.length || (model !== undefined && !model.trim()))
     throw Error("Use a manifest PR number and a nonempty model name")
   const result = evaluate(cases, (row) => {
@@ -97,7 +108,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       "ingest",
       "github",
       "--repo",
-      manifest.repo,
+      study.repo,
       "--pr",
       String(row.pr),
       "--dry-run",

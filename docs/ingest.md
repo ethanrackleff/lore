@@ -41,6 +41,8 @@ node dist/cli.js ingest github --repo "$REPO" --pr "$PR" \
   --extract ollama --model "$LOCAL_MODEL" --dry-run --json
 ```
 
+The hybrid extractor runs the same routine and privacy checks as rules. It identifies candidate passages, including adjacent descriptions of a failure and its fix. The model selects the exact choice and rationale by ID or abstains. The validator reconstructs the pair from source text. A correction, unsupported pairing or unrelated review confirmation blocks a proposal. Human review remains mandatory for acceptance.
+
 The adapter requires `/api/status` to confirm that cloud features are disabled. It checks `/api/tags` before sending the bounded evidence packet to local `/api/chat`. It asks the server to reject oversized inputs instead of truncating them and never pulls a model. It selects exact passages, so a paraphrase cannot become a citation. A missing server, unsupported API, invented citation, unsupported claim or timeout stops the run. No fallback extractor runs. Check the cited text yourself. A quote can match exactly and still support a different interpretation.
 
 ## Review in an isolated project
@@ -58,7 +60,7 @@ node dist/cli.js search "$QUERY" --project LoreSandbox --json
 2. Verify the cited PR, review disposition, timestamps, affected paths and precise rationale. Run `node dist/cli.js inbox approve "$ID" --reason "Verified the cited behavior"`. Repeat the search and check that the approved note is eligible for recall. Search ranking and caps can still hide an eligible note.
 3. For a separate rejection check, use a second PR or a fresh sandbox project. Reject its pending proposal using `node dist/cli.js inbox reject "$ID" --reason "Evidence does not justify this choice"`. Verify the rejected note is absent from ordinary recall. Repeat both imports and confirm `duplicate` with the original IDs. Never archive a note to suppress re-import. Deleted, archived and inaccessible rows may be invisible.
 
-The [automated lifecycle check](../tests/ingest-lifecycle.test.ts) exercises the real memory and inbox paths against a fake Notion client. Run `npm test -- tests/ingest-lifecycle.test.ts`. The [evaluation guide](../evals/ingest/README.md) separates the labeled PR study, the six simulated maintenance tasks and the existing retrieval regression suite.
+The [automated lifecycle check](../tests/ingest-lifecycle.test.ts) exercises the real memory and inbox paths against a fake Notion client. Run `npm test -- tests/ingest-lifecycle.test.ts`. The [evaluation guide](../evals/ingest/README.md) separates the 24-task controlled coding study, the two sets of labeled PRs, the earlier simulations and the existing retrieval regression suite.
 
 ## Interpret the result
 

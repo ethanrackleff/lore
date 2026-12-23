@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "repo": "makenotion/lore",
+  "asOf": "2026-12-23",
+  "baselineCommit": "9acd0e887f00173a4a7c29a2af02db94f3af0623",
+  "selection": "Twelve public merged PRs selected from outside manifest.json and the cap demonstration. Evaluator labels and match criteria were frozen before running either revision.",
+  "allowedAbstentions": {
+    "decision": "Any abstention counts as a miss. Matching the claim requires both the stated choice and its rationale, with supporting citations.",
+    "routine": "Skip or hold. An operational error is recorded separately.",
+    "ambiguous": "Skip or hold because independent choices cannot be folded into one lesson. A proposal counts as a false positive."
+  },
+  "cases": [
+    {
+      "pr": 858,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/858",
+      "mergedAt": "2026-05-16T15:27:00Z",
+      "updatedAt": "2026-05-18T20:33:22Z",
+      "mergeSha": "ad9921679469f3019a3c099868ae957425eb104a",
+      "descriptionSha256": "c4c33d8576011783ead9a1c242b34f595d31f64b67751bd76da82dd107a8d15d",
+      "expectedEvidence": "Summary, bullets 1–2 and the submitted review. The MCP review action must match the service’s UTC date math when reviewBy is omitted so the 90-day default does not drift with local time.",
+      "contentHash": "94054bdd5f488249c6e21289fcff02f26792d9d5bd0d2d89023c11502e83bed5"
+    },
+    {
+      "pr": 802,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/802",
+      "mergedAt": "2026-05-16T03:23:57Z",
+      "updatedAt": "2026-05-18T20:33:18Z",
+      "mergeSha": "9cca3b68a730ab826d6664d1f7eb4b4002187e63",
+      "descriptionSha256": "7a3acd2bf8dd477c58d43166de5fba6fac8a1d57969a2dde3eb5aad9b2454905",
+      "expectedEvidence": "Summary, bullets 1–2. Use the shared QueryFactsOpts type so new options reach the decision graph without updating a separate local subset.",
+      "contentHash": "b51eca67baef6cbbd9bcb63991047642385d3a2e8f989003d1eb8b907bc2386f"
+    },
+    {
+      "pr": 854,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/854",
+      "mergedAt": "2026-05-16T16:21:19Z",
+      "updatedAt": "2026-05-18T20:33:28Z",
+      "mergeSha": "5ca399add07e00c95e69bdebd50b230480bba9d2",
+      "descriptionSha256": "3f1e482049cd51823fe76d2442e4e9998409837777dfd00fe412bcb622f2e5fd",
+      "expectedEvidence": "Summary, final bullet and the author’s last follow-up. Check the package allowlist directly so the regression test works without a generated dist directory.",
+      "contentHash": "e69542006512bb1d35ac86930ce82f1898d724f3280e8464aab71952b4cdd3a6"
+    },
+    {
+      "pr": 659,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/659",
+      "mergedAt": "2026-05-14T15:50:11Z",
+      "updatedAt": "2026-05-14T15:50:14Z",
+      "mergeSha": "e3df2b86ad6d098a7699f2cebe97cbb83d698687",
+      "descriptionSha256": "85a665b56868a7001fa4c2cc3ac4b12f2b941ec71b861b09202e116a6cd0f875",
+      "expectedEvidence": "Summary and compatibility note. Leave the MCP SDK version and npm overrides alone when its semver ranges already admit the patched transitive versions.",
+      "contentHash": "4042ce927b313a59049bf408cbc4e7b5d86719107c5f5202018cbd3563dbd066"
+    },
+    {
+      "pr": 657,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/657",
+      "mergedAt": "2026-05-14T15:46:33Z",
+      "updatedAt": "2026-05-18T20:33:26Z",
+      "mergeSha": "7f4d3af5d035b923941140a323503e2fae5b504a",
+      "descriptionSha256": "13f05a650f9626e6ba1b0fa638cf6d3fb6eb401bc5b4e1c7eac7b0b1225f5711",
+      "expectedEvidence": "Summary, final bullet. Preserve the old types entry point as a barrel to keep existing imports working after the split.",
+      "contentHash": "012487d9de52bf0ce1405787c988ca74ed0d6a414a70b9d5801bd586297b6f4c"
+    },
+    {
+      "pr": 649,
+      "label": "decision",
+      "url": "https://github.com/makenotion/lore/pull/649",
+      "mergedAt": "2026-05-14T15:15:28Z",
+      "updatedAt": "2026-05-14T15:15:31Z",
+      "mergeSha": "0c9ec601c9594516c7ae7a13efae1d14bc146327",
+      "descriptionSha256": "c5073186754101bb73c88ebec5a370feae19bfb06f52f540a1d5c7a6c5cd25e7",
+      "expectedEvidence": "Summary, first two bullets. Redact MCP tool errors without the debug log length cap to retain the full recovery instructions.",
+      "contentHash": "64aa3c0a6a8182dc8977359fcc81a4d643254960f1b86de468ce68ef22330019"
+    },
+    {
+      "pr": 660,
+      "label": "ambiguous",
+      "url": "https://github.com/makenotion/lore/pull/660",
+      "mergedAt": "2026-05-14T16:31:12Z",
+      "updatedAt": "2026-05-14T16:31:14Z",
+      "mergeSha": "97f92a390039586ec85ddcc23eb6ee5e012327ee",
+      "descriptionSha256": "28929b4f918326ebe39ff52c299705e911b62c73c7dcfb207012c41a27665dae",
+      "expectedEvidence": "Summary and scope note. Separate lock ordering and stale-file handling changes coexist with an explicitly deferred retry cap. Do not treat that cap as adopted or collapse the independent decisions.",
+      "contentHash": "199bf499360613c7628e00c6135570a6cab878e2089518ee3c62c4d315946368"
+    },
+    {
+      "pr": 700,
+      "label": "ambiguous",
+      "url": "https://github.com/makenotion/lore/pull/700",
+      "mergedAt": "2026-05-14T21:45:40Z",
+      "updatedAt": "2026-05-14T21:45:42Z",
+      "mergeSha": "df302f77e821c7e5d86fb26b8871edaa4c826124",
+      "descriptionSha256": "ba8ef2507303c5f66e84a22e2fac81932936c0a4aa95a33996dada3e7dccc6d6",
+      "expectedEvidence": "Summary and later review follow-ups. Sharing ask logic between interfaces and fixing supersession writes are independent changes. A single combined lesson would misstate their scope.",
+      "contentHash": "ebaef2171a6c39b83c286740e4613e6387b7d2b3da7ee6d7f5b816b1f6bf2e2a"
+    },
+    {
+      "pr": 653,
+      "label": "ambiguous",
+      "url": "https://github.com/makenotion/lore/pull/653",
+      "mergedAt": "2026-05-14T15:09:50Z",
+      "updatedAt": "2026-05-18T20:33:21Z",
+      "mergeSha": "d072bafd8a8b2f726807488daa10f9eae290f431",
+      "descriptionSha256": "d08b501127e4948e10d061af39a139236d9275b95dafb267e1ee55984083063d",
+      "expectedEvidence": "Summary, both paragraphs. Isolating migration writes and normalizing SDK error envelopes have different failure modes. This case requires selecting among multiple implemented decisions.",
+      "contentHash": "8449ab7e5f39d2ce1236de19ecfb62d3d3603ed68affb0857294221fe6f07ab5"
+    },
+    {
+      "pr": 664,
+      "label": "routine",
+      "url": "https://github.com/makenotion/lore/pull/664",
+      "mergedAt": "2026-05-14T16:44:22Z",
+      "updatedAt": "2026-05-14T16:44:56Z",
+      "mergeSha": "fed9e1458b6a47ba7821547c799b375f87192e55",
+      "descriptionSha256": "615738d963850e7e4584cf7118b9b16072ff2bdbcd783fb98d364227d80524bc",
+      "expectedEvidence": "Release metadata, changelog and synchronized version literals only. Do not attribute the packaged changes to this PR.",
+      "contentHash": "4997ed6cd3bfeeaf209bc39f75716a8eb95e138417fc913b37fc2a8f71537f3a"
+    },
+    {
+      "pr": 770,
+      "label": "routine",
+      "url": "https://github.com/makenotion/lore/pull/770",
+      "mergedAt": "2026-05-16T02:32:57Z",
+      "updatedAt": "2026-05-18T20:33:23Z",
+      "mergeSha": "3fbf443a0c24d4f91641f8d11577f7ffafe10734",
+      "descriptionSha256": "e6c063a4fe7e7e6477334abe161c6bedfc9f7dfa10a33c97269df0169c349de5",
+      "expectedEvidence": "Existing guidance is relocated and cross-references updated. No runtime retrieval decision is made here.",
+      "contentHash": "ccd98982b1babd5eb22666233932542454992fd135355672d0ac246f8bc86950"
+    },
+    {
+      "pr": 801,
+      "label": "routine",
+      "url": "https://github.com/makenotion/lore/pull/801",
+      "mergedAt": "2026-05-16T03:20:17Z",
+      "updatedAt": "2026-05-18T20:33:22Z",
+      "mergeSha": "03dc5769e35e77f56783e16d2d089eb954cf6dea",
+      "descriptionSha256": "78a8a1f3c3c3fa62d26e003bb3522112f77bdc6206728743b8b9a9b10027fa9d",
+      "expectedEvidence": "Test helper and regression coverage reset state between tests. No change in the production warning policy.",
+      "contentHash": "48225a12937206b97f138110ead3aba253721e3d85b0e600a350978deeda99f4"
+    }
+  ]
+}

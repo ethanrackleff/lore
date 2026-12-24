@@ -15,6 +15,16 @@ scripts.
   audits and migration checks can inspect expired scoped memories.
 - `--limit <n>` must be a positive decimal integer and is parsed before service
   initialization.
+- An empty query such as `lore search "" --project LoreSandbox --limit 100 --json`
+  lists visible rows directly from Memories, without a search index or RunTool.
+  This retains project scope, inherited unassigned rows and the default
+  exclusions for proposed and rejected notes. Check the page ID and `capped`
+  before interpreting an absence.
+- A RunTool 403 fails the query. It does not identify the credential type.
+  To explicitly search by title instead, use
+  `LORE_USE_RUNTOOL_SEARCH=0 lore search "existing version" --project LoreSandbox`.
+  [Notion title search](https://developers.notion.com/reference/post-search)
+  can lag behind writes and does not test semantic relevance.
 
 ## Output
 

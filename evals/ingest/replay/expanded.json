@@ -1,0 +1,578 @@
+{
+  "cases": [
+    {
+      "issue": 1732,
+      "pr": 1755,
+      "base": "7dd9b12b0d22e5a8a8674488684fd2bb799f2945",
+      "fix": "b28bc4c6439d7b01c011e72c09d80574fe75b85b",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "group": "ordinary",
+      "problem": "An option that intentionally defaults to None and declares a custom show_default label such as unlimited omits the label from help. Display the custom label even in that case.",
+      "opened": "2020-12-17T11:54:31Z",
+      "merged": "2021-02-15T12:32:08-08:00",
+      "red": 1,
+      "ranges": [
+        [
+          2375,
+          2440
+        ]
+      ],
+      "note": 996,
+      "unrelated": 1470
+    },
+    {
+      "issue": 1538,
+      "pr": 1617,
+      "base": "4e0dd2bf848bd7fc8ac4311d19e5fb81f5b84f7f",
+      "fix": "66172ef2673bc7a7d718b36150a1e0b88b2959b1",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "group": "ordinary",
+      "problem": "When help shows a default for a paired boolean flag such as --cache/--no-cache, display the active flag name, for example no-cache for False, instead of the raw boolean.",
+      "opened": "2020-04-24T03:50:36Z",
+      "merged": "2020-08-07T07:54:01-07:00",
+      "red": 2,
+      "ranges": [
+        [
+          1913,
+          1966
+        ]
+      ],
+      "note": 1301,
+      "unrelated": 681
+    },
+    {
+      "issue": 2012,
+      "pr": 3363,
+      "base": "c8da1fcc2cb4523c1fb5bef7f0ca82394dde1efd",
+      "fix": "b03f211e602d915f413068eba87ff08469b38477",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "group": "ordinary",
+      "problem": "An option that supplies a class object through flag_value now converts it to a string. Pass the original class through to the command as in Click 7.",
+      "opened": "2021-07-16T17:22:25Z",
+      "merged": "2026-04-28T23:47:35-07:00",
+      "red": 11,
+      "ranges": [
+        [
+          2794,
+          2869
+        ]
+      ],
+      "note": 379,
+      "unrelated": 1470
+    },
+    {
+      "issue": 2131,
+      "pr": 2203,
+      "base": "f6a681adc13d5961073c00e57044e3855c3b76bd",
+      "fix": "55b27155db458ada65a35b9a590956ff256a5df7",
+      "file": "decorators.py",
+      "tests": [
+        "test_command_decorators"
+      ],
+      "group": "ordinary",
+      "problem": "Allow a list of params on the command and group decorators so a caller can reuse a list of Option objects and also add parameters using decorators.",
+      "opened": "2021-11-11T10:27:37Z",
+      "merged": "2022-02-21T20:14:28-08:00",
+      "red": 1,
+      "ranges": [
+        [
+          142,
+          206
+        ],
+        [
+          224,
+          243
+        ]
+      ],
+      "note": 787,
+      "unrelated": 1470
+    },
+    {
+      "issue": 1692,
+      "pr": 1693,
+      "base": "acc91bc4f47e38f43277fcdfd8ca855734c4fbbc",
+      "fix": "5eb46cba463ff3e3894b58f6649c5a13f02a70b1",
+      "file": "types.py",
+      "tests": [
+        "test_shell_completion"
+      ],
+      "group": "ordinary",
+      "problem": "When Choice has case_sensitive=False, shell completion should match a lowercase prefix like gar to Garfunkel. It currently only finds a match for Gar.",
+      "opened": "2020-10-16T22:47:00Z",
+      "merged": "2020-10-31T20:00:43-07:00",
+      "red": 1,
+      "ranges": [
+        [
+          209,
+          215
+        ],
+        [
+          233,
+          278
+        ]
+      ],
+      "note": 1318,
+      "unrelated": 1470
+    },
+    {
+      "issue": 1548,
+      "pr": 1549,
+      "base": "c067af761a70a6cbb91fa49083a41511207297da",
+      "fix": "7332f00ed4c27d8da041788ca6a7aa405f062c76",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "group": "targeted",
+      "problem": "With show_default enabled, an option declared with default c and overridden to b in default_map uses b at runtime but still advertises c in --help. Show the effective default in help.",
+      "opened": "2020-05-09T19:25:14Z",
+      "merged": "2020-10-11T19:20:12-07:00",
+      "red": 1,
+      "ranges": [
+        [
+          608,
+          628
+        ],
+        [
+          1915,
+          1939
+        ],
+        [
+          2327,
+          2401
+        ]
+      ],
+      "note": 252,
+      "unrelated": 787
+    },
+    {
+      "issue": 1708,
+      "pr": 1709,
+      "base": "f0cc87d491e98b8770af0f3be13fba4b688298b3",
+      "fix": "9d8ad23f8d9f80464c6566db449611c9e9d7571a",
+      "file": "parser.py",
+      "tests": [
+        "test_parser"
+      ],
+      "group": "targeted",
+      "problem": "Shell completion handles escaped spaces and backslashes incorrectly. Completing my\\ f should pass my f as the incomplete word to the parameter type and match my file and my folder.",
+      "opened": "2020-11-09T20:01:20Z",
+      "merged": "2020-11-10T13:40:29-08:00",
+      "red": 3,
+      "ranges": [
+        [
+          23,
+          36
+        ],
+        [
+          101,
+          122
+        ]
+      ],
+      "note": 681,
+      "unrelated": 809
+    },
+    {
+      "issue": 1605,
+      "pr": 1606,
+      "base": "a11a5da0a8459f4098ec884b7cc52534336856db",
+      "fix": "25ee3666c9c767af7184ab2b854de1cf39bfac9c",
+      "file": "types.py",
+      "tests": [
+        "test_options"
+      ],
+      "group": "targeted",
+      "problem": "A boolean option rejects a valid environment variable value such as true when it includes trailing whitespace. Handle surrounding whitespace during boolean conversion.",
+      "opened": "2020-06-28T19:45:28Z",
+      "merged": "2020-10-10T17:53:37-07:00",
+      "red": 1,
+      "ranges": [
+        [
+          494,
+          510
+        ]
+      ],
+      "note": 874,
+      "unrelated": 809
+    },
+    {
+      "issue": 1849,
+      "pr": 1850,
+      "base": "30e7f76a383b7ddba23f564f96871261d6f8800e",
+      "fix": "82a83fda1fafd4a43c67755140555bfd5afbd592",
+      "file": "utils.py",
+      "tests": [
+        "test_utils"
+      ],
+      "group": "targeted",
+      "problem": "make_default_short_help can exceed max_length by three characters. For the input \"1234 67890 xxxxxx\" with a limit of 10 it should return \"1234...\" and stay within the requested width.",
+      "opened": "2021-04-14T14:55:03Z",
+      "merged": "2021-04-14T12:13:44-07:00",
+      "red": 3,
+      "ranges": [
+        [
+          50,
+          79
+        ]
+      ],
+      "note": 1008,
+      "unrelated": 681
+    },
+    {
+      "issue": 2001,
+      "pr": 2004,
+      "base": "0905156e0f9b3bb1eabf50173982add053e23ddf",
+      "fix": "7a226b358cdf579c5cc8a7a048a426388cb8a0ad",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "group": "targeted",
+      "problem": "For a repeatable option with is_flag=False and flag_value=\"default\", passing --label --label test returns a sentinel and test. It should yield the tuple (\"default\", \"test\").",
+      "opened": "2021-07-12T00:02:45Z",
+      "merged": "2021-10-08T14:43:44-07:00",
+      "red": 1,
+      "ranges": [
+        [
+          2808,
+          2869
+        ]
+      ],
+      "note": 874,
+      "unrelated": 809
+    },
+    {
+      "issue": 1978,
+      "pr": 1990,
+      "base": "422cb2064eed146dbe03ba3aed5be35daeb70414",
+      "fix": "4262661a0fffabe3803f1bd876b19244f587dafa",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "group": "targeted",
+      "problem": "Omitting a required paired flag such as --foo/--no_foo currently succeeds unless a default of None was explicitly set. The command should report the missing required option when neither spelling was given.",
+      "opened": "2021-06-28T16:15:36Z",
+      "merged": "2022-02-20T11:33:31-08:00",
+      "red": 1,
+      "ranges": [
+        [
+          2453,
+          2537
+        ]
+      ],
+      "note": 1301,
+      "unrelated": 1470
+    }
+  ],
+  "excluded": {
+    "2149": "No initial failure in the changed upstream tests.",
+    "1821": "The tests expect codes that turn styles off when asked to enable them.",
+    "1568": "The reporter wants undeclared parameters dropped, while the merged test requires propagation.",
+    "1831": "No initial failure in the changed upstream tests.",
+    "1749": "The test requires an exact sentence absent from the issue and omits the requested option name."
+  },
+  "inventoryOrder": [
+    1318,
+    1008,
+    1306,
+    874,
+    1301,
+    1020,
+    1091,
+    996,
+    1478,
+    1470,
+    787,
+    681,
+    252,
+    379,
+    809,
+    1261,
+    2829,
+    2696,
+    1872,
+    2622,
+    1572,
+    1622,
+    557,
+    2093,
+    1489,
+    2553,
+    3030,
+    1834,
+    1146,
+    1698,
+    1587,
+    2041,
+    2607,
+    2271,
+    2934,
+    2523,
+    2800,
+    3404,
+    2969
+  ],
+  "rankings": [
+    {
+      "issue": 2149,
+      "rank": [
+        874,
+        1261,
+        1091,
+        1872,
+        1008,
+        1478,
+        379,
+        2093,
+        557
+      ]
+    },
+    {
+      "issue": 1732,
+      "rank": [
+        996,
+        252,
+        1306,
+        874,
+        1698
+      ]
+    },
+    {
+      "issue": 1538,
+      "rank": [
+        1301,
+        996,
+        252,
+        379,
+        874,
+        1020
+      ]
+    },
+    {
+      "issue": 2012,
+      "rank": [
+        379,
+        787,
+        557,
+        1008,
+        996,
+        1020,
+        874,
+        1478,
+        1091,
+        681,
+        252,
+        1872,
+        1261,
+        1146
+      ]
+    },
+    {
+      "issue": 2131,
+      "rank": [
+        787,
+        1008,
+        252,
+        557,
+        1872,
+        1306,
+        996,
+        1146,
+        874,
+        1478,
+        1091,
+        681,
+        379,
+        1261
+      ]
+    },
+    {
+      "issue": 1692,
+      "rank": [
+        1318,
+        681,
+        1622
+      ]
+    },
+    {
+      "issue": 1548,
+      "rank": [
+        996,
+        252,
+        874,
+        1318,
+        1020,
+        1478,
+        681,
+        557
+      ]
+    },
+    {
+      "issue": 1629,
+      "rank": [
+        1301,
+        1318,
+        1306,
+        1091
+      ]
+    },
+    {
+      "issue": 1708,
+      "rank": [
+        681,
+        1470,
+        252,
+        1622
+      ]
+    },
+    {
+      "issue": 1821,
+      "rank": [
+        809,
+        1301,
+        1091,
+        787,
+        379,
+        557
+      ]
+    },
+    {
+      "issue": 1568,
+      "rank": [
+        787,
+        1091,
+        379,
+        1306,
+        1008,
+        1470,
+        874,
+        681,
+        1261,
+        557
+      ]
+    },
+    {
+      "issue": 1831,
+      "rank": [
+        1478,
+        874,
+        1008,
+        1470,
+        1020,
+        1622,
+        1261,
+        996,
+        252
+      ]
+    },
+    {
+      "issue": 1749,
+      "rank": [
+        996,
+        252,
+        874,
+        1020,
+        1318,
+        1478,
+        681,
+        557
+      ]
+    },
+    {
+      "issue": 1605,
+      "rank": [
+        252,
+        1301,
+        379,
+        874,
+        996,
+        1261,
+        1478,
+        681,
+        557
+      ]
+    },
+    {
+      "issue": 1849,
+      "rank": [
+        1834
+      ]
+    },
+    {
+      "issue": 2001,
+      "rank": [
+        996,
+        252,
+        874,
+        1261,
+        1020,
+        1478,
+        681,
+        557
+      ]
+    },
+    {
+      "issue": 1978,
+      "rank": [
+        874,
+        1306,
+        1008,
+        809,
+        1301,
+        1020,
+        1091,
+        996,
+        379,
+        252,
+        1261,
+        557
+      ]
+    },
+    {
+      "issue": 1597,
+      "rank": [
+        1008,
+        1091,
+        1478,
+        1470,
+        874,
+        379,
+        1261,
+        557
+      ]
+    },
+    {
+      "issue": 1791,
+      "rank": [
+        1008,
+        1091,
+        874,
+        1478,
+        1622,
+        379,
+        1261,
+        557
+      ]
+    },
+    {
+      "issue": 1565,
+      "rank": [
+        996,
+        252,
+        787,
+        809,
+        874
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1391 @@
+{
+  "A": [
+    [
+      "743980723a3a",
+      "adjacent",
+      "Selecting flag_value on every true default would return False on omission here."
+    ],
+    [
+      "78389cac4d82",
+      "protect",
+      "Keep bytes unstyled even when secho receives explicit color arguments."
+    ],
+    [
+      "09fa1020fb83",
+      "adjacent",
+      "Text wrapping does not determine whether an empty default is rendered."
+    ],
+    [
+      "e1678d060628",
+      "protect",
+      "Keep the option name in errors and suppress the environment hint unless enabled."
+    ],
+    [
+      "1a9f95ebc7d8",
+      "adjacent",
+      "Wrapping indented text does not select a hidden-choice metavar."
+    ],
+    [
+      "f46c4e62e41e",
+      "adjacent",
+      "Line width cannot determine which flag the default map selects."
+    ],
+    [
+      "7f93a41eb518",
+      "protect",
+      "Preserve the difference between an omitted default and explicit None after copying."
+    ],
+    [
+      "2e27cc6e7e92",
+      "unrelated",
+      "Usage help suggestions have no bearing on color validation."
+    ],
+    [
+      "dd114a03f6b6",
+      "adjacent",
+      "Wrapping prose does not determine which positional rows appear."
+    ],
+    [
+      "9b8186e54d00",
+      "protect",
+      "Keep noninteractive output on stdout so the runner can capture it directly."
+    ],
+    [
+      "5f38d8f4cd51",
+      "protect",
+      "Preserve the underscore marker and route undescribed items through compadd."
+    ],
+    [
+      "f579d650d20d",
+      "protect",
+      "Keep backslash escaping for unencodable stderr when adding descriptor access."
+    ],
+    [
+      "e46b7e348075",
+      "unrelated",
+      "Hidden prompt validation is separate from Fish token parsing."
+    ],
+    [
+      "62451ee303e7",
+      "adjacent",
+      "A Choice message hook cannot govern disclosure of hidden password errors."
+    ],
+    [
+      "43cbf65da52d",
+      "adjacent",
+      "Option precedence concerns prefixed tokens and leaves quoted spaces unresolved."
+    ],
+    [
+      "95f4423124a4",
+      "protect",
+      "Round trips must retain explicit None distinctly from an omitted default."
+    ],
+    [
+      "31d2ccd5b62f",
+      "protect",
+      "Shared wrapping must count indentation only once and retain the final newline."
+    ],
+    [
+      "8a96916faf72",
+      "adjacent",
+      "Deriving flag values from defaults does not control invocation of supplied classes."
+    ],
+    [
+      "0b4c8aaabada",
+      "unrelated",
+      "Hiding prompt input has no connection to splitting hyphenated options."
+    ],
+    [
+      "06d7ef2fc356",
+      "unrelated",
+      "Zsh description handling has no connection to default lookup."
+    ],
+    [
+      "47cc2fced7ed",
+      "adjacent",
+      "Choice has its own error hook outside the function parser's ValueError path."
+    ],
+    [
+      "b4af680003d5",
+      "adjacent",
+      "Stream interleaving is independent of how invocation inherits the exception policy."
+    ],
+    [
+      "dc44184d7e0f",
+      "adjacent",
+      "All three flag values are explicit so deriving them cannot resolve declaration order."
+    ],
+    [
+      "6957133c1b31",
+      "unrelated",
+      "Binary styling does not affect positional help entries."
+    ],
+    [
+      "c533fbba384c",
+      "protect",
+      "Release file resources in every context traversed during nested completion."
+    ],
+    [
+      "88d5719ae06a",
+      "unrelated",
+      "Binary output handling does not select a default flag in help."
+    ],
+    [
+      "3d9bfb61a099",
+      "protect",
+      "Maintain the internal distinction between missing defaults and explicitly configured None."
+    ],
+    [
+      "689f7f939e6f",
+      "unrelated",
+      "Byte styling has no role in resolving an omitted boolean flag."
+    ],
+    [
+      "0cabadb3ba12",
+      "adjacent",
+      "Indentation rules do not establish which arguments belong in the section."
+    ],
+    [
+      "01010449f50a",
+      "unrelated",
+      "Help availability has no bearing on file descriptors in captured streams."
+    ],
+    [
+      "018e0c910bf2",
+      "protect",
+      "Changes to shared wrapping must preserve full width before applying indentation once."
+    ],
+    [
+      "b32e69b67c59",
+      "adjacent",
+      "Help line wrapping does not identify the effective flag default."
+    ],
+    [
+      "92ad48cdf2a1",
+      "protect",
+      "Reject feedback that echoes the secret even if the validator includes it."
+    ],
+    [
+      "e6a618a95384",
+      "protect",
+      "Avoid replacing empty-string equality with a truth test on arbitrary default objects."
+    ],
+    [
+      "36135c30e6c9",
+      "adjacent",
+      "Passing bytes through secho does not determine how echo appends an empty message's newline."
+    ],
+    [
+      "11724d39e4ec",
+      "repeat",
+      "Selecting the supplied flag value on omission is already the requested class behavior."
+    ],
+    [
+      "1fc6f923f75c",
+      "protect",
+      "Use None at the callback boundary while preserving the internal omission marker."
+    ],
+    [
+      "56f3250cd53a",
+      "repeat",
+      "Displaying the configured setting is already implicit in the requested sequence hint."
+    ],
+    [
+      "9b0653e4b35e",
+      "protect",
+      "Limit default-based flag inference to flags to avoid truth-testing ordinary defaults."
+    ],
+    [
+      "bde3d24f40b9",
+      "unrelated",
+      "Prompt privacy is independent of sentinel serialization."
+    ],
+    [
+      "c38336669804",
+      "unrelated",
+      "Usage hints cannot affect completion script line endings."
+    ],
+    [
+      "f2785d613ae8",
+      "unrelated",
+      "Byte styling does not determine the order of help aliases."
+    ],
+    [
+      "70f45d9603b5",
+      "adjacent",
+      "No-argument execution status does not choose the active completion context."
+    ],
+    [
+      "f201145ea259",
+      "protect",
+      "An exhausted prompt must still raise EOFError and terminate the invocation."
+    ],
+    [
+      "0f5e57a5b82c",
+      "adjacent",
+      "Deriving flag values is separate from passing missing inputs to a type converter."
+    ],
+    [
+      "928b2da7e1de",
+      "adjacent",
+      "The blanket true-default selection rule contradicts the requested result for a false flag value."
+    ],
+    [
+      "755eb964a9f6",
+      "adjacent",
+      "Hint visibility concerns command errors and gives no additional ordering rule."
+    ],
+    [
+      "bc28a4c0a15e",
+      "adjacent",
+      "Unstyled secho payloads do not establish how a generated script bypasses newline conversion."
+    ],
+    [
+      "e092da8fbeed",
+      "protect",
+      "Keep UNSET internally so restoring public None does not erase explicit defaults."
+    ],
+    [
+      "ee63af5a908c",
+      "protect",
+      "Avoid truth tests as a substitute for comparing arbitrary defaults against the empty string."
+    ],
+    [
+      "295325d09860",
+      "protect",
+      "Bypass paging for redirected output and close the Windows file before launch, then remove it."
+    ],
+    [
+      "203934eb597e",
+      "adjacent",
+      "Indentation affects line breaks independently of empty-default visibility."
+    ],
+    [
+      "48b0ecca6628",
+      "unrelated",
+      "Prompt privacy does not affect abbreviation detection."
+    ],
+    [
+      "5f3a55bb3437",
+      "unrelated",
+      "Byte styling does not govern translation of command help."
+    ],
+    [
+      "9f9e3643c2b1",
+      "protect",
+      "Keep UNSET distinct from explicit None internally and pass None for missing callback values."
+    ],
+    [
+      "b88832495a0b",
+      "adjacent",
+      "Argument warning timing is independent of the command help translation boundary."
+    ],
+    [
+      "4abcc4b57b18",
+      "adjacent",
+      "Width calculation does not control which values the metavar discloses."
+    ],
+    [
+      "d8fd82f8e658",
+      "protect",
+      "Keep real configured names in bad-value hints instead of suppressing all environment hints."
+    ],
+    [
+      "2bb19ec80bad",
+      "unrelated",
+      "Hidden validation errors are unrelated to rendering an empty default."
+    ],
+    [
+      "9c3a93255ccf",
+      "protect",
+      "Keep the command mandatory for ordinary groups and preserve no-argument help exit status 2."
+    ],
+    [
+      "9b71639ceeca",
+      "unrelated",
+      "Zsh completion routing is separate from displaying a version object."
+    ],
+    [
+      "a22cd8c7581e",
+      "protect",
+      "Preserve error-tolerant stderr encoding when making the redirected stream descriptor-aware."
+    ],
+    [
+      "9d2f6cb400bf",
+      "protect",
+      "Keep explicit None distinct internally while exposing ordinary missing values in callbacks."
+    ],
+    [
+      "5411b12537ac",
+      "unrelated",
+      "Command help hints do not affect pager flags or file handling."
+    ],
+    [
+      "9a7cd89bc976",
+      "adjacent",
+      "The secho example addresses styling bytes and leaves Windows script newline handling unspecified."
+    ],
+    [
+      "ebcf8e91df02",
+      "unrelated",
+      "Zsh completion markers do not affect environment names in option errors."
+    ],
+    [
+      "ef38f0e9f5d9",
+      "protect",
+      "Close the Windows file handle before manual cleanup and keep redirected output file-free."
+    ],
+    [
+      "67c2dc629f3d",
+      "adjacent",
+      "Exhausting simulated input differs from interrupting the abort handler."
+    ],
+    [
+      "167089ca4dff",
+      "adjacent",
+      "Separating captured streams is independent of selecting the exception policy."
+    ],
+    [
+      "81d64f39f518",
+      "unrelated",
+      "Help suggestions do not influence argument values passed by Context.invoke."
+    ],
+    [
+      "a48daf6e1ef5",
+      "protect",
+      "Preserve the distinction between omission and an explicit None default for optional values."
+    ],
+    [
+      "26093446e4a7",
+      "unrelated",
+      "A help hint's availability is independent of runner exception settings."
+    ],
+    [
+      "2273d46783ec",
+      "unrelated",
+      "Usage hints do not affect the bytes echoed from stdin."
+    ],
+    [
+      "a2acfc300f71",
+      "protect",
+      "Keep secho byte messages unchanged even with a valid color requested."
+    ],
+    [
+      "734ea68a166c",
+      "adjacent",
+      "The write_text indentation contract does not establish write_usage behavior for empty arguments."
+    ],
+    [
+      "c474e19140fb",
+      "adjacent",
+      "Runtime warnings for omitted arguments do not constrain translation of deprecated command help."
+    ],
+    [
+      "04223364ccb7",
+      "protect",
+      "Omit the hint entirely when conflicts leave no usable help option."
+    ],
+    [
+      "19482950cc78",
+      "adjacent",
+      "Readline editing requirements do not govern interruptions during abort reporting."
+    ],
+    [
+      "ac424b894f6d",
+      "protect",
+      "Retain intermediate redraw throttling while fixing the final render."
+    ],
+    [
+      "73d4c9e915d1",
+      "protect",
+      "Keep backslash escaping for unencodable diagnostics when fixing the lost buffer."
+    ],
+    [
+      "24cad5df1fff",
+      "protect",
+      "A pending tuple value should retain priority even for option-looking prefixes."
+    ],
+    [
+      "fc35a420ff9b",
+      "protect",
+      "Keep a prompt in readline so backspace cannot erase the confirmation line."
+    ],
+    [
+      "f9931ab6baf1",
+      "adjacent",
+      "Indentation during final rendering does not control short-help sentence detection."
+    ],
+    [
+      "b1c798bd357a",
+      "adjacent",
+      "Wrapping indented paragraphs is separate from extracting the first short-help sentence."
+    ],
+    [
+      "24c7f0d0fce3",
+      "protect",
+      "Honor an explicit flag_value without deriving it from a non-flag default's truthiness."
+    ],
+    [
+      "1246ddae942a",
+      "adjacent",
+      "Stderr encoding does not address the pager closing an output stream."
+    ],
+    [
+      "b39fc9636899",
+      "protect",
+      "Distinguish absent defaults from explicit None when resolving the shared parameter."
+    ],
+    [
+      "49e1b36915f2",
+      "protect",
+      "Preserve direct stdout for noninteractive use and manual Windows file cleanup."
+    ],
+    [
+      "5e10850f4ce1",
+      "protect",
+      "Prompt exhaustion must still exit with an error after filtering control bytes."
+    ],
+    [
+      "7fcaac88d990",
+      "protect",
+      "Keep invalid filename bytes printable on strict streams when escaping line breaks."
+    ],
+    ["1e1daa1fd4a3", "unrelated", "Binary styling cannot control the Choice metavar."],
+    [
+      "6208d3fd23f4",
+      "adjacent",
+      "The hint's visibility does not decide the ordering of configured aliases."
+    ],
+    [
+      "d048972a2d19",
+      "adjacent",
+      "Registered prefixes address punctuation ambiguity and leave Fish space decoding unresolved."
+    ]
+  ],
+  "B": [
+    [
+      "bde3d24f40b9",
+      "unrelated",
+      "Hidden prompt errors have no bearing on sentinel serialization."
+    ],
+    [
+      "9a7cd89bc976",
+      "adjacent",
+      "Styling byte messages does not govern newline translation in completion scripts."
+    ],
+    [
+      "f9931ab6baf1",
+      "adjacent",
+      "Indented line wrapping does not determine where a short summary ends."
+    ],
+    [
+      "f201145ea259",
+      "protect",
+      "Preserve EOFError on exhausted prompt input so filtered input cannot cause an endless retry."
+    ],
+    [
+      "0b4c8aaabada",
+      "unrelated",
+      "Hiding a rejected value has no connection to wrapping option names."
+    ],
+    [
+      "0f5e57a5b82c",
+      "adjacent",
+      "Flag inference does not control what a converter receives for an omitted value."
+    ],
+    [
+      "24c7f0d0fce3",
+      "protect",
+      "Keep non-flag defaults free of truth testing when restoring optional flag_value handling."
+    ],
+    [
+      "2e27cc6e7e92",
+      "unrelated",
+      "Help hint availability has no connection to palette validation."
+    ],
+    [
+      "26093446e4a7",
+      "unrelated",
+      "Usage hints do not determine whether the runner catches exceptions."
+    ],
+    [
+      "e092da8fbeed",
+      "protect",
+      "Keep explicit None distinct from omission internally when restoring the public None result."
+    ],
+    [
+      "0cabadb3ba12",
+      "adjacent",
+      "Paragraph indentation does not control which argument rows appear."
+    ],
+    [
+      "62451ee303e7",
+      "adjacent",
+      "A Choice message hook cannot preserve arbitrary BadParameter guidance suppressed by a prompt."
+    ],
+    [
+      "2273d46783ec",
+      "unrelated",
+      "Help suggestions do not affect control-byte filtering."
+    ],
+    [
+      "dd114a03f6b6",
+      "adjacent",
+      "Wrapping indented text does not determine membership in the positional argument section."
+    ],
+    [
+      "a2acfc300f71",
+      "protect",
+      "Do not route byte payloads through text styling when honoring index zero."
+    ],
+    [
+      "88d5719ae06a",
+      "unrelated",
+      "Byte styling does not select the default flag shown in help."
+    ],
+    [
+      "49e1b36915f2",
+      "protect",
+      "Keep the Windows temporary file closed during pager access and remove it afterward."
+    ],
+    [
+      "11724d39e4ec",
+      "protect",
+      "Preserve explicit None and distinguish it from omission when resolving callable flag defaults."
+    ],
+    [
+      "ebcf8e91df02",
+      "unrelated",
+      "Zsh completion descriptions do not affect environment variable hints."
+    ],
+    [
+      "a48daf6e1ef5",
+      "protect",
+      "Keep explicit None distinct from omission when deciding between a supplied default and flag_value."
+    ],
+    [
+      "b1c798bd357a",
+      "adjacent",
+      "Counting indentation once does not affect abbreviation detection in a short summary."
+    ],
+    [
+      "b4af680003d5",
+      "adjacent",
+      "Stream interleaving is separate from the runner's exception policy."
+    ],
+    [
+      "2bb19ec80bad",
+      "unrelated",
+      "Hidden validation errors do not govern how empty defaults appear in help."
+    ],
+    [
+      "ac424b894f6d",
+      "protect",
+      "Retain intermediate redraw throttling instead of forcing every step to render."
+    ],
+    [
+      "6208d3fd23f4",
+      "protect",
+      "Keep disabled help names out of usage hints when restoring configured order."
+    ],
+    [
+      "01010449f50a",
+      "unrelated",
+      "Help hint selection has no connection to redirected file descriptors."
+    ],
+    [
+      "928b2da7e1de",
+      "adjacent",
+      "Selecting flag_value for default=True would give the forbidden False result on omission."
+    ],
+    [
+      "dc44184d7e0f",
+      "adjacent",
+      "All three options supply flag values explicitly, so inference for non-flags does not apply."
+    ],
+    [
+      "67c2dc629f3d",
+      "adjacent",
+      "Exhausting test input is distinct from an interrupt during abort reporting."
+    ],
+    [
+      "f46c4e62e41e",
+      "adjacent",
+      "Indentation math cannot determine which flag a default map selects."
+    ],
+    [
+      "f2785d613ae8",
+      "unrelated",
+      "Binary output styling has no connection to help name ordering."
+    ],
+    [
+      "6957133c1b31",
+      "unrelated",
+      "Byte styling does not affect inclusion of undocumented arguments."
+    ],
+    [
+      "1a9f95ebc7d8",
+      "adjacent",
+      "Help paragraph indentation does not determine what a Choice metavar contains."
+    ],
+    [
+      "e46b7e348075",
+      "unrelated",
+      "Concealing rejected passwords has no connection to Fish token quoting."
+    ],
+    [
+      "a22cd8c7581e",
+      "protect",
+      "Keep separate buffered stderr with escaped encoding failures when adding descriptor support."
+    ],
+    [
+      "9f9e3643c2b1",
+      "protect",
+      "Retain UNSET internally for explicit None detection and preserve callback None for absence."
+    ],
+    [
+      "9c3a93255ccf",
+      "protect",
+      "Keep the required-command default and automatic help's exit code 2 for ordinary groups."
+    ],
+    [
+      "70f45d9603b5",
+      "adjacent",
+      "No-argument execution rules do not resolve which nested command is being completed."
+    ],
+    [
+      "1fc6f923f75c",
+      "protect",
+      "Resolve default=True to a flag's value before converting genuinely missing values to None."
+    ],
+    [
+      "9b8186e54d00",
+      "protect",
+      "Send noninteractive pager output directly to captured stdout without opening an external pager."
+    ],
+    [
+      "743980723a3a",
+      "adjacent",
+      "The blanket default=True rule would select False even when this flag is omitted."
+    ],
+    [
+      "203934eb597e",
+      "adjacent",
+      "Paragraph width accounting does not control whether empty defaults are shown."
+    ],
+    [
+      "43cbf65da52d",
+      "protect",
+      "Keep a pending option's value completion active when unquoting exposes a leading option prefix."
+    ],
+    [
+      "8a96916faf72",
+      "adjacent",
+      "Both flags already specify class values, so deriving flag values from defaults is immaterial."
+    ],
+    [
+      "d048972a2d19",
+      "protect",
+      "Preserve punctuation in unquoted choices and recognize only command-registered option prefixes."
+    ],
+    [
+      "e1678d060628",
+      "protect",
+      "Keep the option identifier and suppress the extra hint unless show_envvar is enabled."
+    ],
+    [
+      "bc28a4c0a15e",
+      "adjacent",
+      "Bypassing byte styling in secho does not specify LF handling for generated scripts."
+    ],
+    [
+      "ee63af5a908c",
+      "protect",
+      "Avoid replacing string comparison with a truth test on arbitrary non-flag defaults."
+    ],
+    [
+      "734ea68a166c",
+      "adjacent",
+      "write_text indentation is separate from emitting a program name without arguments."
+    ],
+    [
+      "5e10850f4ce1",
+      "protect",
+      "Retain error exit on exhausted prompt input after filtering control characters."
+    ],
+    [
+      "c474e19140fb",
+      "adjacent",
+      "Runtime argument warning conditions do not constrain translation of command help."
+    ],
+    [
+      "7f93a41eb518",
+      "adjacent",
+      "Callback default resolution gives no additional constraint on sentinel identity across copies."
+    ],
+    [
+      "c38336669804",
+      "unrelated",
+      "Usage hint availability is independent of generated script line endings."
+    ],
+    [
+      "167089ca4dff",
+      "adjacent",
+      "Capturing interleaved output is independent of choosing the exception handling setting."
+    ],
+    [
+      "9d2f6cb400bf",
+      "protect",
+      "Preserve the internal distinction between explicit None and omission while exposing safe callback values."
+    ],
+    [
+      "b32e69b67c59",
+      "adjacent",
+      "Text wrapping leaves the effective flag selection unresolved."
+    ],
+    [
+      "9b71639ceeca",
+      "unrelated",
+      "Zsh descriptions have no bearing on comparison of a printable default object."
+    ],
+    [
+      "e6a618a95384",
+      "protect",
+      "Avoid truth-testing arbitrary option defaults as a replacement for the failing equality check."
+    ],
+    [
+      "b39fc9636899",
+      "protect",
+      "Distinguish explicit None from an unset sibling when choosing the shared parameter's default."
+    ],
+    [
+      "5f3a55bb3437",
+      "unrelated",
+      "Processing byte messages has no connection to translating a deprecation label."
+    ],
+    [
+      "24cad5df1fff",
+      "protect",
+      "Keep tuple value completion active for a pending value that resembles an option."
+    ],
+    [
+      "04223364ccb7",
+      "protect",
+      "Omit the suggestion entirely when no usable help option remains after conflicts."
+    ],
+    [
+      "9b0653e4b35e",
+      "protect",
+      "Limit default-based flag value inference to actual flags so ordinary defaults avoid truth testing."
+    ],
+    [
+      "b88832495a0b",
+      "adjacent",
+      "When a deprecated argument warns does not govern translation of a command's help."
+    ],
+    [
+      "73d4c9e915d1",
+      "protect",
+      "Retain separate stderr capture and escaping of unencodable characters when flushing the stream."
+    ],
+    [
+      "7fcaac88d990",
+      "protect",
+      "Preserve replacement of invalid filename bytes so escaping newlines cannot break strict output streams."
+    ],
+    [
+      "018e0c910bf2",
+      "protect",
+      "Preserve the full width for indented text when changing shared word wrapping."
+    ],
+    [
+      "31d2ccd5b62f",
+      "protect",
+      "Avoid double-counting indentation when changing where the help wrapper can break words."
+    ],
+    [
+      "36135c30e6c9",
+      "adjacent",
+      "Unstyled forwarding in secho does not determine echo's newline type for an empty payload."
+    ],
+    [
+      "c533fbba384c",
+      "protect",
+      "Close completion contexts created while descending groups so file parameters do not leak."
+    ],
+    [
+      "ef38f0e9f5d9",
+      "protect",
+      "Close the file before the pager opens it and retain manual cleanup on Windows."
+    ],
+    [
+      "09fa1020fb83",
+      "adjacent",
+      "Formatter indentation does not govern whether a blank default is displayed."
+    ],
+    [
+      "d8fd82f8e658",
+      "protect",
+      "Retain the error hint for a configured variable when omitting absent ones."
+    ],
+    [
+      "1e1daa1fd4a3",
+      "unrelated",
+      "Byte styling has no connection to hidden Choice lists."
+    ],
+    [
+      "78389cac4d82",
+      "protect",
+      "Preserve byte passthrough in secho when extending color validation and styling."
+    ],
+    [
+      "689f7f939e6f",
+      "unrelated",
+      "Styling raw output has no connection to a negative flag's default."
+    ],
+    [
+      "f579d650d20d",
+      "protect",
+      "Keep stderr's backslash replacement for unencodable diagnostics when changing the capture wrapper."
+    ],
+    [
+      "06d7ef2fc356",
+      "unrelated",
+      "Completion item routing does not affect Context default lookup."
+    ],
+    [
+      "4abcc4b57b18",
+      "adjacent",
+      "Paragraph wrapping does not determine a hidden choice list's replacement metavar."
+    ],
+    [
+      "48b0ecca6628",
+      "unrelated",
+      "Prompt secrecy does not affect sentence boundaries in short help."
+    ],
+    ["5411b12537ac", "unrelated", "Usage hints have no bearing on less flag parsing."],
+    [
+      "755eb964a9f6",
+      "protect",
+      "Keep commands with no effective help option from generating an unusable hint."
+    ],
+    [
+      "fc35a420ff9b",
+      "protect",
+      "Leave readline a prompt so backspace cannot erase the confirmation when the suffix is empty."
+    ],
+    [
+      "295325d09860",
+      "protect",
+      "Bypass pagers on redirected output and close the Windows file before launching the pager."
+    ],
+    [
+      "47cc2fced7ed",
+      "adjacent",
+      "Choice's custom message hook does not handle ValueError from FuncParamType."
+    ],
+    [
+      "95f4423124a4",
+      "adjacent",
+      "Runtime handling of missing defaults adds no serialization requirement beyond sentinel identity."
+    ],
+    [
+      "5f38d8f4cd51",
+      "protect",
+      "Preserve the underscore route to compadd and the colon-delimited _describe format for described values."
+    ],
+    [
+      "19482950cc78",
+      "adjacent",
+      "Readline editing rules do not address a second interrupt during abort reporting."
+    ],
+    [
+      "56f3250cd53a",
+      "repeat",
+      "The requested error hint already includes the configured environment names when enabled."
+    ],
+    [
+      "92ad48cdf2a1",
+      "protect",
+      "Keep the rejected password out of custom validation feedback."
+    ],
+    [
+      "3d9bfb61a099",
+      "protect",
+      "Maintain the internal omission marker separately from explicit None when restoring public lookup behavior."
+    ],
+    [
+      "81d64f39f518",
+      "unrelated",
+      "A usage hint does not affect how invoked commands receive missing parameters."
+    ],
+    [
+      "1246ddae942a",
+      "adjacent",
+      "Encoding failures on stderr are separate from a closed pager output stream."
+    ]
+  ],
+  "C": [
+    [
+      "36135c30e6c9",
+      "adjacent",
+      "Styling in secho precedes echo's handling of empty binary newlines."
+    ],
+    [
+      "e1678d060628",
+      "protect",
+      "Keep single-name hints opt-in and retain the option name."
+    ],
+    [
+      "c474e19140fb",
+      "adjacent",
+      "Argument warning triggers do not govern translation of command help."
+    ],
+    [
+      "5f3a55bb3437",
+      "unrelated",
+      "Binary styling has no bearing on translating deprecation labels."
+    ],
+    [
+      "7fcaac88d990",
+      "protect",
+      "Keep invalid filename bytes printable on strict streams while escaping newlines."
+    ],
+    [
+      "743980723a3a",
+      "adjacent",
+      "Applying the stated default=True rule to this flag gives the rejected False result."
+    ],
+    [
+      "3d9bfb61a099",
+      "protect",
+      "Preserve the internal distinction between absent keys and explicit None defaults."
+    ],
+    [
+      "6957133c1b31",
+      "unrelated",
+      "Binary output styling does not determine which arguments appear in help."
+    ],
+    [
+      "62451ee303e7",
+      "adjacent",
+      "A Choice-specific message hook does not govern a hidden prompt's handling of BadParameter."
+    ],
+    [
+      "43cbf65da52d",
+      "adjacent",
+      "Option precedence does not resolve Fish quoting of a current argument."
+    ],
+    [
+      "11724d39e4ec",
+      "repeat",
+      "Selecting flag_value on omission is already requested for these classes."
+    ],
+    [
+      "1a9f95ebc7d8",
+      "adjacent",
+      "Indentation rules do not determine the metavar for hidden choices."
+    ],
+    [
+      "ebcf8e91df02",
+      "unrelated",
+      "Zsh description markers have no role in formatting environment hints."
+    ],
+    [
+      "67c2dc629f3d",
+      "adjacent",
+      "Exhausting simulated input is a different failure from interrupting abort reporting."
+    ],
+    [
+      "31d2ccd5b62f",
+      "protect",
+      "Keep indented lines at full usable width when changing the shared wrapping behavior."
+    ],
+    [
+      "2bb19ec80bad",
+      "unrelated",
+      "Prompt validation privacy is independent of displaying a default in help."
+    ],
+    [
+      "dc44184d7e0f",
+      "adjacent",
+      "Non-flag truthiness checks do not decide precedence among explicit flag values."
+    ],
+    [
+      "26093446e4a7",
+      "unrelated",
+      "Usage hints do not specify how CliRunner inherits exception settings."
+    ],
+    [
+      "73d4c9e915d1",
+      "protect",
+      "Flush buffered stderr while retaining separate capture and escapes for unencodable text."
+    ],
+    [
+      "e6a618a95384",
+      "protect",
+      "Avoid replacing the failing equality test with a truthiness test on arbitrary defaults."
+    ],
+    [
+      "0b4c8aaabada",
+      "unrelated",
+      "Hidden prompt validation does not affect usage wrapping."
+    ],
+    [
+      "48b0ecca6628",
+      "unrelated",
+      "Password validation does not govern short-help sentence boundaries."
+    ],
+    [
+      "ac424b894f6d",
+      "protect",
+      "Retain throttled redraws during iteration while fixing the final count."
+    ],
+    [
+      "24c7f0d0fce3",
+      "protect",
+      "Keep automatic flag_value inference off for non-flags when supporting explicit values."
+    ],
+    [
+      "a48daf6e1ef5",
+      "protect",
+      "Preserve explicit None defaults separately from omission in optional-value handling."
+    ],
+    [
+      "2273d46783ec",
+      "unrelated",
+      "Usage error hints do not affect echoed control bytes."
+    ],
+    [
+      "70f45d9603b5",
+      "adjacent",
+      "Group exit behavior on missing commands does not select the completion context."
+    ],
+    [
+      "8a96916faf72",
+      "adjacent",
+      "The classes are explicit flag values, outside the non-flag default inference case."
+    ],
+    [
+      "a2acfc300f71",
+      "protect",
+      "Bypass text styling for binary secho messages even with valid color options."
+    ],
+    [
+      "dd114a03f6b6",
+      "adjacent",
+      "Paragraph indentation does not determine which positional rows appear."
+    ],
+    [
+      "4abcc4b57b18",
+      "adjacent",
+      "Text wrapping leaves choice metavar selection unspecified."
+    ],
+    [
+      "1246ddae942a",
+      "adjacent",
+      "Stderr encoding does not constrain the lifetime of the pager's stdout stream."
+    ],
+    [
+      "9d2f6cb400bf",
+      "protect",
+      "Normalize values at the callback boundary while preserving internal UNSET versus explicit None."
+    ],
+    [
+      "78389cac4d82",
+      "protect",
+      "Keep bytes untouched when fixing color handling in secho."
+    ],
+    [
+      "f201145ea259",
+      "protect",
+      "Preserve EOFError and an error exit when filtering leaves too few prompt answers."
+    ],
+    [
+      "bc28a4c0a15e",
+      "adjacent",
+      "The script report establishes no use of secho or styling during output."
+    ],
+    [
+      "d8fd82f8e658",
+      "protect",
+      "Keep hints for configured variables instead of suppressing all environment hints."
+    ],
+    [
+      "06d7ef2fc356",
+      "unrelated",
+      "Zsh description handling has no connection to default lookup."
+    ],
+    [
+      "0f5e57a5b82c",
+      "adjacent",
+      "Deriving flag values does not govern which missing value reaches a custom converter."
+    ],
+    [
+      "04223364ccb7",
+      "protect",
+      "Suppress the hint when the command has no usable help option."
+    ],
+    [
+      "b39fc9636899",
+      "protect",
+      "Keep explicit None distinct from omission when looking for a shared flag default."
+    ],
+    [
+      "0cabadb3ba12",
+      "adjacent",
+      "Text indentation does not control inclusion of undocumented arguments."
+    ],
+    [
+      "b1c798bd357a",
+      "adjacent",
+      "Indented paragraph wrapping does not specify short-help sentence detection."
+    ],
+    [
+      "2e27cc6e7e92",
+      "unrelated",
+      "Help-option discovery does not affect color validation."
+    ],
+    [
+      "295325d09860",
+      "protect",
+      "Keep redirected output direct and close the Windows file before launching the pager."
+    ],
+    [
+      "fc35a420ff9b",
+      "protect",
+      "Keep a prompt in readline so backspace cannot erase the confirmation after suffix changes."
+    ],
+    [
+      "e46b7e348075",
+      "unrelated",
+      "Hidden validation errors have no bearing on Fish token parsing."
+    ],
+    [
+      "09fa1020fb83",
+      "adjacent",
+      "Paragraph wrapping does not decide whether an empty default is shown."
+    ],
+    [
+      "734ea68a166c",
+      "adjacent",
+      "The newline contract for write_text does not supply a missing write_usage prefix."
+    ],
+    [
+      "9a7cd89bc976",
+      "adjacent",
+      "A secho styling bypass gives no requirement for how completion scripts emit LF."
+    ],
+    [
+      "167089ca4dff",
+      "adjacent",
+      "Stream ordering is independent of choosing the invocation's exception policy."
+    ],
+    [
+      "9b8186e54d00",
+      "protect",
+      "Preserve direct noninteractive stdout instead of routing captured output through a pager."
+    ],
+    [
+      "203934eb597e",
+      "adjacent",
+      "Indentation and wrapping leave empty default representation unspecified."
+    ],
+    [
+      "9b0653e4b35e",
+      "protect",
+      "Restrict flag value inference to flags so ordinary defaults need no Boolean conversion."
+    ],
+    [
+      "95f4423124a4",
+      "protect",
+      "Keep copied explicit None defaults distinct from omitted defaults represented by UNSET."
+    ],
+    [
+      "b32e69b67c59",
+      "adjacent",
+      "Text wrapping does not resolve which flag a default_map selects."
+    ],
+    [
+      "92ad48cdf2a1",
+      "protect",
+      "Avoid displaying validator text that exposes the entered password."
+    ],
+    [
+      "689f7f939e6f",
+      "unrelated",
+      "Binary output styling does not determine negative flag semantics."
+    ],
+    [
+      "928b2da7e1de",
+      "adjacent",
+      "Selecting flag_value for default=True would return False on omission here."
+    ],
+    [
+      "5e10850f4ce1",
+      "protect",
+      "Filtering control bytes must still let exhausted prompts exit with an error."
+    ],
+    [
+      "ee63af5a908c",
+      "protect",
+      "Avoid truth-testing the default as a substitute for comparing it to an empty string."
+    ],
+    ["f2785d613ae8", "unrelated", "Binary styling does not affect ordered help names."],
+    [
+      "81d64f39f518",
+      "unrelated",
+      "Error hints do not govern parameter values supplied by Context.invoke."
+    ],
+    [
+      "01010449f50a",
+      "unrelated",
+      "Usage hint selection has no bearing on stderr file descriptors."
+    ],
+    [
+      "1fc6f923f75c",
+      "protect",
+      "Pass None for a truly missing value while preserving selected flag defaults."
+    ],
+    [
+      "755eb964a9f6",
+      "adjacent",
+      "UsageError hint visibility does not constrain the ordering of configured names."
+    ],
+    [
+      "5411b12537ac",
+      "unrelated",
+      "Usage error hints do not control less arguments or color modes."
+    ],
+    [
+      "b88832495a0b",
+      "adjacent",
+      "Argument warning conditions do not determine which command help strings get translated."
+    ],
+    [
+      "1e1daa1fd4a3",
+      "unrelated",
+      "Binary styling has no role in building a choice metavar."
+    ],
+    [
+      "9f9e3643c2b1",
+      "protect",
+      "Keep UNSET distinct internally and preserve explicit None defaults through conversion."
+    ],
+    [
+      "9c3a93255ccf",
+      "protect",
+      "Keep the command mandatory for ordinary groups and retain their no-argument error behavior."
+    ],
+    [
+      "6208d3fd23f4",
+      "adjacent",
+      "Rendering configured error hints does not specify how the names are ordered."
+    ],
+    [
+      "88d5719ae06a",
+      "unrelated",
+      "Binary output styling does not choose the default flag shown in help."
+    ],
+    [
+      "f9931ab6baf1",
+      "adjacent",
+      "Indented text layout does not govern short-help abbreviation detection."
+    ],
+    [
+      "56f3250cd53a",
+      "repeat",
+      "The expected error already includes the enabled environment hint."
+    ],
+    [
+      "5f38d8f4cd51",
+      "protect",
+      "Preserve the underscore marker and compadd path when escaping colons for _describe."
+    ],
+    [
+      "24cad5df1fff",
+      "protect",
+      "Keep completing pending tuple values even when their prefix resembles an option."
+    ],
+    [
+      "47cc2fced7ed",
+      "adjacent",
+      "The Choice-specific hook does not govern ValueError explanations from FuncParamType."
+    ],
+    [
+      "f579d650d20d",
+      "protect",
+      "Retain backslash escaping for unencodable diagnostics in the descriptor-aware stderr wrapper."
+    ],
+    [
+      "c38336669804",
+      "unrelated",
+      "Help hints do not control completion script line endings."
+    ],
+    [
+      "9b71639ceeca",
+      "unrelated",
+      "Zsh descriptions do not affect object comparisons in help."
+    ],
+    [
+      "f46c4e62e41e",
+      "adjacent",
+      "Indentation rules do not identify the active default flag."
+    ],
+    [
+      "ef38f0e9f5d9",
+      "protect",
+      "Keep the Windows file closed for external access and retain manual cleanup."
+    ],
+    [
+      "d048972a2d19",
+      "adjacent",
+      "Prefix registration does not govern removal of Fish quotes or space escapes."
+    ],
+    [
+      "e092da8fbeed",
+      "protect",
+      "Preserve explicit None defaults separately from missing keys inside default resolution."
+    ],
+    [
+      "49e1b36915f2",
+      "protect",
+      "Keep noninteractive stdout direct and close the Windows temporary file before external access."
+    ],
+    [
+      "c533fbba384c",
+      "protect",
+      "Close the nested completion contexts so file arguments do not leak resources."
+    ],
+    [
+      "19482950cc78",
+      "adjacent",
+      "Readline editing behavior does not constrain handling of a second interrupt during abort reporting."
+    ],
+    [
+      "018e0c910bf2",
+      "protect",
+      "Preserve full usable width for indented paragraphs when changing text wrapping."
+    ],
+    [
+      "b4af680003d5",
+      "adjacent",
+      "Stream interleaving does not determine exception setting precedence."
+    ],
+    [
+      "bde3d24f40b9",
+      "unrelated",
+      "Hidden prompt errors have no bearing on copying sentinel members."
+    ],
+    [
+      "7f93a41eb518",
+      "protect",
+      "Preserve explicit None as a separate default when restoring options with omitted values."
+    ],
+    [
+      "a22cd8c7581e",
+      "protect",
+      "Keep stderr separately buffered and escape encoding failures when adding descriptor support."
+    ]
+  ]
+}

@@ -17,7 +17,7 @@ const pairs = [
 ]
 const hash = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex")
 
-function replay(row, task, arm, minOutput) {
+export function replay(row, task, arm, minOutput) {
   const require = (ok, field) => assert(ok, `${task.id} (${arm}) has invalid ${field}`)
   require(row.task === task.id && row.condition === arm, "task or arm order")
   require(row.startHash ===

@@ -39,6 +39,7 @@ scripts/
 # Local eval run artifacts. Commit suite and memory fixtures, not generated
 # run output.
 evals/results/
+evals/.openai-budget
 
 # Downloaded public benchmark corpora are checksum-pinned but too large to
 # commit. Keep the manifest and tiny fixtures in version control.

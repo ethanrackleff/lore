@@ -107,8 +107,9 @@ switching to REST ranking. A RunTool response type other than `ai_search`
 throws an "AI semantic search unavailable" error instead of returning lexical
 workspace-search results under semantic mode.
 
-When RunTool search is disabled, the path uses `client.search()` for relevance
-ranking against page titles AND bodies. Results are post-filtered to the
+When RunTool search is disabled, the path uses `client.search()` for
+[Notion title search](https://developers.notion.com/reference/post-search).
+Body-only phrases may be missed. Results are post-filtered to the
 Memories DS — matching either `parent.type === "database_id"` against
 `db.databaseId` **or** `parent.type === "data_source_id"` against
 `db.dataSourceId`. Notion SDK v5 returns both shapes in the wild depending on

@@ -1,0 +1,1227 @@
+{
+  "history": [
+    {
+      "pr": 252,
+      "sha": "39e51d961b9e69c050bb948b1db11275f9630542",
+      "date": "2015-01-29T13:45:43Z",
+      "title": "Format each default for repeatable options",
+      "synopsis": "Help for a repeatable option must display its defaults as a comma-separated list when show_default=True. Converting each item to text handles both integers and strings.",
+      "evidence": "tests/test_options.py#L118-L130",
+      "quote": "assert \"1, 2\" in result.output"
+    },
+    {
+      "pr": 379,
+      "sha": "022fc7368f0f64cf3b4c2abd3f67745abf49d3fe",
+      "date": "2015-07-15T13:12:29Z",
+      "title": "Scope the active context to command invocation",
+      "synopsis": "During invocation, get_current_context() must return the same object that pass_context supplies so helpers see changes to ctx.obj. With no enclosing command, silent lookup must return None again after the callback finishes.",
+      "evidence": "tests/test_context.py#L115-L125",
+      "quote": "assert click.get_current_context() is ctx"
+    },
+    {
+      "pr": 681,
+      "sha": "430c50a3b6dca4e23936389513d2099b0af865cf",
+      "date": "2017-03-29T11:22:54Z",
+      "title": "Complete every value of a multi-value Choice option",
+      "synopsis": "Bash completion must keep suggesting the option’s choices until it has consumed all nargs values. Switching to positional choices after the first value would suggest invalid input for the second.",
+      "evidence": "tests/test_bashcomplete.py#L166-L176",
+      "quote": "get_choices(cli, 'lol', ['--pos', 'pos1'], '')) == ['pos1', 'pos2']"
+    },
+    {
+      "pr": 787,
+      "sha": "56314dbdc6075307d2104b2ae640186acb81a8ef",
+      "date": "2018-08-13T16:44:42Z",
+      "title": "Preserve arguments across stacked context decorators",
+      "synopsis": "A decorator built with make_pass_decorator must forward every positional argument when it injects the group object. Otherwise stacking it with pass_context can drop the context in one decorator order.",
+      "evidence": "tests/test_context.py#L216-L241",
+      "quote": "def test1(foo, ctx)"
+    },
+    {
+      "pr": 809,
+      "sha": "3bf974cc5274fd73a928daaaff708f10ac01ab16",
+      "date": "2018-05-14T21:41:29Z",
+      "title": "Keep bright colors and color reset distinct",
+      "synopsis": "ANSI foreground colors use codes 30 through 37 and bright colors use 90 through 97. Map reset explicitly to 39 so resetting the foreground preserves other styles.",
+      "evidence": "click/termui.py#L19-L38",
+      "quote": "'reset': 39"
+    },
+    {
+      "pr": 874,
+      "sha": "9c456ec2679418442b71b2c1a5e4e62f0b41cbda",
+      "date": "2018-05-14T17:24:50Z",
+      "title": "Resolve environment values before mapped defaults",
+      "synopsis": "An explicit command-line value wins over the environment, which wins over default_map. This lets the environment override a subcommand’s configured default.",
+      "evidence": "tests/test_commands.py#L294-L317",
+      "quote": "(['foo'], {'CLICK_NAME': 'environment'}, 'environment\\n'),"
+    },
+    {
+      "pr": 996,
+      "sha": "bc53a964691844d33675beb60d1d9921312258ef",
+      "date": "2018-05-15T14:38:37Z",
+      "title": "Describe dynamic defaults in option help",
+      "synopsis": "For a lambda default, show_default=True must display (dynamic). Supplying show_default='current user' displays (current user) instead, keeping the function representation out of help.",
+      "evidence": "tests/test_options.py#L177-L203",
+      "quote": "assert '(current user)' in result.output"
+    },
+    {
+      "pr": 1008,
+      "sha": "ea213fc5051d88254c67557c182590012004f655",
+      "date": "2018-05-15T17:35:54Z",
+      "title": "Fit short help to the visible command list",
+      "synopsis": "Generate short help at render time using the formatter width minus six columns and the longest visible command name. This leaves room for aligned descriptions while preserving explicit short help.",
+      "evidence": "click/core.py#L1027-L1045",
+      "quote": "limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)"
+    },
+    {
+      "pr": 1020,
+      "sha": "befb77bfe4b814687d9bd8e15c59ae64f579967c",
+      "date": "2018-05-18T13:51:39Z",
+      "title": "Validate a prompt’s default path",
+      "synopsis": "When a user presses Enter to accept a Path default, pass it through the path converter. Returning it immediately would bypass existence and directory checks.",
+      "evidence": "click/termui.py#L116-L129",
+      "quote": "if isinstance(value_proc, Path):"
+    },
+    {
+      "pr": 1091,
+      "sha": "011fd621967b740080965946ee4938bb6c31fe25",
+      "date": "2018-08-27T18:57:42Z",
+      "title": "Stop command help at the first form feed",
+      "synopsis": "Render only the part of a command docstring before the first form feed. This lets authors keep parameter documentation in the same docstring without exposing it in CLI help.",
+      "evidence": "tests/test_formatting.py#L273-L299",
+      "quote": "def test_truncating_docstring(runner)"
+    },
+    {
+      "pr": 1261,
+      "sha": "98a55ab1de06ee959d494d2b7ba11a5699921255",
+      "date": "2020-02-22T21:54:50Z",
+      "title": "Normalize dashes in automatic environment variable names",
+      "synopsis": "Keep the hyphenated subcommand name on the command line and replace its dashes with underscores in the automatic environment variable prefix. With the TEST prefix, help for foo-bar must show TEST_FOO_BAR_BAZ for --baz.",
+      "evidence": "tests/test_options.py#L276-L289",
+      "quote": "assert 'TEST_FOO_BAR_BAZ' in result.output"
+    },
+    {
+      "pr": 1301,
+      "sha": "987c2e401e299118d60fae4181920cb72a5da54b",
+      "date": "2020-02-17T01:44:48Z",
+      "title": "Accept explicit bool types on paired flags",
+      "synopsis": "A paired flag such as --shout/--no-shout must still count as a boolean flag when type=bool is explicit. Otherwise Click rejects its negative spelling.",
+      "evidence": "tests/test_options.py#L466-L473",
+      "quote": "@click.option('--shout/--no-shout', default=False, type=bool)"
+    },
+    {
+      "pr": 1306,
+      "sha": "0865f7998e7898ec6ce8fab0c7da012802fa1ae2",
+      "date": "2020-02-17T03:42:06Z",
+      "title": "Name missing arguments when converting errors to text",
+      "synopsis": "When a required argument is absent and no custom message was supplied, converting MissingParameter to a string must identify the argument. Callers can then report the error outside the CLI formatter.",
+      "evidence": "tests/test_arguments.py#L206-L212",
+      "quote": "assert str(excinfo.value) == \"missing parameter: a\""
+    },
+    {
+      "pr": 1318,
+      "sha": "1a714b3d2c9242b8a5d573c258f6c6941b505da1",
+      "date": "2019-09-26T05:34:26Z",
+      "title": "Return the declared spelling of a choice",
+      "synopsis": "Case-insensitive matching accepts apple for a declared Apple choice. The callback must receive Apple so it can compare the result directly with the declared values.",
+      "evidence": "tests/test_options.py#L363-L372",
+      "quote": "assert result.output == 'Apple\\n'"
+    },
+    {
+      "pr": 1470,
+      "sha": "37d897069f58f7f2a016c14b0620c6d387430b4b",
+      "date": "2020-02-24T03:11:37Z",
+      "title": "Quote editor and file paths separately",
+      "synopsis": "When launching an editor through the shell, quote the executable path and the filename separately so a space inside either path does not split it into extra arguments.",
+      "evidence": "click/_termui_impl.py#L435-L448",
+      "quote": "shlex_quote(editor), shlex_quote(filename)"
+    },
+    {
+      "pr": 1478,
+      "sha": "3307fc051bba33048755f9591061f46cb5af2f26",
+      "date": "2020-02-23T20:01:12Z",
+      "title": "Preserve paragraphs when wrapping option help",
+      "synopsis": "Keep blank lines between paragraphs in option descriptions and align continuation lines under the description. This keeps a longer explanation separate from the opening summary when the text wraps.",
+      "evidence": "tests/test_options.py#L411-L434",
+      "quote": "\"{i}consulted and used if set. If neither are given, a default\\n\""
+    }
+  ],
+  "reports": [
+    {
+      "issue": 2149,
+      "pr": 2151,
+      "fix": "c01e2b8ed17d3ea65981bc62784363d0e38e3092",
+      "base": "4262661a0fffabe3803f1bd876b19244f587dafa",
+      "merged": "2022-02-21T10:04:40-08:00",
+      "opened": "2021-12-08T17:18:36Z",
+      "file": "core.py",
+      "tests": [
+        "test_commands"
+      ],
+      "problem": "Documentation tools need access to the original untruncated help string. Allow access to the raw text while retaining normal command-line help behavior.",
+      "group": "ordinary",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698,
+        1834,
+        1872,
+        2093
+      ],
+      "votes": {
+        "1872": {
+          "C": "Keep the CLI wrapping step with full width, current indentation and a formatter-owned final newline when separating raw and rendered text."
+        },
+        "1008": {
+          "A": "Keep width-dependent shortening at render time and preserve explicit short descriptions when retaining the full string.",
+          "B": "Derive short help at render time using the available width and visible names, without replacing raw text or overriding explicit short help.",
+          "C": "Retaining the raw source must not replace width-dependent generated summaries or override explicit short help."
+        },
+        "1091": {
+          "A": "Raw text may retain parameter documentation, but command-line rendering must cut at the first form feed.",
+          "B": "Keep text after the first form feed accessible to documentation tools while excluding it from CLI help.",
+          "C": "Preserve the full source for tools but cut displayed command text at the first form feed."
+        }
+      },
+      "choices": [
+        1008,
+        1091
+      ],
+      "controlOptions": [
+        1470,
+        787,
+        787
+      ]
+    },
+    {
+      "issue": 1732,
+      "pr": 1755,
+      "fix": "b28bc4c6439d7b01c011e72c09d80574fe75b85b",
+      "base": "7dd9b12b0d22e5a8a8674488684fd2bb799f2945",
+      "merged": "2021-02-15T12:32:08-08:00",
+      "opened": "2020-12-17T11:54:31Z",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "problem": "An option that intentionally defaults to None and declares a custom show_default label such as unlimited omits the label from help. Display the custom label even in that case.",
+      "group": "ordinary",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698
+      ],
+      "votes": {
+        "252": {
+          "B": "Changing the show_default branch must leave the comma-separated rendering of repeatable defaults intact when show_default is True.",
+          "C": "Keep the ordinary True path for repeatable options so a list of defaults still renders comma-separated."
+        },
+        "996": {
+          "A": "Keep the parenthesized custom text for callable defaults too, and preserve the dynamic placeholder when show_default is boolean.",
+          "B": "Use the parenthesized custom-label convention and preserve the distinct dynamic fallback for callables.",
+          "C": "A string label takes precedence over callable formatting and appears in parentheses, while True alone still yields the dynamic placeholder for a lambda."
+        }
+      },
+      "choices": [
+        996,
+        252
+      ],
+      "controlOptions": [
+        681,
+        1470,
+        1470
+      ]
+    },
+    {
+      "issue": 1538,
+      "pr": 1617,
+      "fix": "66172ef2673bc7a7d718b36150a1e0b88b2959b1",
+      "base": "4e0dd2bf848bd7fc8ac4311d19e5fb81f5b84f7f",
+      "merged": "2020-08-07T07:54:01-07:00",
+      "opened": "2020-04-24T03:50:36Z",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "problem": "When help shows a default for a paired boolean flag such as --cache/--no-cache, display the active flag name, for example no-cache for False, instead of the raw boolean.",
+      "group": "ordinary",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478
+      ],
+      "votes": {
+        "252": {
+          "B": "Keep sequence defaults comma-separated instead of selecting a single flag name based on the truthiness of a sequence."
+        },
+        "996": {
+          "A": "Testing a callable for truthiness would incorrectly select the positive flag. Preserve the dynamic placeholder and custom label.",
+          "B": "A custom show_default label must still win, and a callable default must not be mistaken for a truthy flag value.",
+          "C": "A callable default must retain its dynamic or custom label instead of being taken as truthy and selecting the positive flag."
+        },
+        "1301": {
+          "A": "An explicitly typed bool pair must qualify for the same active-name display as an inferred pair.",
+          "B": "Recognize the active spelling for paired flags declared with explicit type=bool as well as inferred booleans.",
+          "C": "The active-name rule must also cover paired flags explicitly declared with type=bool."
+        }
+      },
+      "choices": [
+        996,
+        1301
+      ],
+      "controlOptions": [
+        1470,
+        681,
+        681
+      ]
+    },
+    {
+      "issue": 2012,
+      "pr": 3363,
+      "fix": "b03f211e602d915f413068eba87ff08469b38477",
+      "base": "c8da1fcc2cb4523c1fb5bef7f0ca82394dde1efd",
+      "merged": "2026-04-28T23:47:35-07:00",
+      "opened": "2021-07-16T17:22:25Z",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "problem": "An option that supplies a class object through flag_value now converts it to a string. Pass the original class through to the command as in Click 7.",
+      "group": "ordinary",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698,
+        1834,
+        1872
+      ],
+      "votes": {
+        "1301": {
+          "A": "A change to flag type inference for class values must retain boolean classification and the negative spelling for explicitly typed bool pairs.",
+          "B": "Changing flag type inference to preserve class values must still recognize explicit type=bool and accept the negative spelling of a paired flag.",
+          "C": "A blanket change making all flag values untyped would break paired flags that explicitly declare bool and require their negative spelling."
+        }
+      },
+      "choices": [
+        1301
+      ],
+      "controlOptions": [
+        1470,
+        1622,
+        1470
+      ]
+    },
+    {
+      "issue": 2131,
+      "pr": 2203,
+      "fix": "55b27155db458ada65a35b9a590956ff256a5df7",
+      "base": "f6a681adc13d5961073c00e57044e3855c3b76bd",
+      "merged": "2022-02-21T20:14:28-08:00",
+      "opened": "2021-11-11T10:27:37Z",
+      "file": "decorators.py",
+      "tests": [
+        "test_command_decorators"
+      ],
+      "problem": "Allow a list of params on the command and group decorators so a caller can reuse a list of Option objects and also add parameters using decorators.",
+      "group": "ordinary",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698,
+        1834,
+        1872,
+        2093
+      ],
+      "votes": {},
+      "choices": [],
+      "controlOptions": [
+        1470,
+        1470,
+        1470
+      ]
+    },
+    {
+      "issue": 1692,
+      "pr": 1693,
+      "fix": "5eb46cba463ff3e3894b58f6649c5a13f02a70b1",
+      "base": "acc91bc4f47e38f43277fcdfd8ca855734c4fbbc",
+      "merged": "2020-10-31T20:00:43-07:00",
+      "opened": "2020-10-16T22:47:00Z",
+      "file": "types.py",
+      "tests": [
+        "test_shell_completion"
+      ],
+      "problem": "When Choice has case_sensitive=False, shell completion should match a lowercase prefix like gar to Garfunkel. It currently only finds a match for Gar.",
+      "group": "ordinary",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622
+      ],
+      "votes": {
+        "681": {
+          "A": "For a multi-value choice option, a lowercase prefix on the second value must still be matched against option choices in Bash.",
+          "C": "Bash must still suggest matching option choices on the second and later values of an unfinished nargs option."
+        },
+        "1318": {
+          "A": "Case folding must leave declared choices intact so the callback still receives the original spelling.",
+          "B": "Lowercase only for comparison. Replacing stored choices with lowercase values would change what the callback receives.",
+          "C": "Normalize prefixes for comparison without lowercasing stored choices, since callbacks must receive the declared spelling."
+        }
+      },
+      "choices": [
+        1318,
+        681
+      ],
+      "controlOptions": [
+        809,
+        1470,
+        1470
+      ]
+    },
+    {
+      "issue": 1548,
+      "pr": 1549,
+      "fix": "7332f00ed4c27d8da041788ca6a7aa405f062c76",
+      "base": "c067af761a70a6cbb91fa49083a41511207297da",
+      "merged": "2020-10-11T19:20:12-07:00",
+      "opened": "2020-05-09T19:25:14Z",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "problem": "With show_default enabled, an option declared with default c and overridden to b in default_map uses b at runtime but still advertises c in --help. Show the effective default in help.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478
+      ],
+      "votes": {
+        "252": {
+          "A": "A mapped sequence still needs comma-separated item text, including integer defaults, rather than a tuple or list representation.",
+          "B": "A sequence supplied by default_map should retain comma-separated formatting instead of a literal list representation.",
+          "C": "Display a mapped repeatable default as comma-separated values rather than the sequence representation."
+        },
+        "874": {
+          "A": "Changing default lookup to expose the mapped value must leave explicit arguments and the environment ahead of that map at runtime.",
+          "B": "Keep the mapped value below explicit arguments and environment values at runtime when sharing default lookup with help.",
+          "C": "Looking up the configured default for display must not promote it above environment or command-line inputs during invocation."
+        },
+        "996": {
+          "A": "Resolving the default for help must preserve the dynamic placeholder and custom label instead of evaluating or printing a callable.",
+          "B": "Looking up the effective default for display must preserve dynamic and custom labels for callable defaults.",
+          "C": "Obtaining the effective default must preserve dynamic placeholders and explicit labels instead of presenting a lambda’s return value or representation."
+        }
+      },
+      "choices": [
+        252,
+        874,
+        996
+      ],
+      "controlOptions": [
+        1470,
+        787,
+        787
+      ]
+    },
+    {
+      "issue": 1629,
+      "pr": 1630,
+      "fix": "28154558840b43864acc688ed9248db1c4007a12",
+      "base": "5eaa4c5cba417fb4b65e5b9f5810e6043a312594",
+      "merged": "2020-08-05T07:38:07-07:00",
+      "opened": "2020-07-17T21:34:16Z",
+      "file": "types.py",
+      "tests": [
+        "test_basic"
+      ],
+      "problem": "The BOOL parameter type should recognize the strings on and off as true and false, matching the boolean spellings accepted by configparser.",
+      "group": "uncovered",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587
+      ],
+      "votes": {},
+      "choices": [],
+      "controlOptions": [
+        1470,
+        1091,
+        1470
+      ]
+    },
+    {
+      "issue": 1708,
+      "pr": 1709,
+      "fix": "9d8ad23f8d9f80464c6566db449611c9e9d7571a",
+      "base": "f0cc87d491e98b8770af0f3be13fba4b688298b3",
+      "merged": "2020-11-10T13:40:29-08:00",
+      "opened": "2020-11-09T20:01:20Z",
+      "file": "parser.py",
+      "tests": [
+        "test_parser"
+      ],
+      "problem": "Shell completion handles escaped spaces and backslashes incorrectly. Completing my\\ f should pass my f as the incomplete word to the parameter type and match my file and my folder.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698
+      ],
+      "votes": {
+        "681": {
+          "A": "An escaped space must not count as an extra consumed value and switch Bash to positional suggestions before nargs is satisfied.",
+          "B": "An escaped space cannot consume an extra argument slot. Bash must keep completing the option through all nargs values.",
+          "C": "An escaped space within the first value must not consume another nargs slot and switch Bash to positional suggestions early."
+        }
+      },
+      "choices": [
+        681
+      ],
+      "controlOptions": [
+        809,
+        1478,
+        809
+      ]
+    },
+    {
+      "issue": 1821,
+      "pr": 1822,
+      "fix": "c0f9c06aa123e75466829bd41985a44a70b6c625",
+      "base": "d334d8220a96e6488deded07a7a41ad80dfa3dc5",
+      "merged": "2021-04-02T10:09:21-07:00",
+      "opened": "2021-03-23T21:23:38Z",
+      "file": "termui.py",
+      "tests": [
+        "test_utils"
+      ],
+      "problem": "Support italic and overlined text in click.style, in the same way other terminal styles can be enabled and disabled.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698
+      ],
+      "votes": {
+        "809": {
+          "A": "A foreground reset must still use 39 so it leaves italic and overline in effect.",
+          "B": "A foreground reset combined with italics or overlining must still use 39 so it leaves those attributes in effect.",
+          "C": "Resetting just the foreground must keep italic or overline active, which a reset-all sequence would erase."
+        }
+      },
+      "choices": [
+        809
+      ],
+      "controlOptions": [
+        1020,
+        1470,
+        1470
+      ]
+    },
+    {
+      "issue": 1568,
+      "pr": 1840,
+      "fix": "e3594e7f8a76dd15109d29570a6f263e56e412f2",
+      "base": "6c7624491911f0b18f869e5d0a989506e7b416f8",
+      "merged": "2021-04-12T19:36:03-07:00",
+      "opened": "2020-05-29T21:51:13Z",
+      "file": "core.py",
+      "tests": [
+        "test_commands"
+      ],
+      "problem": "Context.forward passes undeclared options on the first hop but loses them on later hops. The arguments received by a command should be consistent when reached through multiple forwarding steps.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478
+      ],
+      "votes": {
+        "379": {
+          "A": "Carrying options across hops must keep the active context identical to the one injected into each callback and restore it on exit.",
+          "B": "Each forwarded callback must see the same current context through lookup and injection. A workaround that leaks an earlier context would break this.",
+          "C": "Each forwarded callback must see the same context through both accessors, with no forwarded context left active after invocation."
+        }
+      },
+      "choices": [
+        379
+      ],
+      "controlOptions": [
+        1470,
+        681,
+        681
+      ]
+    },
+    {
+      "issue": 1831,
+      "pr": 1832,
+      "fix": "d334d8220a96e6488deded07a7a41ad80dfa3dc5",
+      "base": "9330dbad806a1a76e0c514333cf32fce58e72e86",
+      "merged": "2021-04-02T08:54:58-07:00",
+      "opened": "2021-04-02T13:50:07Z",
+      "file": "formatting.py",
+      "tests": [
+        "test_formatting"
+      ],
+      "problem": "Multiline option descriptions in help get an extra blank line that single-line descriptions do not. Make the spacing between entries uniform by default.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698
+      ],
+      "votes": {
+        "1478": {
+          "A": "Removing duplicate newlines globally would erase deliberate paragraph breaks. Wrapped lines must also keep their description-column indentation.",
+          "B": "Remove excess spacing between entries while retaining internal paragraph breaks and continuation indentation.",
+          "C": "Remove the extra gap between entries while preserving intentional blank lines and continuation alignment within each description."
+        }
+      },
+      "choices": [
+        1478
+      ],
+      "controlOptions": [
+        787,
+        681,
+        681
+      ]
+    },
+    {
+      "issue": 1749,
+      "pr": 1805,
+      "fix": "1cb86096124299579156f2c983efe05585f1a01b",
+      "base": "4c7399eaeb77fae762a96e6aaa714ac591d6661a",
+      "merged": "2021-03-05T06:40:50-08:00",
+      "opened": "2021-01-06T18:00:15Z",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "problem": "An option declared with multiple=True and a scalar default such as False instead of a sequence gives an obscure traceback. Diagnose the bad default so it is clear which option is at fault.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698
+      ],
+      "votes": {
+        "252": {
+          "A": "Reject the scalar container without rejecting valid sequences of integers or strings, whose items must still render as a comma-separated default.",
+          "B": "Keep valid sequences of integer or string defaults usable and displayed item by item in help.",
+          "C": "Validation must still allow sequences of integers and strings whose defaults render as comma-separated items."
+        },
+        "996": {
+          "B": "A blanket scalar check on declared defaults could reject callables before they can supply a value or appear as dynamic defaults in help."
+        }
+      },
+      "choices": [
+        252
+      ],
+      "controlOptions": [
+        1470,
+        1622,
+        1470
+      ]
+    },
+    {
+      "issue": 1605,
+      "pr": 1606,
+      "fix": "25ee3666c9c767af7184ab2b854de1cf39bfac9c",
+      "base": "a11a5da0a8459f4098ec884b7cc52534336856db",
+      "merged": "2020-10-10T17:53:37-07:00",
+      "opened": "2020-06-28T19:45:28Z",
+      "file": "types.py",
+      "tests": [
+        "test_options"
+      ],
+      "problem": "A boolean option rejects a valid environment variable value such as true when it includes trailing whitespace. Handle surrounding whitespace during boolean conversion.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587
+      ],
+      "votes": {
+        "874": {
+          "A": "A padded environment value must still beat a configured default and yield to an explicit command-line boolean.",
+          "B": "A whitespace-padded environment boolean must still override default_map and defer to an explicit command-line value.",
+          "C": "A padded environment boolean must still override default_map while an explicit command-line value wins over it."
+        }
+      },
+      "choices": [
+        874
+      ],
+      "controlOptions": [
+        809,
+        809,
+        1470
+      ]
+    },
+    {
+      "issue": 1849,
+      "pr": 1850,
+      "fix": "82a83fda1fafd4a43c67755140555bfd5afbd592",
+      "base": "30e7f76a383b7ddba23f564f96871261d6f8800e",
+      "merged": "2021-04-14T12:13:44-07:00",
+      "opened": "2021-04-14T14:55:03Z",
+      "file": "utils.py",
+      "tests": [
+        "test_utils"
+      ],
+      "problem": "make_default_short_help can exceed max_length by three characters. For the input \"1234 67890 xxxxxx\" with a limit of 10 it should return \"1234...\" and stay within the requested width.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698,
+        1834
+      ],
+      "votes": {
+        "1008": {
+          "A": "Keep the width computed at render time from visible command names and leave explicit short help alone. A fixed global cutoff loses both distinctions.",
+          "B": "Preserve the caller's render-time budget based on visible command names and formatter width. Do not shorten explicit short help to compensate.",
+          "C": "Keep the width computed from the formatter and visible names, and leave explicit short help alone instead of globally shrinking the group help column."
+        },
+        "1091": {
+          "A": "Word splitting for a short description must stop at a form feed even when more words fit in the budget.",
+          "C": "Counting or appending words from beyond a form feed could expose documentation that must stay out of the generated summary."
+        }
+      },
+      "choices": [
+        1008,
+        1091
+      ],
+      "controlOptions": [
+        681,
+        681,
+        787
+      ]
+    },
+    {
+      "issue": 2001,
+      "pr": 2004,
+      "fix": "7a226b358cdf579c5cc8a7a048a426388cb8a0ad",
+      "base": "0905156e0f9b3bb1eabf50173982add053e23ddf",
+      "merged": "2021-10-08T14:43:44-07:00",
+      "opened": "2021-07-12T00:02:45Z",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "problem": "For a repeatable option with is_flag=False and flag_value=\"default\", passing --label --label test returns a sentinel and test. It should yield the tuple (\"default\", \"test\").",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698,
+        1834,
+        1872
+      ],
+      "votes": {
+        "874": {
+          "A": "A bare --label is an explicit occurrence. Treating its sentinel as an absent option could let an environment or configured value replace it.",
+          "B": "A bare occurrence is an explicit command-line input. Do not fill that tuple slot from an environment variable or default_map."
+        }
+      },
+      "choices": [
+        874
+      ],
+      "controlOptions": [
+        809,
+        1091,
+        1470
+      ]
+    },
+    {
+      "issue": 1978,
+      "pr": 1990,
+      "fix": "4262661a0fffabe3803f1bd876b19244f587dafa",
+      "base": "422cb2064eed146dbe03ba3aed5be35daeb70414",
+      "merged": "2022-02-20T11:33:31-08:00",
+      "opened": "2021-06-28T16:15:36Z",
+      "file": "core.py",
+      "tests": [
+        "test_options"
+      ],
+      "problem": "Omitting a required paired flag such as --foo/--no_foo currently succeeds unless a default of None was explicitly set. The command should report the missing required option when neither spelling was given.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698,
+        1834,
+        1872
+      ],
+      "votes": {
+        "557": {
+          "A": "The newly reported usage error must omit the help hint on commands that disable the help option."
+        },
+        "874": {
+          "A": "An explicit negative flag must win over a true environment or configured value even though its value is falsey.",
+          "B": "Distinguish an implicit false default from a supplied value. Testing only the raw command line would bypass environment and default_map resolution."
+        },
+        "1301": {
+          "A": "The missing-value check must cover paired flags declared with type=bool and continue to accept their negative spelling.",
+          "B": "The required-pair check must also work with explicit type=bool and allow its negative spelling.",
+          "C": "Required-pair handling must also recognize an explicit bool type and accept its negative spelling as a supplied value."
+        }
+      },
+      "choices": [
+        1301,
+        874
+      ],
+      "controlOptions": [
+        1470,
+        1622,
+        1470
+      ]
+    },
+    {
+      "issue": 1597,
+      "pr": 1796,
+      "fix": "69a25da0c0a8a78564f0fef700e1d6e5b21c1e8a",
+      "base": "81bddecfd32fda82fc8421cd316e55a2db8575d1",
+      "merged": "2021-03-03T11:23:58-08:00",
+      "opened": "2020-06-21T11:47:12Z",
+      "file": "utils.py",
+      "tests": [
+        "test_formatting"
+      ],
+      "problem": "Short command descriptions in group help leak the backspace marker from a multiline docstring. It shows up when the help text is redirected to a file. Remove the marker from the displayed description.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478
+      ],
+      "votes": {
+        "1008": {
+          "A": "Clean generated descriptions without replacing explicit short help or precomputing the description before the group knows its available width.",
+          "B": "Strip the marker before measuring generated short help against the render-time width budget and preserve explicit short help.",
+          "C": "Clean the generated description without freezing it at a fixed width or replacing explicit short help."
+        },
+        "1091": {
+          "A": "Removing control markers indiscriminately could erase the form-feed boundary and expose private docstring text.",
+          "B": "Removing control characters indiscriminately would erase the form-feed boundary and could expose private documentation.",
+          "C": "Stripping all control characters before shortening would erase the form-feed boundary and expose private docstring text."
+        }
+      },
+      "choices": [
+        1008,
+        1091
+      ],
+      "controlOptions": [
+        681,
+        787,
+        681
+      ]
+    },
+    {
+      "issue": 1791,
+      "pr": 1816,
+      "fix": "08583da150d9df25f1566c7390ebf7fa4a2a9395",
+      "base": "bf3a945b3a220589c67d55dcb73cc1c9a9a175b3",
+      "merged": "2021-03-31T12:26:02-07:00",
+      "opened": "2021-02-24T14:58:06Z",
+      "file": "core.py",
+      "tests": [
+        "test_commands"
+      ],
+      "problem": "The command deprecation notice gets appended to the last line of help and can appear inside a documentation note. Make it clearly visible at the beginning of the command description.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1146,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478,
+        1587,
+        1622,
+        1698
+      ],
+      "votes": {
+        "1091": {
+          "A": "Prepending the notice to a raw docstring must still hide everything after the first form feed.",
+          "B": "Prepend the notice to the visible description while continuing to hide docstring text after the first form feed.",
+          "C": "Prepending the notice must still hide documentation following the first form feed in the command description."
+        }
+      },
+      "choices": [
+        1091
+      ],
+      "controlOptions": [
+        1470,
+        1470,
+        1470
+      ]
+    },
+    {
+      "issue": 1565,
+      "pr": 1566,
+      "fix": "4ae204e835d2d45875704c6796ec4f4aecb4b909",
+      "base": "0ad4e7985a919041ec590a4d672afb44f05dd162",
+      "merged": "2020-08-13T14:32:55-07:00",
+      "opened": "2020-05-29T09:14:10Z",
+      "file": "core.py",
+      "tests": [
+        "test_context"
+      ],
+      "problem": "Setting show_default=True in a group’s context_settings makes group help show defaults, but subcommand help ignores it. Let subcommands inherit this setting.",
+      "group": "targeted",
+      "eligible": [
+        252,
+        379,
+        557,
+        681,
+        787,
+        809,
+        874,
+        996,
+        1008,
+        1020,
+        1091,
+        1261,
+        1301,
+        1306,
+        1318,
+        1470,
+        1478
+      ],
+      "votes": {
+        "252": {
+          "A": "Inherited display must format repeated integer and string defaults as comma-separated text.",
+          "B": "Subcommand help inheriting the setting must still render repeatable defaults as comma-separated values.",
+          "C": "Inherited display must show repeatable defaults as comma-separated items, including integer values."
+        },
+        "996": {
+          "A": "A group setting must preserve a subcommand option’s explicit label and show a dynamic placeholder for an unlabeled lambda.",
+          "B": "Inherited show_default must render lambda defaults as dynamic and respect the option's custom label.",
+          "C": "Inherited True should show a dynamic placeholder for a lambda and preserve an option’s custom label."
+        }
+      },
+      "choices": [
+        252,
+        996
+      ],
+      "controlOptions": [
+        1470,
+        1470,
+        681
+      ]
+    }
+  ]
+}

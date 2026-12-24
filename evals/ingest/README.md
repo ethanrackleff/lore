@@ -1,10 +1,37 @@
 # Engineering memory evaluation
 
+Start with the [final findings](FINDINGS.md) for the conclusions across studies, the limits of the evidence and the difference between supplied notes and automatic retrieval.
+
+The [paired Click experiment](replay/CONTRAST.md) separates writing a compatible repair from recognizing one during review. It also checks whether earlier decisions expose regressions that pass the upstream tests.
+
+The [expanded Click study](replay/EXPANDED.md) checks 39 source-linked decisions against 20 reports. It separates ordinary retrieval from repairs selected for a prior constraint, with no-note and unrelated-note controls.
+
+The [prospective Click study](replay/PROSPECTIVE.md) tests the frozen memory selection rule on ten new issues. It reports repair success, regressions, retrieval coverage and the shared spending allowance.
+
+The [selective memory test](replay/USEFULNESS.md) asks when to supply a retrieved note. Three reviewers judged 93 bug-and-note pairs without seeing the solutions or scores. The replay compares those choices with always showing a memory and with supplying none.
+
+The [memory format comparison](replay/FORMATS.md) tests the original summaries and two revised versions on 20 fresh Click repairs. The [24-issue Click study](replay/STUDY.md) measures repair success with reviewed public decisions retrieved from Notion. The [three-issue pilot](replay/VAULT.md) is reported separately.
+
 Run these checks from a built checkout using Node 22. The harness never writes a vault. Save run output under the ignored `evals/results/` directory. See [the measured development outcomes](OBSERVATIONS.md). Use [the result template](RESULTS.md) to separate extraction quality from downstream behavior.
 
 ## Coding performance
 
-For hosted runs, see [OpenAI setup and usage](coding/OPENAI.md). The [24-task benchmark](coding/README.md) compares no note, an automatically injected unrelated note, the relevant note and optional Lore search. It measures hidden-check success, newly broken behavior, paired gains and losses, timing and tokens. See [the controlled experiment](coding/RESULTS.md) for the measured effects and limitations. The original six-task experiment remains reproducible below.
+For hosted runs, see [OpenAI setup and usage](coding/OPENAI.md). The [24-task benchmark](coding/README.md) compares no note, an automatically injected unrelated note, the relevant note and optional Lore search. It measures hidden-check success, newly broken behavior, paired gains and losses, timing and tokens. See [the controlled experiment](coding/RESULTS.md) for the measured effects and limitations. The [Click replay](replay/README.md) tests real Python patches against upstream regressions using only earlier PR history. The original six-task experiment remains reproducible below.
+
+### Review the Click memory drafts offline
+
+The [23 draft decisions](replay/memory-drafts.json) use the same fields as the [GitHub importer](../../docs/ingest.md#what-to-put-in-an-engineering-memory). They were curated from the earlier commits after the [investigation](replay/INVESTIGATION.md). The importer reads PR discussions and cannot independently reconstruct these examples from test files. The drafts have separate evidence and do not replace the approved Notion records.
+
+With the [study checkout and frozen snapshot](replay/STUDY.md#reproduce), generate a side-by-side review locally.
+
+```sh
+node_modules/.bin/vite-node --script evals/ingest/replay/memory-drafts.mjs \
+  "$run/click" "$run/snapshot.json" > "$run/click-memory-review.md"
+```
+
+The command checks each quote inside the cited range at its pinned commit, verifies the original Notion selections and builds the 216 prompts in memory. It checks the 8,192-byte budget, preserves the selected page IDs and compares every no-memory request byte for byte. It makes no model calls or vault writes. Only the five text fields enter the draft prompt. A matching quote establishes provenance. Human review still determines whether it supports the claim.
+
+Start with [#2041’s prefix test](https://github.com/pallets/click/blob/ef11be6e49e19a055fe7e5a89f0f1f4062c68dba/tests/test_shell_completion.py#L113-L129), which qualifies the older summary. The [format comparison](replay/FORMATS.md) holds the revised facts constant between prose and labeled notes to isolate the effect of formatting.
 
 ## A. Candidate quality
 

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "search-warning",
+    "pr": 936,
+    "commit": "72498978ba50a366f58e96481584216a4765b989",
+    "contentHash": "d91a14cd75f2e857066d2fcf8f6e5d81947f1070aeae073cb88811806beeaa6a",
+    "reason": "sensitive_source",
+    "noteHash": null
+  },
+  {
+    "id": "publish-replay",
+    "pr": 961,
+    "commit": "95c3558b5e9ccdbc6a6f5e253c0f58b008ad2291",
+    "contentHash": "0496a2525c588cd68c99f99cd9cc1ef0ee06ce8ac9b8b822454b6b0efad67f7c",
+    "reason": null,
+    "noteHash": "aa6fc431f7d1e9065a108d6856d0c59a2dfb5c7dd1c6512e1458ebf20a43dd8e"
+  },
+  {
+    "id": "fact-cache",
+    "pr": 886,
+    "commit": "a2cdee9ff97ccfdba248883d3974501ded3b8319",
+    "contentHash": "365164a27b9e744e2383993da6a146a4199badfb4bc2d98f94a3c12191a9724d",
+    "reason": null,
+    "noteHash": "a9fc493ddffe2945a08422b29ef157a12e497d73e6ca54598f6aeb029b83caba"
+  },
+  {
+    "id": "output-count",
+    "pr": 880,
+    "commit": "bb1289f72fa81e665d15b74f2f618f030a084cdb",
+    "contentHash": "fe4a6c9410ccffaf96b3f1f523dcfe7acb234ff8c53f822d5f9fc4d12e00e107",
+    "reason": null,
+    "noteHash": "d7629016ae50a0a02d0222571b5d22f24ddcef909171581a782fc78cb9864f29"
+  },
+  {
+    "id": "relation-merge",
+    "pr": 867,
+    "commit": "44fee134214ca9fc31b3b7e06bb8b5dd38d197d4",
+    "contentHash": "d41a5e7cea8a65ad63ac47b47285153531014f1d04d4f111f04cb5d168dfa2e5",
+    "reason": null,
+    "noteHash": "c6c36044a6730d5343e2fa7d1769d3ae10e95d965a12be851608e2d268b6ad9f"
+  },
+  {
+    "id": "staging-host",
+    "pr": 866,
+    "commit": "d4471fb630a2ddde97c7bcb736789b71e6817af4",
+    "contentHash": "c663915a55dafa1652870454f0cc313a1ea975c3414cf386382938c4c7950661",
+    "reason": null,
+    "noteHash": "e7bda5503608309a9fd7963d55558aa882b335bf18eb7f6429178633a8b474c7"
+  },
+  {
+    "id": "locked-union",
+    "pr": 862,
+    "commit": "1a7484098f023563150dfc2b8f9a066f4a0f8f18",
+    "contentHash": "ea0da3042e267c51445d950f4b9717a8717de26239a25cff672a6ffdc2fbbb92",
+    "reason": null,
+    "noteHash": "a411f8308ef8fc234af61617748262965a37aa496cd231e2c8b64a658927ea24"
+  },
+  {
+    "id": "tool-error",
+    "pr": 857,
+    "commit": "b73d9aa8c0d1e3b59b8aa521e1a2a2fad7db167d",
+    "contentHash": "379c5b34387c2732f093d02c09c8c0cab7898cc0ff59807fcf2a6a7430bea242",
+    "reason": null,
+    "noteHash": "7f6da71679a18aafffb86c7977509f20d13674a24d4fedde68572a34ac666954"
+  },
+  {
+    "id": "review-window",
+    "pr": 201,
+    "commit": "4b64f46ccca4eca1c34a751fc2472c7f0e456b74",
+    "contentHash": "6b523f0be68130c44428d7fac542993ba2324e44b53733bfd81608c59158b585",
+    "reason": "conflicting_evidence",
+    "noteHash": null
+  },
+  {
+    "id": "wake-facts",
+    "pr": 202,
+    "commit": "5343cbd495d4fa89979afb1b2c2df72afd1509ff",
+    "contentHash": "a18d9a8a621f1a1ab6f896af34ce22fbdf6b5b67e2d22b48738a42c4fbec5c10",
+    "reason": "no_decision",
+    "noteHash": null
+  },
+  {
+    "id": "blocker-label",
+    "pr": 517,
+    "commit": "4c1d1e4b85ced20fbe4905f624a66c961ecf4951",
+    "contentHash": "78f9f3a009bd5d9f25786fe611d89f1ba0bf6d771b81dab0dcbfcb71a9ace86a",
+    "reason": "no_decision",
+    "noteHash": null
+  },
+  {
+    "id": "hybrid-pagination",
+    "pr": 513,
+    "commit": "0ed79b84aee515fcee2e1d6139ab2645c7f72d22",
+    "contentHash": "e79eaf9ad64e243e3ad47656ca33e78898edda090608847b10a3d2c81da63fd2",
+    "reason": "context_gap",
+    "noteHash": null
+  },
+  {
+    "id": "review-filter",
+    "pr": 457,
+    "commit": "588516da41fb1c9c32f3ad8a80f6936a6e8245ee",
+    "contentHash": "7f6979cda8ffb132c5a8656ed9daef9a724d88165c0dba1d113d2b0abbcc0ae1",
+    "reason": "context_gap",
+    "noteHash": null
+  },
+  {
+    "id": "title-tombstone",
+    "pr": 502,
+    "commit": "44c83f7c619279ba4579c9619da5916546f95b88",
+    "contentHash": "bff04a81be2257e57e9844339034029f8aca30f441e9f671bc8cf984b5896610",
+    "reason": "context_gap",
+    "noteHash": null
+  },
+  {
+    "id": "query-scope",
+    "pr": 506,
+    "commit": "40de60e596d8919a2429fc94e060a59dc13e7d3c",
+    "contentHash": "b1f6cc857aef827f07f450d28ac71fb2c8d555082daeadfdf2aabdb2e096076a",
+    "reason": "context_gap",
+    "noteHash": null
+  },
+  {
+    "id": "entity-backfill",
+    "pr": 204,
+    "commit": "45bb2f999314d2e1b649251136affbb5bd8f2aa9",
+    "contentHash": "7040899294fbc0e35c42d1903c8ac451bce4884d19fb59bd9c775affb33cb8ec",
+    "reason": "no_decision",
+    "noteHash": null
+  },
+  {
+    "id": "task-buckets",
+    "pr": 129,
+    "commit": "41367060148a79a1af6d0ade65e8831373104e5c",
+    "contentHash": "5a4a5884f0d1ff2e2e89320a822a7d6cf01304ab3aef13ae73fa4df17d2028cb",
+    "reason": "context_gap",
+    "noteHash": null
+  },
+  {
+    "id": "trust-advisory",
+    "pr": 146,
+    "commit": "b39179b38804e8a07ee04e8e2bad203e37b25dda",
+    "contentHash": "db206c0043e8cdfb4c75bc7222996ac0fb377d40dd49503168f02a824c0507c4",
+    "reason": "context_gap",
+    "noteHash": null
+  },
+  {
+    "id": "fact-provenance",
+    "pr": 296,
+    "commit": "32380702907382bfa451bd8cb4a543682787f5a6",
+    "contentHash": "a22faeb3a5aa9bdfe69ee1c547234b936de5d7d363bfa7b53c7b2ea0ff198ab0",
+    "reason": "context_gap",
+    "noteHash": null
+  },
+  {
+    "id": "harm-drift",
+    "pr": 458,
+    "commit": "e1b348c1211b2b62878140fb675cf48e5bd2694a",
+    "contentHash": "f287f2343be95f6fcd0866c354f396b2c3487b23389970dd72125b9909b19f84",
+    "reason": "sensitive_source",
+    "noteHash": null
+  },
+  {
+    "id": "as-of-recall",
+    "pr": 586,
+    "commit": "edbd5ae49c1fb7d84e6b7a6089483cce19dcbb50",
+    "contentHash": "d9c5fb6b72ca4a5e8816fb684858fba8648939f0644f15e58b8b9123fb58d21e",
+    "reason": "context_gap",
+    "noteHash": null
+  },
+  {
+    "id": "date-intent",
+    "pr": 330,
+    "commit": "f8bd4fcc2eabec6cbebae4d4ad3085d95f857f50",
+    "contentHash": "56a8d562cd716b05459fca33dfe95458585a83b8e9a7add7eed120457aa06cd5",
+    "reason": "conflicting_evidence",
+    "noteHash": null
+  },
+  {
+    "id": "task-reuse",
+    "pr": 454,
+    "commit": "c4d1b8ce0282e690b71487b6ee5ddc0feea91bd3",
+    "contentHash": "0d8ba70b0c8e38e5ae13de5389c6fc1e32b6bb39e317ffd06e5a3c815984287a",
+    "reason": "sensitive_source",
+    "noteHash": null
+  },
+  {
+    "id": "invalidation-write",
+    "pr": 504,
+    "commit": "4d665042b42df71306928a06e5a5713b6c12a65f",
+    "contentHash": "0cabf18e54a684bfc814299ffdab4dbe3da56359c7a853e658965d5d897f95c0",
+    "reason": "context_gap",
+    "noteHash": null
+  }
+]

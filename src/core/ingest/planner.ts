@@ -18,10 +18,14 @@ function similar(note: Note, report: Report) {
   )
     return false
   const words = (t: string) => new Set(t.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
-  const a = words(c.title + " " + c.choice),
-    b = words(note.title + " " + note.synopsis)
-  const union = new Set([...a, ...b])
-  return union.size > 0 && [...a].filter((w) => b.has(w)).length / union.size >= 0.7
+  const a = words(c.title + " " + c.choice)
+  const choice = plain.match(/^\*\*Choice\*\* — (.+)$/m)?.[1]
+  return [note.synopsis, choice].some((text) => {
+    if (text === undefined) return false
+    const b = words(note.title + " " + text)
+    const union = new Set([...a, ...b])
+    return union.size > 0 && [...a].filter((w) => b.has(w)).length / union.size >= 0.7
+  })
 }
 
 export function classify(report: Report, notes: Note[], projectId: string): Report {

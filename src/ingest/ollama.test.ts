@@ -74,6 +74,19 @@ describe("local structured extraction", () => {
     })
     expect((await ollama(packet, "local", request)).output).toEqual({ lesson: null })
   })
+  it("attaches the same cited context after local selection and rule selection", async () => {
+    const input = prepare(
+      (await loadFixture("tests/fixtures/ingest/hidden-input.json")).snapshot
+    )
+    const selection = packetFor(input)
+    const { output } = await ollama(selection, "local", server(status, tags, response))
+    const candidate = validateLesson(output, selection, input.source)
+    expect(candidate).toEqual(
+      validateLesson({ lesson: rules(selection) }, selection, input.source)
+    )
+    expect(candidate?.preserve).toContain("retry")
+    expect(candidate?.citations).toHaveLength(2)
+  })
   it("lets the model extract a supported adjacent explanation that rules skip", async () => {
     const sample = structuredClone(packet)
     sample.excerpts[0].text = "We kept the marker. Otherwise retries duplicate writes."

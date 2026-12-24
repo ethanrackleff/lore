@@ -126,9 +126,17 @@ function paired(rows, treatment, control) {
   }
 }
 
-export function summarize(rows) {
+const standardPairs = [
+  ["relevant", "none"],
+  ["relevant", "irrelevant"],
+  ["optional", "none"],
+  ["optional", "relevant"],
+  ["irrelevant", "none"],
+]
+
+export function summarize(rows, arms = conditions, pairs = standardPairs) {
   const byCondition = {}
-  for (const arm of conditions) {
+  for (const arm of arms) {
     const selected = rows.filter((r) => r.condition === arm)
     if (!selected.length) continue
     const total = (key) =>
@@ -149,13 +157,7 @@ export function summarize(rows) {
   }
   return {
     byCondition,
-    comparisons: [
-      ["relevant", "none"],
-      ["relevant", "irrelevant"],
-      ["optional", "none"],
-      ["optional", "relevant"],
-      ["irrelevant", "none"],
-    ]
+    comparisons: pairs
       .filter(([a, b]) => byCondition[a] && byCondition[b])
       .map(([a, b]) => paired(rows, a, b)),
     searches: rows.filter((r) => r.query).length,

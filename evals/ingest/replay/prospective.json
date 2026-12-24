@@ -1,0 +1,212 @@
+{
+  "cases": [
+    {
+      "issue": 3502,
+      "pr": 3508,
+      "base": "5b1aba82745cbde04c75e0bab995e5ddf0804196",
+      "fix": "648d7c403829013ade629d63ddbfe808f6b2b770",
+      "opened": "2026-05-22T14:00:56Z",
+      "merged": "2026-05-23T10:21:30+02:00",
+      "tests": ["test_shell_completion"],
+      "file": "shell_completion.py",
+      "problem": "Fish shell completion stopped working after changing how descriptions are separated. A generated script splits a command at a literal newline, and command substitution flattens the newlines between fields. Preserve the type, value and help fields when completing in Fish.",
+      "prior": 1622,
+      "memory": "6c8301e0ceeee124dc4ae3a51591c5810dc39840",
+      "priorMerged": "2020-10-03T20:52:17Z",
+      "id": "10d86f6140e6",
+      "ranges": [
+        [160, 207],
+        [412, 443]
+      ],
+      "red": 4
+    },
+    {
+      "issue": 3384,
+      "opened": "2026-04-27T09:41:45Z",
+      "pr": 3391,
+      "base": "ba745ac64037b7d4cdd0abce10446c0a2861935f",
+      "fix": "d959898db264aaf07e70ad4eafa254286f9a5185",
+      "merged": "2026-05-15T21:57:45-07:00",
+      "tests": ["test_testing"],
+      "file": "testing.py",
+      "problem": "Using os.dup2 to redirect stdout inside CliRunner.invoke can damage the original stream and crash pytest with an illegal seek. The test runner must isolate standard file descriptors from the caller and still capture command output.",
+      "prior": 2523,
+      "memory": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+      "priorMerged": "2024-11-03T01:52:08Z",
+      "id": "fa1b12c5b809",
+      "ranges": [
+        [1, 25],
+        [68, 71],
+        [103, 149],
+        [273, 295],
+        [348, 402],
+        [580, 584],
+        [618, 627]
+      ],
+      "red": 12
+    },
+    {
+      "issue": 2705,
+      "opened": "2024-04-11T16:32:11Z",
+      "pr": 2729,
+      "base": "d3e3852eba45a6f7ce0ae5e02ca49106e228add6",
+      "fix": "5b1624bf09947d6f10eaffd63d6fb737dfe7656a",
+      "merged": "2024-05-21T19:18:10-04:00",
+      "tests": ["test_testing"],
+      "file": "testing.py",
+      "problem": "Using CliRunner.invoke with color=True on Windows strips ANSI codes even though the same command retains them on Linux. Respect an explicit request for colored command output.",
+      "prior": 1834,
+      "memory": "9907a265a5e2b55c7b66ef5a64ecffcc0ae0ae6b",
+      "priorMerged": "2021-04-04T15:09:43Z",
+      "id": "7300f79cd308",
+      "ranges": [
+        [1, 18],
+        [282, 352]
+      ],
+      "windows_color": true,
+      "red": 1,
+      "context": [
+        ["_compat.py", 496, 505],
+        ["_compat.py", 519, 537],
+        ["utils.py", 304, 319]
+      ]
+    },
+    {
+      "issue": 2447,
+      "opened": "2023-02-04T15:52:03Z",
+      "pr": 3058,
+      "base": "16fe802a3f96c4c8fa3cd382f1a7577fda0c5321",
+      "fix": "36deba8a95a2585de1a2aa4475b7f054f52830ac",
+      "merged": "2025-09-12T10:16:56-07:00",
+      "tests": ["test_context"],
+      "file": "core.py",
+      "problem": "A context manager registered by Context.with_resource does not receive the exception raised by a command. The resource must be able to distinguish a failed command from a successful one, for example to roll back a transaction.",
+      "prior": 557,
+      "memory": "42e2821ba3b7b5763f04c4642a83f0b36cd726d5",
+      "priorMerged": "2016-04-15T13:39:53Z",
+      "id": "b6a80e9c0313",
+      "ranges": [
+        [467, 499],
+        [593, 633]
+      ],
+      "red": 2
+    },
+    {
+      "issue": 2416,
+      "opened": "2022-12-15T21:47:16Z",
+      "pr": 2417,
+      "base": "e4066e1f325088ee42ae7bc0bc6c2e47533ff2c3",
+      "fix": "6ae94287ef5aac3b0dc7c37706548f32e5994d3b",
+      "merged": "2023-06-30T12:29:14-07:00",
+      "tests": ["test_command_decorators"],
+      "file": "core.py",
+      "problem": "Using a group's command decorator without parentheses when a custom command_class is configured triggers an assertion. Allow the bare decorator and use the group's selected command class.",
+      "prior": 557,
+      "memory": "42e2821ba3b7b5763f04c4642a83f0b36cd726d5",
+      "priorMerged": "2016-04-15T13:39:53Z",
+      "id": "e6cb57aab359",
+      "ranges": [[1840, 1896]],
+      "red": 1
+    },
+    {
+      "issue": 2396,
+      "opened": "2022-11-07T03:25:48Z",
+      "pr": 2397,
+      "base": "fcd85032cff78aa536a6d2b455fb83bfcc02b228",
+      "fix": "380008389b32ca2b7de7c73f670a9eee1562004e",
+      "merged": "2024-11-03T14:11:58+00:00",
+      "tests": ["test_arguments", "test_options"],
+      "file": "core.py",
+      "problem": "A command silently allows a parameter name to be reused, overriding an existing parameter. Warn the user with UserWarning when multiple parameters use the same option name.",
+      "prior": 557,
+      "memory": "42e2821ba3b7b5763f04c4642a83f0b36cd726d5",
+      "priorMerged": "2016-04-15T13:39:53Z",
+      "id": "6853f98394ba",
+      "ranges": [
+        [1, 16],
+        [946, 978],
+        [1969, 1980],
+        [2973, 2984]
+      ],
+      "red": 3
+    },
+    {
+      "issue": 2379,
+      "opened": "2022-10-17T18:04:16Z",
+      "pr": 2380,
+      "base": "df9ad4085d60710b507b54c8fc369ee186eb1d64",
+      "fix": "e4066e1f325088ee42ae7bc0bc6c2e47533ff2c3",
+      "merged": "2023-06-30T12:19:42-07:00",
+      "tests": ["test_commands"],
+      "file": "core.py",
+      "problem": "When standalone_mode=False, an EOFError or KeyboardInterrupt in a command disappears from the exception traceback. Keep the original exception visible so an embedding caller can diagnose the abort.",
+      "prior": 1146,
+      "memory": "77cb2574cb98e0afb9bf294b086425501cc051ce",
+      "priorMerged": "2020-08-08T02:30:22Z",
+      "id": "826fd43a0344",
+      "ranges": [[1056, 1107]],
+      "red": 2
+    },
+    {
+      "issue": 2368,
+      "opened": "2022-10-05T12:35:57Z",
+      "pr": 2369,
+      "base": "a4f5450a2541e2f2f8cacf57f50435eb78422f99",
+      "fix": "850bffe0b9db27f52f6f3f0a66eb6df432ce8bcd",
+      "merged": "2023-06-30T09:43:45-07:00",
+      "tests": ["test_commands", "test_formatting"],
+      "file": "core.py",
+      "problem": "When a command's docstring starts with a form feed there is no visible help text before it. The generated help output contains extra blank lines between usage and options. Omit the blank description without losing the normal spacing.",
+      "prior": 557,
+      "memory": "42e2821ba3b7b5763f04c4642a83f0b36cd726d5",
+      "priorMerged": "2016-04-15T13:39:53Z",
+      "id": "b437bdf3f2b0",
+      "ranges": [[1345, 1394]],
+      "red": 1
+    },
+    {
+      "issue": 2295,
+      "opened": "2022-05-26T21:59:09Z",
+      "pr": 2550,
+      "base": "d34d31f6dde4350f9508f0327698f851c595d91c",
+      "fix": "c77966e092edc9b8835e7327294b9177059fc90e",
+      "merged": "2023-07-03T09:31:19-07:00",
+      "tests": ["test_defaults", "test_options"],
+      "file": "core.py",
+      "problem": "An option that accepts multiple boolean values should return the ordered sequence of booleans. Repeating the option currently fails. Preserve the sequence so callers can pair it with another repeated option.",
+      "prior": 557,
+      "memory": "42e2821ba3b7b5763f04c4642a83f0b36cd726d5",
+      "priorMerged": "2016-04-15T13:39:53Z",
+      "id": "62b68a5bceb9",
+      "ranges": [
+        [2545, 2585],
+        [2601, 2647]
+      ],
+      "red": 1
+    },
+    {
+      "issue": 2294,
+      "opened": "2022-05-26T14:04:09Z",
+      "pr": 2312,
+      "base": "c77966e092edc9b8835e7327294b9177059fc90e",
+      "fix": "d3530d7fe6141fccb532d1ac211f1c13af6d063b",
+      "merged": "2023-07-03T18:29:36-07:00",
+      "tests": ["test_arguments"],
+      "file": "decorators.py",
+      "problem": "Reusing an argument or option decorator with a custom cls only uses the custom class on the first command. The same decorator should register the requested parameter class each time.",
+      "prior": 557,
+      "memory": "42e2821ba3b7b5763f04c4642a83f0b36cd726d5",
+      "priorMerged": "2016-04-15T13:39:53Z",
+      "id": "014681010448",
+      "ranges": [[307, 389]],
+      "red": 1
+    }
+  ],
+  "excluded": {
+    "3740": "Overlaps the previous pager study. The issue also links its earlier target PR #3764 and gives a literal fix.",
+    "3125": "The issue asks about the displayed program name. The linked tests exercise import-to-distribution lookup.",
+    "2993": "The race did not reproduce in the upstream checks.",
+    "2745": "The frozen summary asks for an invalid-default diagnostic. The tests require accepting a valid string and splitting it.",
+    "2674": "The pre-fix pager checks timed out."
+  }
+}

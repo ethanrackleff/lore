@@ -3,7 +3,7 @@ import { passages } from "../core/ingest/passages.js"
 import { extractionSchema, IngestError, type Engine } from "../core/ingest/types.js"
 import { sensitive, type Packet } from "../core/ingest/evidence.js"
 
-export const promptVersion = "ollama-v3"
+export const promptVersion = "ollama-v3-context"
 export function validModel(model: string) {
   return (
     /^[a-z0-9][\w.-]*(?:\/[a-z0-9][\w.-]*)?(?::[\w.-]+)?$/i.test(model) &&

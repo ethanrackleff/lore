@@ -49,6 +49,31 @@ function setup() {
 afterEach(() => vi.resetAllMocks())
 
 describe("project inventory", () => {
+  it("recognizes escaped source tokens in both inventory and page reads", async () => {
+    const { memories, client } = setup()
+    const record = {
+      ...row("a"),
+      keywords: "ghpr\\:v1\\:123:4 other\\:value",
+      source: "manual",
+      kind: "note",
+    }
+    memories.list.mockResolvedValueOnce({ items: [record] })
+    memories.getPropertiesById.mockResolvedValue(record)
+    client.pages.retrieveMarkdown.mockResolvedValue({
+      id: "a",
+      markdown: "Source key: ghpr\\:v1\\:123:4",
+      truncated: false,
+      unknown_block_ids: [],
+    })
+    const vault = await openVault("Sandbox")
+    const expected = {
+      keywords: ["ghpr:v1:123:4", "other\\:value"],
+      content: "Source key: ghpr:v1:123:4",
+    }
+    expect(await vault.inventory()).toMatchObject([expected])
+    expect(await vault.read("a")).toMatchObject(expected)
+  })
+
   it("resolves the explicit active project and inspects each visible body once across all passes without touching pages", async () => {
     const { memories, client, projects } = setup()
     memories.list

@@ -1,0 +1,60 @@
+[
+  {
+    "issue": 2939,
+    "pr": 2940,
+    "fix": "2a0e3ba907927ade6951d5732b775f11b54cb766",
+    "prior": 2934,
+    "memory": "262bdf02288daf9a37b9e815b44acafd62b5c6fe",
+    "file": "testing.py",
+    "ranges": [
+      [114, 136],
+      [331, 371]
+    ],
+    "problem": "In CliRunner.invoke, a command reading lines from a click.File('r') argument set to '-' prints the input but then exits 1 with 'Aborted!' instead of finishing normally. Standard input should behave like an ordinary iterable file here.",
+    "tests": ["test_chain", "test_utils", "test_termui"],
+    "red": 3,
+    "opened": "2025-05-22T15:00:22Z",
+    "base": "36deba8a95a2585de1a2aa4475b7f054f52830ac",
+    "priorMerged": "2025-05-20T23:07:15Z",
+    "merged": "2025-09-13T04:36:16Z"
+  },
+  {
+    "issue": 3458,
+    "pr": 3484,
+    "fix": "d42f15b71757de791a5781fb179fd972da9169f5",
+    "prior": 3404,
+    "memory": "ec8226954e2657324e7a25fec6657e4fbde33bcb",
+    "file": "core.py",
+    "ranges": [[2587, 2666]],
+    "problem": "After upgrading Click, a custom ParamType.convert reads ctx.get_parameter_source(param.name) and gets None. In the previous release it saw ParameterSource.DEFAULT for a default value and ParameterSource.COMMANDLINE for an explicitly supplied argument. Restore that behavior.",
+    "tests": ["test_defaults", "test_options"],
+    "red": 3,
+    "opened": "2026-05-18T15:04:52Z",
+    "base": "4b24a6c8f6658ef89fd6db4dcaf8ee88eef75dfa",
+    "priorMerged": "2026-05-16T04:44:49Z",
+    "merged": "2026-05-21T15:20:36Z"
+  },
+  {
+    "issue": 3572,
+    "pr": 3653,
+    "fix": "fe3ad76e5807e7a401ed7520f051071c6ae1fa6e",
+    "prior": 2969,
+    "memory": "2468b70997a6ec27ced4b4867954c90da3f92075",
+    "file": "termui.py",
+    "ranges": [
+      [1, 23],
+      [77, 90]
+    ],
+    "context": [
+      ["globals.py", 54, 67],
+      ["_compat.py", 498, 509]
+    ],
+    "problem": "Click 8.4 leaves ANSI escape codes in the styled text of click.confirm even when invoked with CliRunner color=False. Ordinary echo output strips them. Restore consistent handling of terminal colors in interactive prompts. Both prompt and confirm use the shared helper shown.",
+    "tests": ["test_termui", "test_utils"],
+    "red": 2,
+    "opened": "2026-06-08T14:41:37Z",
+    "base": "6ec99f89261b32f8a50848786eca055e1967659f",
+    "priorMerged": "2026-04-29T23:20:22Z",
+    "merged": "2026-07-02T23:39:10Z"
+  }
+]

@@ -184,9 +184,9 @@ export async function searchViaRunTool(
     if (isRestrictedResourceError(err)) {
       warnRunToolRestrictedResourceOnce("search", err, { usedRest: false })
       throw new RunToolSearchRestrictedError(
-        "RunTool search rejected this token (RestrictedResource). " +
-          "RunTool requires a Notion PAT or ntn-issued user token; " +
-          "integration tokens (secret_...) are unsupported.",
+        "Notion denied access to RunTool search (403 restricted_resource). " +
+          "Check workspace and token access, or set LORE_USE_RUNTOOL_SEARCH=0 for title search. " +
+          'To list visible project memories directly, use lore search "" --project <name>.',
         err
       )
     }

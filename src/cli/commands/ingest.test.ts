@@ -6,7 +6,7 @@ import { readGithub } from "../../ingest/github.js"
 import { loadFixture } from "../../ingest/fixture.js"
 import { ollama } from "../../ingest/ollama.js"
 import { IngestError } from "../../core/ingest/types.js"
-import { renderBody } from "./ingest/render.js"
+import { renderBody, renderReport } from "./ingest/render.js"
 
 vi.mock("./ingest/vault.js", () => ({ openVault: vi.fn() }))
 vi.mock("../../ingest/github.js", () => ({ readGithub: vi.fn() }))
@@ -28,6 +28,7 @@ describe("ingest github", () => {
   afterEach(() => {
     vi.restoreAllMocks()
     vi.clearAllMocks()
+    vi.unstubAllEnvs()
   })
 
   it.each(["cap", "routine"])("renders %s from only a fixture", async (name) => {
@@ -106,6 +107,29 @@ describe("ingest github", () => {
       inventory: "unchecked",
     })
     expect(openVault).not.toHaveBeenCalled()
+  })
+  it("preserves a checked inventory when local recovery storage is unsafe", async () => {
+    vi.stubEnv("HOME", process.cwd())
+    vi.mocked(readGithub).mockResolvedValueOnce((await loadFixture(cap)).snapshot)
+    const create = vi.fn()
+    vi.mocked(openVault).mockResolvedValueOnce({
+      inventory: async () => [],
+      projectId: "sandbox",
+      vaultId: "vault",
+      create,
+    } as unknown as Awaited<ReturnType<typeof openVault>>)
+    const result = await runIngest({
+      ...flags,
+      project: "sandbox",
+      writeCandidates: true,
+    })
+    expect(result).toMatchObject({
+      outcome: "error",
+      inventory: "checked",
+      reasons: ["unsafe_state_directory"],
+    })
+    expect(renderReport(result)).toContain("Check ~/.local/state/lore/ingest")
+    expect(create).not.toHaveBeenCalled()
   })
   it("does not disclose risky material to the model or the report", async () => {
     const { snapshot } = await loadFixture(cap)

@@ -1,0 +1,628 @@
+[
+  {
+    "pr": 2934,
+    "when": "A CliRunner prompt exhausts its supplied input.",
+    "choice": "Signal EOFError when the input iterator runs out.",
+    "reason": "A prompt that keeps waiting for another line can hang a test.",
+    "preserve": "The command exits with an error when it runs out of answers.",
+    "example": "Three integer prompts given only two lines, 1 and 2, exit with code 1.",
+    "evidence": [
+      {
+        "path": "tests/test_utils.py",
+        "start": 182,
+        "end": 192,
+        "quote": "If too few lines of input are given, prompt should exit, not hang."
+      },
+      {
+        "path": "src/click/testing.py",
+        "start": 119,
+        "end": 124,
+        "quote": "raise EOFError() from e"
+      },
+      {
+        "path": "src/click/testing.py",
+        "start": 348,
+        "end": 360,
+        "quote": "val = next(text_input)"
+      }
+    ]
+  },
+  {
+    "pr": 3404,
+    "when": "Multiple flag_value options share a parameter.",
+    "choice": "Prefer the most explicit ParameterSource, then explicit over inferred defaults. The last option wins remaining ties.",
+    "reason": "A sibling can silently discard a configured default.",
+    "preserve": "An explicit default wins in either declaration order.",
+    "example": "With --with-xyz defaulting to True, passing neither flag gives True and --without-xyz gives False.",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 60,
+        "end": 67,
+        "quote": "silently dropping an explicit"
+      },
+      {
+        "path": "src/click/core.py",
+        "start": 2639,
+        "end": 2660,
+        "quote": "or (same_source and not auto_would_downgrade_explicit)"
+      },
+      {
+        "path": "tests/test_options.py",
+        "start": 2587,
+        "end": 2616,
+        "quote": "(\"--with-xyz\", {\"flag_value\": True, \"default\": True})"
+      }
+    ]
+  },
+  {
+    "pr": 2969,
+    "when": "click.prompt or click.confirm runs on a non-Windows system.",
+    "choice": "Pass the entire prompt to the input function in one call.",
+    "reason": "Readline needs the full text to handle backspace, editing and line wrapping.",
+    "preserve": "Include the suffix and any displayed default in the text sent to readline.",
+    "example": "click.confirm(\"OK\") passes \"OK [y/N]: \" to the prompt function.",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 41,
+        "end": 44,
+        "quote": "proper backspace, line editing, and line wrapping behavior."
+      },
+      {
+        "path": "tests/test_utils.py",
+        "start": 235,
+        "end": 245,
+        "quote": "(lambda: click.confirm(\"OK\"), \"OK [y/N]: \")"
+      },
+      {
+        "path": "tests/test_utils.py",
+        "start": 250,
+        "end": 259,
+        "quote": "assert received == [expected_prompt]"
+      }
+    ]
+  },
+  {
+    "pr": 2271,
+    "when": "A command accepts an optional deprecated argument.",
+    "choice": "Warn on explicit use and suppress warnings for default values.",
+    "reason": "Omitting an argument gives the caller no deprecated action to correct.",
+    "preserve": "An explicit argument still succeeds and displays any custom deprecation message.",
+    "example": "Omitting my-argument uses its default quietly. Supplying hello warns that MY_ARGUMENT is deprecated.",
+    "evidence": [
+      {
+        "path": "tests/test_arguments.py",
+        "start": 289,
+        "end": 308,
+        "quote": "defaults should not give a deprecated warning"
+      },
+      {
+        "path": "src/click/core.py",
+        "start": 2378,
+        "end": 2398,
+        "quote": "ParameterSource.DEFAULT_MAP,"
+      }
+    ]
+  },
+  {
+    "pr": 2523,
+    "when": "A CliRunner invocation writes to stdout or stderr.",
+    "choice": "Capture each stream independently and keep their interleaving in output.",
+    "reason": "Tests need both individual streams and the order a terminal user sees.",
+    "preserve": "Reading an empty stderr returns an empty string.",
+    "example": "Alternating writes 1 through 4 appear in output in order. stdout contains lines 1 and 3, stderr lines 2 and 4.",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 42,
+        "end": 45,
+        "quote": "Keep stdout and stderr streams independent"
+      },
+      {
+        "path": "tests/test_testing.py",
+        "start": 301,
+        "end": 314,
+        "quote": "assert result_mix.output =="
+      },
+      {
+        "path": "tests/test_testing.py",
+        "start": 316,
+        "end": 325,
+        "quote": "assert result.stderr == \"\""
+      }
+    ]
+  },
+  {
+    "pr": 2607,
+    "when": "click.echo writes styled text on Windows with Colorama available.",
+    "choice": "Pass the resolved color setting to the ANSI stream wrapper.",
+    "reason": "Callers need to be able to force color on a non-terminal stream.",
+    "preserve": "Forced color retains styling while automatic color strips it on a non-terminal stream.",
+    "example": "On a fresh StringIO, color=True keeps the ANSI codes around red foo. The default writes plain foo.",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 17,
+        "end": 18,
+        "quote": "forced on Windows."
+      },
+      {
+        "path": "src/click/utils.py",
+        "start": 308,
+        "end": 316,
+        "quote": "auto_wrap_for_ansi(file, color)"
+      },
+      {
+        "path": "tests/test_utils.py",
+        "start": 214,
+        "end": 241,
+        "quote": "click.echo(styled_text, file=stream, color=True)"
+      }
+    ]
+  },
+  {
+    "pr": 2800,
+    "when": "Shell completion resolves commands that open click.File resources.",
+    "choice": "Manage the contexts created during completion with context managers.",
+    "reason": "Leaked file handles can produce a ResourceWarning.",
+    "preserve": "Completion closes files even if a default option value opened them.",
+    "example": "Completing a group with --config-file defaulting to foo.txt and no arguments emits no warnings.",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 62,
+        "end": 64,
+        "quote": "Contexts created during shell completion are closed properly"
+      },
+      {
+        "path": "src/click/shell_completion.py",
+        "start": 546,
+        "end": 562,
+        "quote": "with cli.make_context(prog_name, args.copy(), **ctx_args) as ctx:"
+      },
+      {
+        "path": "tests/test_shell_completion.py",
+        "start": 423,
+        "end": 442,
+        "quote": "There should be no warnings after either"
+      }
+    ]
+  },
+  {
+    "pr": 557,
+    "when": "UsageError displays a command’s usage.",
+    "choice": "Show a help hint only if the command exposes a help option.",
+    "reason": "The suggested action must be available to the user.",
+    "preserve": "Use the configured help name and omit the hint if help is disabled.",
+    "example": "With help_option_names=[\"--man\"], a missing argument displays ‘Try \"cmd --man\" for help.’",
+    "evidence": [
+      {
+        "path": "click/exceptions.py",
+        "start": 53,
+        "end": 61,
+        "quote": "self.cmd.get_help_option(self.ctx) is not None):"
+      },
+      {
+        "path": "tests/test_formatting.py",
+        "start": 186,
+        "end": 198,
+        "quote": "@click.command(add_help_option=False)"
+      },
+      {
+        "path": "tests/test_formatting.py",
+        "start": 201,
+        "end": 214,
+        "quote": "'Try \"cmd --man\" for help.',"
+      }
+    ]
+  },
+  {
+    "pr": 1146,
+    "when": "secho receives a bytes message.",
+    "choice": "Send the bytes directly to echo without styling them.",
+    "reason": "Styling converts its input to text. A caller can decode bytes explicitly to request styling.",
+    "preserve": "Even with color enabled, the binary payload stays unchanged.",
+    "example": "On non-Windows systems, secho(b\"test\", nl=False, color=True, bg=\"magenta\") writes exactly b\"test\".",
+    "evidence": [
+      {
+        "path": "src/click/termui.py",
+        "start": 498,
+        "end": 511,
+        "quote": "text = str(text)"
+      },
+      {
+        "path": "src/click/termui.py",
+        "start": 561,
+        "end": 575,
+        "quote": "if message is not None and not is_bytes(message):"
+      },
+      {
+        "path": "tests/test_termui.py",
+        "start": 261,
+        "end": 269,
+        "quote": "click.secho(value, nl=False, color=True, bg=\"magenta\")"
+      }
+    ]
+  },
+  {
+    "pr": 1489,
+    "when": "An empty argument list triggers no_args_is_help.",
+    "choice": "Show help and exit with status 2.",
+    "reason": "Missing input is a usage error. An explicit help request succeeds.",
+    "preserve": "A group defaults no_args_is_help to the inverse of invoke_without_command.",
+    "example": "For a group taking an object argument, [] exits 2 and [\"obj1\", \"--help\"] exits 0. Both show help.",
+    "evidence": [
+      {
+        "path": "src/click/core.py",
+        "start": 1502,
+        "end": 1506,
+        "quote": "no_args_is_help = not invoke_without_command"
+      },
+      {
+        "path": "src/click/exceptions.py",
+        "start": 258,
+        "end": 264,
+        "quote": "class NoArgsIsHelpError(UsageError):"
+      },
+      {
+        "path": "tests/test_commands.py",
+        "start": 120,
+        "end": 140,
+        "quote": "([], 2, \"Show this message and exit.\"),"
+      }
+    ]
+  },
+  {
+    "pr": 1572,
+    "when": "Click chooses a pager for terminal output.",
+    "choice": "Write directly to stdout for noninteractive streams. Use a temporary file for a configured interactive Windows pager.",
+    "reason": "On Windows another process cannot open the file while Python holds it open.",
+    "preserve": "Close the file before invoking the pager and remove it afterward.",
+    "example": "Redirected stdout selects the no-pager path even with PAGER set.",
+    "evidence": [
+      {
+        "path": "src/click/_termui_impl.py",
+        "start": 391,
+        "end": 402,
+        "quote": "if not isatty(sys.stdin) or not isatty(stdout):"
+      },
+      {
+        "path": "src/click/_termui_impl.py",
+        "start": 578,
+        "end": 588,
+        "quote": "subprocess.call([str(cmd_path), f.name])"
+      },
+      {
+        "path": "src/click/_termui_impl.py",
+        "start": 592,
+        "end": 599,
+        "quote": "yield stream, encoding, color"
+      }
+    ]
+  },
+  {
+    "pr": 1587,
+    "when": "Validation raises UsageError in a prompt with hide_input=True.",
+    "choice": "Keep hidden input out of the validation message.",
+    "reason": "A validator can include the rejected value in its explanation.",
+    "preserve": "Report the failure and allow a retry. Visible prompts keep the validator’s message.",
+    "example": "A failed hidden prompt prints “Error: the value you entered was invalid” and asks again.",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 19,
+        "end": 20,
+        "quote": "is not shown in the error message."
+      },
+      {
+        "path": "src/click/termui.py",
+        "start": 153,
+        "end": 160,
+        "quote": "echo(\"Error: the value you entered was invalid\", err=err)"
+      },
+      {
+        "path": "src/click/types.py",
+        "start": 251,
+        "end": 258,
+        "quote": "self.fail(f\"{value} is not a valid integer\", param, ctx)"
+      }
+    ]
+  },
+  {
+    "pr": 1622,
+    "when": "Zsh receives a plain completion item.",
+    "choice": "Send values without help to compadd and value:description pairs to _describe.",
+    "reason": "Zsh can display help beside a value when a description is available.",
+    "preserve": "Use _ as the missing-description marker and keep it out of the displayed value.",
+    "example": "Command a has marker _. Command b with help \"bee\" yields b:bee for _describe.",
+    "evidence": [
+      {
+        "path": "src/click/shell_completion.py",
+        "start": 117,
+        "end": 137,
+        "quote": "completions_with_descriptions+=(\"$key\":\"$descr\")"
+      },
+      {
+        "path": "src/click/shell_completion.py",
+        "start": 333,
+        "end": 334,
+        "quote": "return f\"{item.type}\\n{item.value}\\n{item.help if item.help else '_'}\""
+      },
+      {
+        "path": "tests/test_shell_completion.py",
+        "start": 266,
+        "end": 277,
+        "quote": "cli = Group(\"cli\", commands=[Command(\"a\"), Command(\"b\", help=\"bee\")])"
+      }
+    ]
+  },
+  {
+    "pr": 1698,
+    "when": "A progress bar uses update_min_steps to batch updates.",
+    "choice": "Accumulate steps and redraw once the threshold is reached.",
+    "reason": "Redrawing on every step can slow fast iterators.",
+    "preserve": "Apply all accumulated steps at the redraw and reset the pending count.",
+    "example": "With update_min_steps=5, update(3) leaves the position at 0. A following update(2) advances it to 5.",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 152,
+        "end": 153,
+        "quote": "-   Skip progress bar render steps for efficiency with very fast"
+      },
+      {
+        "path": "src/click/_termui_impl.py",
+        "start": 303,
+        "end": 312,
+        "quote": "if self._completed_intervals >= self.update_min_steps:"
+      },
+      {
+        "path": "tests/test_termui.py",
+        "start": 347,
+        "end": 354,
+        "quote": "bar = _create_progress(update_min_steps=5)"
+      }
+    ]
+  },
+  {
+    "pr": 1834,
+    "when": "CliRunner captures stderr separately from stdout.",
+    "choice": "Wrap the stderr byte buffer with errors=\"backslashreplace\".",
+    "reason": "A diagnostic can contain characters that the selected encoding cannot represent.",
+    "preserve": "Escape unencodable characters in the captured bytes without raising UnicodeEncodeError.",
+    "example": "Writing the surrogate U+DCE2 without a newline captures the literal text \\udce2.",
+    "evidence": [
+      {
+        "path": "src/click/testing.py",
+        "start": 215,
+        "end": 226,
+        "quote": "errors=\"backslashreplace\","
+      },
+      {
+        "path": "tests/test_testing.py",
+        "start": 339,
+        "end": 348,
+        "quote": "assert err.getvalue() == b\"\\\\udce2\""
+      }
+    ]
+  },
+  {
+    "pr": 1872,
+    "when": "HelpFormatter.write_text wraps indented text.",
+    "choice": "Pass the full width to wrap_text with both initial and subsequent indentation.",
+    "reason": "Subtracting indentation first would count it twice.",
+    "preserve": "Keep the indent on each line and write the final newline.",
+    "example": "At width 29 with two spaces of indent, \"Lorem ipsum dolor sit amet,\" fits on the first line.",
+    "evidence": [
+      {
+        "path": "src/click/formatting.py",
+        "start": 194,
+        "end": 208,
+        "quote": "subsequent_indent=indent,"
+      },
+      {
+        "path": "tests/test_formatting.py",
+        "start": 340,
+        "end": 347,
+        "quote": "formatter = click.HelpFormatter(width=len(\"  Lorem ipsum dolor sit amet,\"))"
+      }
+    ]
+  },
+  {
+    "pr": 2041,
+    "when": "A pending option value starts with punctuation during shell completion.",
+    "choice": "Recognize option prefixes registered on the command.",
+    "reason": "Choice values can start with punctuation too.",
+    "preserve": "Complete values for unregistered prefixes. Before --, a registered prefix can start a new option.",
+    "example": "After -c, ! suggests !1 and !2. With a +p flag registered, + suggests +p even if +3 is a choice.",
+    "evidence": [
+      {
+        "path": "src/click/shell_completion.py",
+        "start": 451,
+        "end": 457,
+        "quote": "return c in ctx._opt_prefixes"
+      },
+      {
+        "path": "src/click/shell_completion.py",
+        "start": 557,
+        "end": 570,
+        "quote": "if \"--\" not in args and _start_of_option(ctx, incomplete):"
+      },
+      {
+        "path": "tests/test_shell_completion.py",
+        "start": 113,
+        "end": 129,
+        "quote": "assert _get_words(cli, [\"-c\"], \"+\") == [\"+p\"]"
+      }
+    ]
+  },
+  {
+    "pr": 2093,
+    "when": "click.confirm reads an editable answer with readline.",
+    "choice": "Print the confirmation text without trailing spaces and pass a single space to the input function.",
+    "reason": "An empty readline prompt lets Backspace clear the entire line.",
+    "preserve": "Keep the confirmation text visible while the user edits their response.",
+    "example": "With err=True, the question goes to stderr and the single space goes to stdout.",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 10,
+        "end": 11,
+        "quote": "disappear when pressing backspace. :issue:`2092`"
+      },
+      {
+        "path": "src/click/termui.py",
+        "start": 232,
+        "end": 237,
+        "quote": "value = visible_prompt_func(\" \").lower().strip()"
+      },
+      {
+        "path": "tests/test_utils.py",
+        "start": 275,
+        "end": 279,
+        "quote": "assert err == \"Prompt to stderr [y/N]:\""
+      }
+    ]
+  },
+  {
+    "pr": 2553,
+    "when": "A diagnostic displays a filename with invalid bytes or surrogate escapes.",
+    "choice": "Use format_filename to replace invalid sequences with the Unicode replacement character.",
+    "reason": "A strict text stream could otherwise raise another error while printing the diagnostic.",
+    "preserve": "The original error remains printable and valid filename text survives.",
+    "example": "format_filename(b\"/x/\\xff.txt\", shorten=True) returns \"�.txt\".",
+    "evidence": [
+      {
+        "path": "src/click/utils.py",
+        "start": 399,
+        "end": 409,
+        "quote": "Invalid bytes or surrogate escapes will raise an error"
+      },
+      {
+        "path": "tests/test_utils.py",
+        "start": 96,
+        "end": 101,
+        "quote": "assert click.format_filename(b\"/x/\\xff.txt\", shorten=True) == \"�.txt\""
+      },
+      {
+        "path": "tests/test_types.py",
+        "start": 162,
+        "end": 168,
+        "quote": "'�' does not exist"
+      }
+    ]
+  },
+  {
+    "pr": 2622,
+    "when": "A value fails Choice validation.",
+    "choice": "Build the message with get_invalid_choice_message and pass it to fail.",
+    "reason": "Custom types can explain why a choice is invalid without replacing validation.",
+    "preserve": "Report the failure with its parameter and context. The default message lists available choices.",
+    "example": "For choices a, b and c, input d yields “'d' is not one of 'a', 'b', 'c'.”",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 57,
+        "end": 58,
+        "quote": "method for customizing the"
+      },
+      {
+        "path": "src/click/types.py",
+        "start": 304,
+        "end": 321,
+        "quote": "self.fail(self.get_invalid_choice_message(value), param, ctx)"
+      },
+      {
+        "path": "tests/test_types.py",
+        "start": 249,
+        "end": 252,
+        "quote": "'d' is not one of 'a', 'b', 'c'."
+      }
+    ]
+  },
+  {
+    "pr": 2696,
+    "when": "An option has an environment variable and show_envvar=True.",
+    "choice": "Append the configured environment variable name to the option’s error hint.",
+    "reason": "The name tells users which setting can supply the option.",
+    "preserve": "The error still identifies the option. The environment hint is hidden by default.",
+    "example": "For required --foo with envvar=\"bar\", enabling show_envvar adds “(env var: 'bar')” to the missing-option error.",
+    "evidence": [
+      {
+        "path": "src/click/core.py",
+        "start": 2374,
+        "end": 2376,
+        "quote": "Normally, environment variables are not shown."
+      },
+      {
+        "path": "src/click/core.py",
+        "start": 2554,
+        "end": 2558,
+        "quote": "if self.show_envvar:"
+      },
+      {
+        "path": "tests/test_options.py",
+        "start": 534,
+        "end": 547,
+        "quote": "Missing option '--foo' (env var: 'bar')."
+      }
+    ]
+  },
+  {
+    "pr": 2829,
+    "when": "An ordinary option has a default and no explicit flag_value.",
+    "choice": "Only derive flag_value from the default for a flag.",
+    "reason": "A default object may not support Boolean conversion.",
+    "preserve": "An ordinary option keeps its default without testing its truthiness.",
+    "example": "With --count and default=1, the option reports is_flag=False and flag_value=None.",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 94,
+        "end": 96,
+        "quote": "not needing to implement `__bool__`"
+      },
+      {
+        "path": "src/click/core.py",
+        "start": 2600,
+        "end": 2606,
+        "quote": "flag_value = not self.default"
+      },
+      {
+        "path": "tests/test_info_dict.py",
+        "start": 45,
+        "end": 62,
+        "quote": "\"flag_value\": None"
+      }
+    ]
+  },
+  {
+    "pr": 3030,
+    "when": "Click resolves a missing parameter or an explicit default.",
+    "choice": "Use UNSET internally to distinguish omission from an explicit None.",
+    "reason": "Callers can supply None as a default and existing callbacks expect None for missing values.",
+    "preserve": "A missing value reaches the callback as None. A flag with default=True selects its flag_value.",
+    "example": "Omitting --js with default=True and flag_value=\"js\" gives the callback \"js\".",
+    "evidence": [
+      {
+        "path": "CHANGES.rst",
+        "start": 7,
+        "end": 14,
+        "quote": "maintain the legacy behavior of defaulting to the ``flag_value``"
+      },
+      {
+        "path": "src/click/core.py",
+        "start": 2387,
+        "end": 2392,
+        "quote": "if value is UNSET:"
+      },
+      {
+        "path": "tests/test_options.py",
+        "start": 1480,
+        "end": 1513,
+        "quote": "(True, [], \"js\"),"
+      }
+    ]
+  }
+]

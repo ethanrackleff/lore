@@ -92,7 +92,10 @@ export async function runIngest(flags: Flags): Promise<Report> {
     if (vault) report.inventory = "checked"
     const projectId = vault?.projectId ?? fixture?.inventory.projectId
     if (projectId) report = classify(report, notes, projectId)
-    if (vault && flags.writeCandidates) report = await reconcilePending(vault, report)
+    if (vault && flags.writeCandidates) {
+      stage = "recovery"
+      report = await reconcilePending(vault, report)
+    }
     if (report.outcome !== "preview") return report
     stage = "extraction"
     if (isRoutine(data))
@@ -108,7 +111,7 @@ export async function runIngest(flags: Flags): Promise<Report> {
       report.engine = model.engine
       output = model.output
     } else {
-      report.engine = { name: "rules", model: null, revision: "rules-v2" }
+      report.engine = { name: "rules", model: null, revision: "rules-v2-context" }
       output = { lesson: rules(packet) }
     }
     const candidate = validateLesson(output, packet, data.source)

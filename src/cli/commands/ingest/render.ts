@@ -1,4 +1,5 @@
 import { digestToken, sourceKey, type Report } from "../../../core/ingest/types.js"
+import { decisionFields } from "../../../core/ingest/representation.js"
 
 function escape(text: string) {
   return text
@@ -22,8 +23,7 @@ export function renderBody(report: Report) {
     s = report.source!,
     engine = report.engine!
   return [
-    `**Choice** — ${escape(c.choice)}`,
-    `**Reason** — ${escape(c.reason)}`,
+    ...decisionFields(c).map(([label, value]) => `**${label}** — ${escape(value)}`),
     ...(c.alternative ? [`**Alternative** — ${escape(c.alternative)}`] : []),
     `**Scope** — ${c.appliesTo.map(escape).join(", ") || "No changed paths"}`,
     "**Evidence**",
@@ -52,6 +52,8 @@ export function renderReport(report: Report) {
     ...warnings.map((w) => `Warning: ${w}`),
     ...matches.map((m) => `Match: [${m.id}](${m.url}) · ${m.reason}`),
     ...(memoryId ? [`Memory: [${memoryId}](${memoryUrl})`] : []),
-    `Next: ${next[report.outcome]}`,
+    reasons.includes("unsafe_state_directory")
+      ? "Next: Check ~/.local/state/lore/ingest for symlinks or tracked files. Run from a separate checkout. Keep any pending markers intact."
+      : `Next: ${next[report.outcome]}`,
   ].join("\n\n")
 }

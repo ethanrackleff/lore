@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { packetFor, prepare } from "./evidence.js"
 import { conflict, rules, validateLesson } from "./extract.js"
+import { decisionSynopsis } from "./representation.js"
 import { IngestError, type Evidence, type Lesson } from "./types.js"
 
 const url = "https://github.com/fictional-labs/ledger/pull/31"
@@ -53,6 +54,99 @@ function review(body: string, ...comments: Evidence[]) {
   }
   return { packet, validate, accepted }
 }
+
+describe("engineering memory", () => {
+  it("attaches adjacent evidence without relying on model-authored fields", () => {
+    const block =
+      "**When:** A write times out.\n- Preserve: Retry with the same ID.\nExample: Two submissions append one row."
+    const { packet, validate } = review(fields + "\n" + block)
+    const lesson = rules(packet)!
+    const candidate = validate(lesson)!
+    expect(candidate).toMatchObject({
+      when: "A write times out.",
+      preserve: "Retry with the same ID.",
+      example: "Two submissions append one row.",
+      citations: [{ excerpt: fields }, { evidenceId: "pr:1", excerpt: block, url }],
+    })
+    for (const key of ["when", "preserve", "example"])
+      expect(() => validate({ ...lesson, [key]: "An invented instruction." })).toThrow(
+        "invalid_extraction"
+      )
+  })
+
+  it("splits longer context only between complete lines, within the citation budget", () => {
+    const body = [
+      "**Decision**: Keep the marker.",
+      "**Reason**: Writes can time out.",
+      "**When**: A write times out.",
+      "Preserve: " + "one row ".repeat(14).trim(),
+      "Example: " + "retry ".repeat(22).trim(),
+    ].join("\n")
+    const { packet, validate } = review(body)
+    const result = validate(rules(packet))!
+    expect(result.when).toBe("A write times out.")
+    expect(result.citations).toHaveLength(3)
+    expect(result.citations.map((c) => c.excerpt).join("\n")).toBe(body)
+    for (const c of result.citations) expect(c.excerpt.length).toBeLessThanOrEqual(240)
+  })
+
+  it("keeps the primary evidence when context would exceed the citation budget", () => {
+    const block = ["When", "Preserve", "Example"].map(
+      (k) => k + ": " + "very long ".repeat(15).trim()
+    )
+    const { packet, validate } = review([fields, ...block].join("\n"))
+    const result = validate(rules(packet))!
+    expect(result).not.toHaveProperty("preserve")
+    expect(result.citations).toEqual([{ evidenceId: "pr:1", url, excerpt: fields }])
+  })
+
+  it("retains a conditional choice and its exact inline example", () => {
+    const { packet, validate } = review(
+      "When a write times out, keep the marker because the row may exist. For example, retrying a saved write appends nothing."
+    )
+    const candidate = validate(rules(packet))!
+    expect(candidate).toMatchObject({
+      choice: "When a write times out, keep the marker",
+      when: "a write times out",
+      example: "retrying a saved write appends nothing.",
+    })
+    expect(decisionSynopsis(candidate, 500).match(/a write times out/g)).toHaveLength(1)
+  })
+
+  it.each([
+    "\n\nExample: A new paragraph.",
+    "\nUnrelated topic.\nPreserve: Keep this unrelated rule.",
+    "\nWhen: A proposed change might be useful.",
+    "\nExample: A draft.\nExample: A different draft.",
+    "\nPreserve: https://example.org/",
+    "\nExample: " + "x".repeat(241),
+  ])("omits speculative, ambiguous or disconnected context %#", (suffix) => {
+    const { packet, validate } = review(
+      fields + suffix,
+      inline(4, "Example: A different thread.")
+    )
+    const result = validate(rules(packet))!
+    expect(result.choice).toBe("Keep the journal marker.")
+    expect(result.citations).toHaveLength(1)
+    expect(result).not.toHaveProperty("when")
+    expect(result).not.toHaveProperty("preserve")
+    expect(result).not.toHaveProperty("example")
+  })
+
+  it("fits whole clauses into the recall budget and keeps the evidence out of the synopsis", () => {
+    const memory = {
+      choice: "Keep the marker",
+      when: "A retry starts.",
+      preserve: "x".repeat(130),
+      reason: "Avoid duplicate writes.",
+    }
+    const synopsis = decisionSynopsis(memory, 80)
+    expect(synopsis).toBe(
+      "Keep the marker · When — A retry starts. · Reason — Avoid duplicate writes."
+    )
+    expect(decisionSynopsis({ ...memory, choice: "A🌱" }, 2)).toBe("A")
+  })
+})
 
 describe("adoption and rationale in review context", () => {
   it.each([

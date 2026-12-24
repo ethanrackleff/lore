@@ -1,17 +1,32 @@
+import { readFileSync } from "node:fs"
+import { parseEnv } from "node:util"
 import { budget, prompt, protocol, readAction } from "./agent.mjs"
+import { reserveRequest } from "./spending.mjs"
 
 export const defaultOpenAIModel = "gpt-5.4-mini-2026-03-17"
 export const isOpenAIModel = (name) =>
   [defaultOpenAIModel, "gpt-5-mini-2025-08-07"].includes(name)
 
+export function openAIKey() {
+  if (process.env.OPENAI_API_KEY) return process.env.OPENAI_API_KEY
+  try {
+    const file = new URL("../../../.env.local", import.meta.url)
+    return parseEnv(readFileSync(file, "utf8")).OPENAI_API_KEY
+  } catch (error) {
+    if (error.code === "ENOENT") return undefined
+    throw Error("Cannot read the OpenAI key from .env.local")
+  }
+}
+
 export function openAIAgent(
   name = defaultOpenAIModel,
   request = fetch,
-  apiKey = process.env.OPENAI_API_KEY
+  apiKey = openAIKey(),
+  ledger
 ) {
   if (!isOpenAIModel(name)) throw Error("Choose a supported OpenAI model snapshot")
   if (!apiKey?.trim() || /\s/.test(apiKey))
-    throw Error("Set OPENAI_API_KEY in your terminal before running the OpenAI benchmark")
+    throw Error("Set OPENAI_API_KEY in your environment or .env.local")
   let problem = null
   const fail = (reason) => {
     problem = reason
@@ -36,6 +51,11 @@ export function openAIAgent(
         max_output_tokens: remaining,
       }
       let data
+      try {
+        reserveRequest(body, ledger)
+      } catch (error) {
+        return fail(error.code ? "Cannot reserve OpenAI test budget" : error.message)
+      }
       try {
         const response = await request("https://api.openai.com/v1/responses", {
           method: "POST",

@@ -1,0 +1,58 @@
+[
+  {
+    "pr": 2934,
+    "sha": "262bdf02288daf9a37b9e815b44acafd62b5c6fe",
+    "date": "2025-05-20T23:07:15Z",
+    "title": "Stop interactive prompts when CliRunner input runs out",
+    "synopsis": "If CliRunner supplies too few lines of standard input for an interactive prompt, the command must exit with an error so the prompt cannot hang.",
+    "evidence": "tests/test_utils.py#L182-L194"
+  },
+  {
+    "pr": 3404,
+    "sha": "ec8226954e2657324e7a25fec6657e4fbde33bcb",
+    "date": "2026-05-16T04:44:49Z",
+    "title": "Resolve competing flags by parameter source",
+    "synopsis": "When options share a parameter, the most explicit ParameterSource wins. For defaults, prefer an explicit default to an inferred one so a sibling cannot discard a configured value. Use the last value for remaining ties.",
+    "evidence": "CHANGES.rst#L60-L67"
+  },
+  {
+    "pr": 2969,
+    "sha": "2468b70997a6ec27ced4b4867954c90da3f92075",
+    "date": "2026-04-29T23:20:22Z",
+    "title": "Let readline handle interactive prompt text on non-Windows systems",
+    "synopsis": "On non-Windows systems, pass the full prompt text for click.prompt and click.confirm directly to readline so backspace, editing and line wrapping work.",
+    "evidence": "CHANGES.rst#L41-L44"
+  },
+  {
+    "pr": 2271,
+    "sha": "5961d31fb566f089ad468a5b26a32f1ebfa7f63e",
+    "date": "2024-11-29T00:31:31Z",
+    "title": "Warn on explicit use of a deprecated argument",
+    "synopsis": "Warn when the caller supplies a deprecated argument. Leave its default quiet so a caller who omits the argument sees no warning.",
+    "evidence": "tests/test_arguments.py#L278-L315"
+  },
+  {
+    "pr": 2523,
+    "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+    "date": "2024-11-03T01:52:08Z",
+    "title": "Capture stdout and stderr independently in CliRunner",
+    "synopsis": "CliRunner keeps stdout and stderr separate and records their interleaving in output so tests can also inspect what a terminal user sees.",
+    "evidence": "CHANGES.rst#L42-L45"
+  },
+  {
+    "pr": 2607,
+    "sha": "afc86c748c214939e2293ec00879d85293bcd9fa",
+    "date": "2024-10-26T13:43:32Z",
+    "title": "Forward the color setting to Colorama on Windows",
+    "synopsis": "Pass the color setting from click.echo to Colorama so callers can force styled output on Windows.",
+    "evidence": "tests/test_utils.py#L232-L241"
+  },
+  {
+    "pr": 2800,
+    "sha": "0ef55fda47bb3d0dece21197d81d8d72a4250e73",
+    "date": "2024-11-03T20:38:31Z",
+    "title": "Close shell completion contexts to release files",
+    "synopsis": "Close contexts created during shell completion so click.File resources are released and Python does not emit a ResourceWarning.",
+    "evidence": "CHANGES.rst#L62-L64"
+  }
+]

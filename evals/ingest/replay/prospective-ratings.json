@@ -1,0 +1,670 @@
+{
+  "pool": [
+    {
+      "issue": 3740,
+      "pr": 3739,
+      "opened": "2026-07-31T16:16:15Z",
+      "base": "9c4dfdaebe0e6b2aabc566eb81f6f10eb5cd6ea1",
+      "problem": "On Windows get_pager_file yields a binary stream for the temporary file pager. Writing text to it raises TypeError even though the public interface promises a text stream. Callers should be able to write text on this backend too.",
+      "fix": "8b44edfff7d9a6c895fa804148c16b3a0bc9efb5"
+    },
+    {
+      "issue": 3502,
+      "pr": 3508,
+      "opened": "2026-05-22T14:00:56Z",
+      "base": "5b1aba82745cbde04c75e0bab995e5ddf0804196",
+      "problem": "Fish shell completion stopped working after changing how descriptions are separated. A generated script splits a command at a literal newline, and command substitution flattens the newlines between fields. Preserve the type, value and help fields when completing in Fish.",
+      "fix": "648d7c403829013ade629d63ddbfe808f6b2b770"
+    },
+    {
+      "issue": 3384,
+      "pr": 3391,
+      "opened": "2026-04-27T09:41:45Z",
+      "base": "ba745ac64037b7d4cdd0abce10446c0a2861935f",
+      "problem": "Using os.dup2 to redirect stdout inside CliRunner.invoke can damage the original stream and crash pytest with an illegal seek. The test runner must isolate standard file descriptors from the caller and still capture command output.",
+      "fix": "d959898db264aaf07e70ad4eafa254286f9a5185"
+    },
+    {
+      "issue": 3125,
+      "pr": 3582,
+      "opened": "2025-10-22T22:24:40Z",
+      "base": "916883afad450c0c9bbc4212817900949131adbd",
+      "problem": "A command using version_option(package_name='click-sub-commands') displays the script name main.py instead of the specified package name when printing its version. Honor the explicit package name in version output.",
+      "fix": "7a16b20e8a8a9bb57c7b4f6f15f60f6597478a49"
+    },
+    {
+      "issue": 2993,
+      "pr": 2991,
+      "opened": "2025-07-04T11:13:57Z",
+      "base": "7b72bfb8cd3a0cec38197f6786ed583b5b3737e7",
+      "problem": "Running a command repeatedly in CliRunner with a thread pool can produce an unraisable exception during finalization of a wrapped stream. Prevent this stream cleanup race while keeping captured output available.",
+      "fix": "737bfbd3122d96d41924323a3f45a8021c30d4c8"
+    },
+    {
+      "issue": 2746,
+      "pr": 2788,
+      "opened": "2024-06-24T12:01:57Z",
+      "base": "380008389b32ca2b7de7c73f670a9eee1562004e",
+      "problem": "An option with a non-boolean flag_value and an environment variable receives the raw integer from that variable. For a debug flag, enabling it from the environment should yield the configured logging.DEBUG value as using the flag would. A disabled flag should stay unset.",
+      "fix": "1787497713fa389435ed732c9b26274c3cdc458d"
+    },
+    {
+      "issue": 2745,
+      "pr": 3364,
+      "opened": "2024-06-20T14:10:51Z",
+      "base": "8a2b48901a08b3d2ec3a9bbd151948a9765368c6",
+      "problem": "Changing the default_map in an eager option callback can leave a multi-value option with a string default and an unhelpful 'Value must be an iterable' failure. Handle invalid multi-value defaults consistently and give a meaningful diagnostic.",
+      "fix": "c8da1fcc2cb4523c1fb5bef7f0ca82394dde1efd"
+    },
+    {
+      "issue": 2705,
+      "pr": 2729,
+      "opened": "2024-04-11T16:32:11Z",
+      "base": "d3e3852eba45a6f7ce0ae5e02ca49106e228add6",
+      "problem": "Using CliRunner.invoke with color=True on Windows strips ANSI codes even though the same command retains them on Linux. Respect an explicit request for colored command output.",
+      "fix": "5b1624bf09947d6f10eaffd63d6fb737dfe7656a"
+    },
+    {
+      "issue": 2674,
+      "pr": 2775,
+      "opened": "2024-02-12T22:55:05Z",
+      "base": "2cabbe3175026695210fe0bf9b179fd62d52634f",
+      "problem": "When a generator passed to echo_via_pager exits the current context partway through output, the terminal is left with input echo and newlines broken. Ensure the pager is cleaned up even when the generator exits early.",
+      "fix": "3b06e0b75aaa68533c7fbd4f89053309f2e4ed8a"
+    },
+    {
+      "issue": 2447,
+      "pr": 3058,
+      "opened": "2023-02-04T15:52:03Z",
+      "base": "16fe802a3f96c4c8fa3cd382f1a7577fda0c5321",
+      "problem": "A context manager registered by Context.with_resource does not receive the exception raised by a command. The resource must be able to distinguish a failed command from a successful one, for example to roll back a transaction.",
+      "fix": "36deba8a95a2585de1a2aa4475b7f054f52830ac"
+    },
+    {
+      "issue": 2416,
+      "pr": 2417,
+      "opened": "2022-12-15T21:47:16Z",
+      "base": "e4066e1f325088ee42ae7bc0bc6c2e47533ff2c3",
+      "problem": "Using a group's command decorator without parentheses when a custom command_class is configured triggers an assertion. Allow the bare decorator and use the group's selected command class.",
+      "fix": "6ae94287ef5aac3b0dc7c37706548f32e5994d3b"
+    },
+    {
+      "issue": 2396,
+      "pr": 2397,
+      "opened": "2022-11-07T03:25:48Z",
+      "base": "fcd85032cff78aa536a6d2b455fb83bfcc02b228",
+      "problem": "A command silently allows a parameter name to be reused, overriding an existing parameter. Warn the user with UserWarning when multiple parameters use the same option name.",
+      "fix": "380008389b32ca2b7de7c73f670a9eee1562004e"
+    },
+    {
+      "issue": 2379,
+      "pr": 2380,
+      "opened": "2022-10-17T18:04:16Z",
+      "base": "df9ad4085d60710b507b54c8fc369ee186eb1d64",
+      "problem": "When standalone_mode=False, an EOFError or KeyboardInterrupt in a command disappears from the exception traceback. Keep the original exception visible so an embedding caller can diagnose the abort.",
+      "fix": "e4066e1f325088ee42ae7bc0bc6c2e47533ff2c3"
+    },
+    {
+      "issue": 2368,
+      "pr": 2369,
+      "opened": "2022-10-05T12:35:57Z",
+      "base": "a4f5450a2541e2f2f8cacf57f50435eb78422f99",
+      "problem": "When a command's docstring starts with a form feed there is no visible help text before it. The generated help output contains extra blank lines between usage and options. Omit the blank description without losing the normal spacing.",
+      "fix": "850bffe0b9db27f52f6f3f0a66eb6df432ce8bcd"
+    },
+    {
+      "issue": 2295,
+      "pr": 2550,
+      "opened": "2022-05-26T21:59:09Z",
+      "base": "d34d31f6dde4350f9508f0327698f851c595d91c",
+      "problem": "An option that accepts multiple boolean values should return the ordered sequence of booleans. Repeating the option currently fails. Preserve the sequence so callers can pair it with another repeated option.",
+      "fix": "c77966e092edc9b8835e7327294b9177059fc90e"
+    },
+    {
+      "issue": 2294,
+      "pr": 2312,
+      "opened": "2022-05-26T14:04:09Z",
+      "base": "c77966e092edc9b8835e7327294b9177059fc90e",
+      "problem": "Reusing an argument or option decorator with a custom cls only uses the custom class on the first command. The same decorator should register the requested parameter class each time.",
+      "fix": "d3530d7fe6141fccb532d1ac211f1c13af6d063b"
+    },
+    {
+      "issue": 2168,
+      "pr": 2219,
+      "opened": "2022-01-06T03:30:26Z",
+      "base": "19be092b6db4e4300e31906498e354ec0adf870c",
+      "problem": "A custom ParamType with no name attribute raises an exception when to_info_dict is called. Provide a sensible fallback for the missing type name so introspection succeeds.",
+      "fix": "d251cb0abc9b0dbda2402d4d831c18718cfb51bf"
+    },
+    {
+      "issue": 2157,
+      "pr": 2158,
+      "opened": "2021-12-24T00:23:57Z",
+      "base": "c01e2b8ed17d3ea65981bc62784363d0e38e3092",
+      "problem": "A user trying to confirm an empty string in a prompt with confirmation_prompt=True can never finish. Pressing Enter for both the value and its confirmation should work when an empty default is allowed.",
+      "fix": "deb1f0e1d736774ae17ce423ba452de937ffa402"
+    },
+    {
+      "issue": 2146,
+      "pr": 2223,
+      "opened": "2021-12-03T17:14:11Z",
+      "base": "ef11be6e49e19a055fe7e5a89f0f1f4062c68dba",
+      "problem": "An empty environment variable is ignored for an explicitly configured envvar but treated as a real value with auto_envvar_prefix. An empty value should keep the option default in both cases.",
+      "fix": "20c88f02788586a80e6d867854c8313eaba5ad6e"
+    },
+    {
+      "issue": 2124,
+      "pr": 2217,
+      "opened": "2021-11-02T23:19:57Z",
+      "base": "bf9da4838986af3bc09a1b16974d154c61dcbe3f",
+      "problem": "Invoking a command under a group with standalone_mode=False loses the command's return value. Return that value to the caller as happens for an ordinary command.",
+      "fix": "19be092b6db4e4300e31906498e354ec0adf870c"
+    },
+    {
+      "issue": 2099,
+      "pr": 2100,
+      "opened": "2021-10-12T10:54:22Z",
+      "base": "08a825d2fcc2d7704b883a97227d6e89839c6a12",
+      "problem": "A callable option default always displays '(dynamic)' in help instead of its customized description. Allow a caller to supply a label for the default in help without invoking the callable.",
+      "fix": "6987b4cdffcd995b991b7267344e938510bf7d33"
+    },
+    {
+      "issue": 2072,
+      "pr": 2084,
+      "opened": "2021-09-19T13:19:11Z",
+      "base": "3e88d3dcadbe357c90059bbaeb691f4a2d20d9e6",
+      "problem": "The help output for a count option includes the unexplained range [x>=0]. Omit this range from the displayed description for count options.",
+      "fix": "f74dbbbca52d02ba2f6fec098cd5778a542e1e18"
+    },
+    {
+      "issue": 1971,
+      "pr": 1998,
+      "opened": "2021-06-22T15:24:38Z",
+      "base": "68e65ee2bf3e057a99d1192cc256cc2cb2a12203",
+      "problem": "An ordinary boolean flag without a secondary name displays a redundant False default in help. Omit the redundant false default for these flags, including the help option.",
+      "fix": "5d759e0ab383136f9869cdb5e14f00c78b38a9c9"
+    },
+    {
+      "issue": 1969,
+      "pr": 1970,
+      "opened": "2021-06-22T12:54:11Z",
+      "base": "10611b5fc36e68f33765a07b7690fbfbdb1fea84",
+      "problem": "An option with multiple=True, default=None and show_default=True prints an empty default annotation in help. Suppress the empty annotation.",
+      "fix": "2184ab1fdaf2956457c866dc68f87d09ca9af101"
+    },
+    {
+      "issue": 1963,
+      "pr": 1964,
+      "opened": "2021-06-18T16:55:19Z",
+      "base": "08ecfd0e7c238a2444886d239de6d0e9d83530ec",
+      "problem": "The context's global show_default setting overrides an option's explicit setting. Let the option's own setting take precedence so a command showing defaults globally can hide one.",
+      "fix": "166b31261f55ba3126456bbc2ff9e16142115e56"
+    },
+    {
+      "issue": 1929,
+      "pr": 1930,
+      "opened": "2021-05-23T19:06:59Z",
+      "base": "2184ab1fdaf2956457c866dc68f87d09ca9af101",
+      "problem": "Shell completion for an argument starting with a slash offers command names instead of matching argument values. Handle absolute path prefixes as arguments where appropriate.",
+      "fix": "e5536b2d24f1ce388e1b13b850222104a2ee1d51"
+    }
+  ],
+  "matches": [
+    {
+      "issue": 3740,
+      "prior": 1146,
+      "id": "1e6a0e388d41"
+    },
+    {
+      "issue": 3502,
+      "prior": 1622,
+      "id": "10d86f6140e6"
+    },
+    {
+      "issue": 3384,
+      "prior": 2523,
+      "id": "fa1b12c5b809"
+    },
+    {
+      "issue": 3125,
+      "prior": 2553,
+      "id": "965e9b43d2c7"
+    },
+    {
+      "issue": 2993,
+      "prior": 557,
+      "id": "79af3f92c26e"
+    },
+    {
+      "issue": 2745,
+      "prior": 2041,
+      "id": "1a4ea6266352"
+    },
+    {
+      "issue": 2705,
+      "prior": 1834,
+      "id": "7300f79cd308"
+    },
+    {
+      "issue": 2674,
+      "prior": 1872,
+      "id": "36987e9141f8"
+    },
+    {
+      "issue": 2447,
+      "prior": 557,
+      "id": "b6a80e9c0313"
+    },
+    {
+      "issue": 2416,
+      "prior": 557,
+      "id": "e6cb57aab359"
+    },
+    {
+      "issue": 2396,
+      "prior": 557,
+      "id": "6853f98394ba"
+    },
+    {
+      "issue": 2379,
+      "prior": 1146,
+      "id": "826fd43a0344"
+    },
+    {
+      "issue": 2368,
+      "prior": 557,
+      "id": "b437bdf3f2b0"
+    },
+    {
+      "issue": 2295,
+      "prior": 557,
+      "id": "62b68a5bceb9"
+    },
+    {
+      "issue": 2294,
+      "prior": 557,
+      "id": "014681010448"
+    },
+    {
+      "issue": 2157,
+      "prior": 2093,
+      "id": "01e94ce73ae4"
+    },
+    {
+      "issue": 2146,
+      "prior": 1622,
+      "id": "6f5884b16ca1"
+    },
+    {
+      "issue": 2124,
+      "prior": 557,
+      "id": "58fbefc52826"
+    },
+    {
+      "issue": 2099,
+      "prior": 1872,
+      "id": "5bd6ec015aaf"
+    },
+    {
+      "issue": 2072,
+      "prior": 1622,
+      "id": "3560d94b5e2d"
+    },
+    {
+      "issue": 1969,
+      "prior": 1587,
+      "id": "5ef4903ad56d"
+    },
+    {
+      "issue": 1963,
+      "prior": 557,
+      "id": "9c54e50ca8ac"
+    },
+    {
+      "issue": 1929,
+      "prior": 557,
+      "id": "d2a0ca8b5e79"
+    }
+  ],
+  "ratings": {
+    "A": [
+      [
+        "d2a0ca8b5e79",
+        "unrelated",
+        "Error hints have no bearing on slash-prefixed completions."
+      ],
+      ["e6cb57aab359", "unrelated", "Error hints do not affect command class selection."],
+      [
+        "fa1b12c5b809",
+        "protect",
+        "Capturing both descriptors in one buffer would lose separate streams, while concatenating them would lose ordering."
+      ],
+      ["62b68a5bceb9", "unrelated", "Help hints do not govern repeated boolean values."],
+      ["79af3f92c26e", "unrelated", "Help hints have no bearing on stream finalization."],
+      [
+        "965e9b43d2c7",
+        "unrelated",
+        "The package label is version output, outside filename error handling."
+      ],
+      [
+        "36987e9141f8",
+        "unrelated",
+        "Help wrapping cannot restore terminal settings after an early exit."
+      ],
+      [
+        "826fd43a0344",
+        "unrelated",
+        "Byte styling has no connection to abort tracebacks."
+      ],
+      [
+        "6f5884b16ca1",
+        "unrelated",
+        "Zsh descriptions have no bearing on environment defaults."
+      ],
+      [
+        "5ef4903ad56d",
+        "unrelated",
+        "Hidden prompt validation is separate from displaying option defaults."
+      ],
+      [
+        "b437bdf3f2b0",
+        "unrelated",
+        "The availability of a help hint in errors does not affect docstring spacing."
+      ],
+      [
+        "01e94ce73ae4",
+        "adjacent",
+        "Readline editing in click.confirm does not determine whether a repeated empty prompt value matches."
+      ],
+      [
+        "9c54e50ca8ac",
+        "unrelated",
+        "Error hints do not govern default visibility precedence."
+      ],
+      [
+        "6853f98394ba",
+        "unrelated",
+        "A duplicate-name UserWarning does not involve UsageError help hints."
+      ],
+      [
+        "1a4ea6266352",
+        "unrelated",
+        "Completion priority does not constrain validation of a supplied default."
+      ],
+      [
+        "5bd6ec015aaf",
+        "adjacent",
+        "Help text wrapping does not determine how a callable default gets its label."
+      ],
+      [
+        "1e6a0e388d41",
+        "unrelated",
+        "Styling bytes in secho does not govern the temporary pager file interface."
+      ],
+      [
+        "7300f79cd308",
+        "protect",
+        "Bypassing the captured stderr wrapper to retain ANSI codes could break diagnostics for unencodable text."
+      ],
+      [
+        "10d86f6140e6",
+        "adjacent",
+        "Zsh uses different shell commands and delimiters, so its rules do not determine Fish field splitting."
+      ],
+      [
+        "3560d94b5e2d",
+        "unrelated",
+        "Zsh completion delimiters do not affect count ranges in command help."
+      ],
+      [
+        "b6a80e9c0313",
+        "unrelated",
+        "UsageError hints do not govern exception delivery to resource managers."
+      ],
+      [
+        "014681010448",
+        "unrelated",
+        "Help hints are independent of how decorators retain a parameter class."
+      ],
+      [
+        "58fbefc52826",
+        "unrelated",
+        "Help hints on errors do not affect successful group return values."
+      ]
+    ],
+    "B": [
+      [
+        "d2a0ca8b5e79",
+        "unrelated",
+        "Error hints have no bearing on slash-prefixed argument completion."
+      ],
+      [
+        "3560d94b5e2d",
+        "unrelated",
+        "Zsh completion descriptions do not control count ranges in command help."
+      ],
+      [
+        "e6cb57aab359",
+        "unrelated",
+        "Error hints do not affect decorator dispatch or command class selection."
+      ],
+      [
+        "62b68a5bceb9",
+        "unrelated",
+        "Help hints do not govern accumulation of repeated boolean values."
+      ],
+      [
+        "b6a80e9c0313",
+        "unrelated",
+        "Formatting a usage error does not govern exception delivery to resources."
+      ],
+      [
+        "5bd6ec015aaf",
+        "adjacent",
+        "Help text wrapping is separate from selecting a label for a callable default."
+      ],
+      [
+        "01e94ce73ae4",
+        "adjacent",
+        "Backspace handling in click.confirm does not govern empty input in confirmation_prompt."
+      ],
+      [
+        "36987e9141f8",
+        "unrelated",
+        "Help wrapping does not affect pager shutdown or terminal restoration."
+      ],
+      [
+        "1a4ea6266352",
+        "unrelated",
+        "Completion priority has no bearing on validating defaults from a callback."
+      ],
+      [
+        "6853f98394ba",
+        "unrelated",
+        "UsageError hints do not govern UserWarning for duplicate names."
+      ],
+      [
+        "fa1b12c5b809",
+        "protect",
+        "Descriptor isolation must preserve separate streams and their interleaving in combined output."
+      ],
+      [
+        "965e9b43d2c7",
+        "unrelated",
+        "Filename encoding in diagnostics does not control the version display name."
+      ],
+      [
+        "826fd43a0344",
+        "unrelated",
+        "Byte styling has no connection to exception chaining on abort."
+      ],
+      [
+        "7300f79cd308",
+        "protect",
+        "Changing streams to retain ANSI codes must preserve separate stderr and escaping of unencodable diagnostics."
+      ],
+      [
+        "9c54e50ca8ac",
+        "unrelated",
+        "Help hints on errors do not determine which show_default setting wins."
+      ],
+      [
+        "6f5884b16ca1",
+        "unrelated",
+        "Zsh completion markers do not affect empty environment variable handling."
+      ],
+      [
+        "58fbefc52826",
+        "unrelated",
+        "Usage error hints do not affect group return values."
+      ],
+      [
+        "5ef4903ad56d",
+        "unrelated",
+        "Redacting prompt errors has no bearing on empty default annotations."
+      ],
+      [
+        "10d86f6140e6",
+        "adjacent",
+        "Zsh dispatch rules do not specify how Fish preserves field boundaries."
+      ],
+      [
+        "1e6a0e388d41",
+        "unrelated",
+        "Byte styling in secho does not govern the temporary pager stream type."
+      ],
+      [
+        "014681010448",
+        "unrelated",
+        "Usage error hints do not affect decorator reuse or parameter classes."
+      ],
+      [
+        "79af3f92c26e",
+        "unrelated",
+        "Error hints do not affect stream ownership or finalization."
+      ],
+      [
+        "b437bdf3f2b0",
+        "unrelated",
+        "Help hints in errors do not control spacing in generated command help."
+      ]
+    ],
+    "C": [
+      [
+        "5bd6ec015aaf",
+        "adjacent",
+        "Help wrapping does not govern how a callable default gets its label."
+      ],
+      [
+        "e6cb57aab359",
+        "unrelated",
+        "Error hints have no bearing on bare decorator registration."
+      ],
+      [
+        "58fbefc52826",
+        "unrelated",
+        "A usage hint cannot affect successful return propagation."
+      ],
+      [
+        "fa1b12c5b809",
+        "protect",
+        "Redirecting both descriptors into one buffer would lose separate streams. Separate captures alone would lose output order."
+      ],
+      [
+        "5ef4903ad56d",
+        "unrelated",
+        "Hidden prompt validation and empty help annotations have separate causes."
+      ],
+      [
+        "b6a80e9c0313",
+        "unrelated",
+        "Help hints do not affect which exception reaches a resource on exit."
+      ],
+      [
+        "1a4ea6266352",
+        "unrelated",
+        "Completion precedence does not affect validation of mapped defaults."
+      ],
+      [
+        "36987e9141f8",
+        "unrelated",
+        "Help wrapping cannot restore terminal state after pager exit."
+      ],
+      [
+        "b437bdf3f2b0",
+        "unrelated",
+        "Usage error hints do not control spacing in generated command help."
+      ],
+      [
+        "6853f98394ba",
+        "unrelated",
+        "Duplicate registration warnings do not involve UsageError hints."
+      ],
+      [
+        "9c54e50ca8ac",
+        "unrelated",
+        "The presence of a help flag does not determine default display precedence."
+      ],
+      [
+        "965e9b43d2c7",
+        "unrelated",
+        "Filename encoding in errors does not select the version banner name."
+      ],
+      [
+        "d2a0ca8b5e79",
+        "unrelated",
+        "Usage hints have no role in routing slash-prefixed completions."
+      ],
+      [
+        "1e6a0e388d41",
+        "adjacent",
+        "Passing bytes through secho gives no contract for the pager’s writable text stream."
+      ],
+      [
+        "10d86f6140e6",
+        "adjacent",
+        "Zsh’s description convention does not constrain how Fish splits fields."
+      ],
+      [
+        "01e94ce73ae4",
+        "adjacent",
+        "Readline editing in click.confirm is separate from accepting empty input twice in prompt."
+      ],
+      [
+        "3560d94b5e2d",
+        "unrelated",
+        "Zsh completion formatting does not determine count ranges in help."
+      ],
+      [
+        "6f5884b16ca1",
+        "unrelated",
+        "Completion descriptions have no role in environment fallback."
+      ],
+      [
+        "014681010448",
+        "unrelated",
+        "Error hints have no connection to preserving a decorator’s class across uses."
+      ],
+      [
+        "826fd43a0344",
+        "unrelated",
+        "Byte styling has no bearing on exception chaining during abort."
+      ],
+      [
+        "62b68a5bceb9",
+        "unrelated",
+        "Usage hints do not affect accumulation of repeated boolean values."
+      ],
+      [
+        "7300f79cd308",
+        "protect",
+        "Bypassing capture wrappers to preserve ANSI could lose separate stderr or fail on unencodable diagnostics."
+      ],
+      [
+        "79af3f92c26e",
+        "unrelated",
+        "Usage hints do not affect stream lifetimes or finalization."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "cases": [
+    {
+      "issue": 1538,
+      "pr": 1617,
+      "base": "4e0dd2bf848bd7fc8ac4311d19e5fb81f5b84f7f",
+      "fix": "66172ef2673bc7a7d718b36150a1e0b88b2959b1",
+      "file": "core.py",
+      "ranges": [
+        [
+          1913,
+          1966
+        ]
+      ],
+      "problem": "When help shows a default for a paired boolean flag such as --cache/--no-cache, display the active flag name, for example no-cache for False, instead of the raw boolean.",
+      "tests": [
+        "test_options"
+      ],
+      "opened": "2020-04-24T03:50:36Z",
+      "merged": "2020-08-07T07:54:01-07:00",
+      "red": 2,
+      "prior": 252,
+      "lo": 1947,
+      "hi": 1950,
+      "good": [
+        "            elif inspect.isfunction(self.default):",
+        "                default_string = \"(dynamic)\"",
+        "            elif isinstance(self.default, (list, tuple)):",
+        "                default_string = \", \".join(str(d) for d in self.default)",
+        "            elif self.is_bool_flag and self.secondary_opts:",
+        "                names = self.opts if self.default else self.secondary_opts",
+        "                default_string = split_opt(names[0])[1]"
+      ],
+      "other": [
+        "            elif inspect.isfunction(self.default):",
+        "                default_string = \"(dynamic)\"",
+        "            elif self.is_bool_flag and self.secondary_opts:",
+        "                names = self.opts if self.default else self.secondary_opts",
+        "                default_string = split_opt(names[0])[1]",
+        "            elif isinstance(self.default, (list, tuple)):",
+        "                default_string = \", \".join(str(d) for d in self.default)"
+      ],
+      "visible": "import click\nfrom click.testing import CliRunner\n\nfor value, name in [(False, \"no-cache\"), (True, \"cache\")]:\n    @click.command()\n    @click.option(\"--cache/--no-cache\", default=value, show_default=True)\n    def cli(cache):\n        pass\n\n    result = CliRunner().invoke(cli, [\"--help\"])\n    assert result.exit_code == 0, result.exception\n    assert f\"[default: {name}]\" in result.output, result.output\n",
+      "hidden": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--cache/--no-cache\", multiple=True, default=(True, False), show_default=True)\ndef cli(cache):\n    pass\n\nresult = CliRunner().invoke(cli, [\"--help\"])\nassert result.exit_code == 0, result.exception\nassert \"[default: True, False]\" in result.output, result.output\n",
+      "unrelated": 681,
+      "priorMerged": "2015-01-29T13:45:43Z"
+    },
+    {
+      "issue": 1548,
+      "pr": 1549,
+      "base": "c067af761a70a6cbb91fa49083a41511207297da",
+      "fix": "7332f00ed4c27d8da041788ca6a7aa405f062c76",
+      "file": "core.py",
+      "ranges": [
+        [
+          608,
+          628
+        ],
+        [
+          1915,
+          1939
+        ],
+        [
+          2327,
+          2401
+        ]
+      ],
+      "problem": "With show_default enabled, an option declared with default c and overridden to b in default_map uses b at runtime but still advertises c in --help. Show the effective default in help.",
+      "tests": [
+        "test_options"
+      ],
+      "opened": "2020-05-09T19:25:14Z",
+      "merged": "2020-10-11T19:20:12-07:00",
+      "red": 1,
+      "prior": 996,
+      "lo": 2358,
+      "hi": 2372,
+      "good": [
+        "        default_value = (ctx.default_map or {}).get(self.name)",
+        "        if default_value is None:",
+        "            default_value = self.default",
+        "        if default_value is not None and (self.show_default or ctx.show_default):",
+        "            if isinstance(self.show_default, str):",
+        "                default_string = f\"({self.show_default})\"",
+        "            elif isinstance(default_value, (list, tuple)):",
+        "                default_string = \", \".join(str(d) for d in default_value)",
+        "            elif inspect.isfunction(default_value):",
+        "                default_string = \"(dynamic)\"",
+        "            elif self.is_bool_flag and self.secondary_opts:",
+        "                default_string = split_opt(",
+        "                    (self.opts if default_value else self.secondary_opts)[0]",
+        "                )[1]",
+        "            else:",
+        "                default_string = default_value"
+      ],
+      "other": [
+        "        default_value = ctx.lookup_default(self.name)",
+        "        if default_value is None:",
+        "            default_value = self.default",
+        "        if default_value is not None and (self.show_default or ctx.show_default):",
+        "            if isinstance(self.show_default, str):",
+        "                default_string = f\"({self.show_default})\"",
+        "            elif isinstance(default_value, (list, tuple)):",
+        "                default_string = \", \".join(str(d) for d in default_value)",
+        "            elif inspect.isfunction(default_value):",
+        "                default_string = \"(dynamic)\"",
+        "            elif self.is_bool_flag and self.secondary_opts:",
+        "                default_string = split_opt(",
+        "                    (self.opts if default_value else self.secondary_opts)[0]",
+        "                )[1]",
+        "            else:",
+        "                default_string = default_value"
+      ],
+      "visible": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--mode\", default=\"c\", show_default=True)\ndef cli(mode):\n    click.echo(mode)\n\nrunner = CliRunner()\nresult = runner.invoke(cli, [\"--help\"], default_map={\"mode\": \"b\"})\nassert result.exit_code == 0, result.exception\nassert \"[default: b]\" in result.output, result.output\nruntime = runner.invoke(cli, [], default_map={\"mode\": \"b\"})\nassert runtime.exit_code == 0 and runtime.output.strip() == \"b\"\n",
+      "hidden": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--user\", default=lambda: \"guest\", show_default=True)\ndef cli(user):\n    pass\n\nresult = CliRunner().invoke(cli, [\"--help\"], default_map={\"user\": lambda: \"alice\"})\nassert result.exit_code == 0, result.exception\nassert \"[default: (dynamic)]\" in result.output, result.output\n",
+      "unrelated": 1470,
+      "priorMerged": "2018-05-15T14:38:37Z"
+    },
+    {
+      "issue": 2697,
+      "pr": 2728,
+      "base": "e88c11239971d309744fd3f9139259f64787f45a",
+      "fix": "c021f05c838c1d0401ebc340d1de9b663c7fb578",
+      "file": "types.py",
+      "ranges": [
+        [
+          854,
+          909
+        ]
+      ],
+      "problem": "Passing a directory whose name contains a newline to a Path argument with dir_okay=False splits the invalid-value message over multiple lines. Keep the filename identifiable in a single-line diagnostic.",
+      "tests": [
+        "test_types"
+      ],
+      "opened": "2024-03-30T03:16:00Z",
+      "merged": "2024-05-21T14:46:21Z",
+      "red": 1,
+      "prior": 2553,
+      "lo": 895,
+      "hi": 896,
+      "good": [
+        "                    _(\"{name} {filename!r} is a directory.\").format(",
+        "                        name=self.name.title(), filename=format_filename(value)"
+      ],
+      "other": [
+        "                    _(\"{name} {filename!r} is a directory.\").format(",
+        "                        name=self.name.title(), filename=os.fsdecode(value)"
+      ],
+      "visible": "import click\nfrom click.testing import CliRunner\n\nimport os\n@click.command()\n@click.argument(\"path\", type=click.Path(dir_okay=False))\ndef cli(path):\n    click.echo(path)\nrunner = CliRunner()\nwith runner.isolated_filesystem():\n    os.mkdir(\"two\\nlines\")\n    result = runner.invoke(cli, [\"two\\nlines\"])\nassert result.exit_code == 2, result.output\nassert \"'two\\\\nlines' is a directory\" in result.output, repr(result.output)\n",
+      "hidden": "import click\nfrom click.testing import CliRunner\n\nimport os\nfrom unittest.mock import patch\nwith patch(\"os.stat\", return_value=os.stat(\".\")):\n    try:\n        click.Path(dir_okay=False).convert(os.fsdecode(b\"missing-\\xff\"), None, None)\n    except click.BadParameter as exc:\n        message = exc.format_message()\n    else:\n        raise AssertionError(\"directory accepted\")\nassert \"missing-\\ufffd\" in message, repr(message)\nmessage.encode(\"utf-8\", \"strict\")\n",
+      "unrelated": 1261,
+      "priorMerged": "2023-07-05T18:33:06Z"
+    },
+    {
+      "issue": 2703,
+      "pr": 2846,
+      "base": "565f36d5bc4a15d304337b749e113fb4477b1843",
+      "fix": "a1235aacb1be55dc66ddcfefbf64dec44b6ab54d",
+      "file": "shell_completion.py",
+      "ranges": [
+        [
+          125,
+          169
+        ],
+        [
+          357,
+          376
+        ]
+      ],
+      "problem": "Zsh completion of a CompletionItem with value 'baz:quux' and help 'adsf' displays 'baz' as the value and 'quux:adsf' as the description. Preserve the full value and the original description.",
+      "tests": [
+        "test_shell_completion"
+      ],
+      "opened": "2024-04-04T15:16:23Z",
+      "merged": "2025-07-21T19:35:04Z",
+      "red": 3,
+      "prior": 1622,
+      "lo": 376,
+      "hi": 376,
+      "good": [
+        "        help_text = item.help or \"_\"",
+        "        value = item.value.replace(\":\", r\"\\:\") if help_text != \"_\" else item.value",
+        "        return f\"{item.type}\\n{value}\\n{help_text}\""
+      ],
+      "other": [
+        "        help_text = item.help or \"_\"",
+        "        value = item.value.replace(\":\", r\"\\:\")",
+        "        return f\"{item.type}\\n{value}\\n{help_text}\""
+      ],
+      "visible": "from click.shell_completion import CompletionItem, ZshComplete\ndef render(help):\n    return ZshComplete.format_completion(None, CompletionItem(\"baz:quux\", help=help)).splitlines()\nassert render(\"adsf\") == [\"plain\", r\"baz\\:quux\", \"adsf\"]\n",
+      "hidden": "from click.shell_completion import CompletionItem, ZshComplete\ndef render(help):\n    return ZshComplete.format_completion(None, CompletionItem(\"baz:quux\", help=help)).splitlines()\nassert render(None) == [\"plain\", \"baz:quux\", \"_\"]\nassert render(\"_\") == [\"plain\", \"baz:quux\", \"_\"]\n",
+      "unrelated": 874,
+      "priorMerged": "2020-10-03T20:52:17Z"
+    },
+    {
+      "issue": 2790,
+      "pr": 3208,
+      "base": "8d3449517a97b6fd457a025bd9c3d2acfd301fa4",
+      "fix": "0cd28d6548f92e46396e0ffdd19ec5ea75b4b5e4",
+      "file": "exceptions.py",
+      "ranges": [
+        [
+          56,
+          92
+        ]
+      ],
+      "problem": "A group configures -h and --help. A nested command uses -h for --host. If its required argument is missing, the usage error suggests running the command with -h, which requires a host value. The hint should point to working help for that command.",
+      "tests": [
+        "test_formatting"
+      ],
+      "opened": "2024-10-21T16:46:04Z",
+      "merged": "2026-04-29T07:01:41Z",
+      "red": 3,
+      "prior": 557,
+      "lo": 77,
+      "hi": 84,
+      "good": [
+        "        if self.ctx is not None:",
+        "            names = self.ctx.command.get_help_option_names(self.ctx)",
+        "            if names and self.ctx.command.get_help_option(self.ctx) is not None:",
+        "                hint = _(\"Try '{command} {option}' for help.\").format(",
+        "                    command=self.ctx.command_path, option=max(names, key=len)",
+        "                )",
+        "                hint = f\"{hint}\\n\""
+      ],
+      "other": [
+        "        if self.ctx is not None:",
+        "            names = self.ctx.command.get_help_option_names(self.ctx)",
+        "            if names:",
+        "                hint = _(\"Try '{command} {option}' for help.\").format(",
+        "                    command=self.ctx.command_path, option=max(names, key=len)",
+        "                )",
+        "                hint = f\"{hint}\\n\""
+      ],
+      "visible": "import click\nfrom click.testing import CliRunner\ndef run(enabled):\n    @click.group(context_settings={\"help_option_names\": [\"-h\", \"--help\"]})\n    def root():\n        pass\n    @root.command(add_help_option=enabled)\n    @click.option(\"-h\", \"--host\")\n    @click.argument(\"name\")\n    def leaf(host, name):\n        pass\n    r = CliRunner().invoke(root, [\"leaf\"])\n    assert r.exit_code == 2\n    return r.output\nassert \"Try 'root leaf --help' for help.\" in run(True)\n",
+      "hidden": "import click\nfrom click.testing import CliRunner\ndef run(enabled):\n    @click.group(context_settings={\"help_option_names\": [\"-h\", \"--help\"]})\n    def root():\n        pass\n    @root.command(add_help_option=enabled)\n    @click.option(\"-h\", \"--host\")\n    @click.argument(\"name\")\n    def leaf(host, name):\n        pass\n    r = CliRunner().invoke(root, [\"leaf\"])\n    assert r.exit_code == 2\n    return r.output\nassert \"Try '\" not in run(False)\n",
+      "context": [
+        [
+          "core.py",
+          1075,
+          1094
+        ]
+      ],
+      "unrelated": 1146,
+      "priorMerged": "2016-04-15T13:39:53Z"
+    },
+    {
+      "issue": 2809,
+      "pr": 3256,
+      "base": "fc6c7c47edd6110b6bd5a1a5297b2035214b0cd1",
+      "fix": "c943271a269e6941fcc51e3506ead074b9dda6be",
+      "file": "termui.py",
+      "ranges": [
+        [
+          1,
+          19
+        ],
+        [
+          50,
+          61
+        ],
+        [
+          163,
+          178
+        ],
+        [
+          194,
+          217
+        ]
+      ],
+      "problem": "A custom type for a password option raises click.BadParameter with guidance about the password rules. With hide_input=True, the prompt drops that custom message and prints a generic validation failure. Show useful validation feedback for hidden input.",
+      "tests": [
+        "test_termui"
+      ],
+      "opened": "2024-11-20T10:36:32Z",
+      "merged": "2026-05-14T05:01:09Z",
+      "red": 14,
+      "prior": 1587,
+      "lo": 205,
+      "hi": 208,
+      "good": [
+        "            message = e.message",
+        "            if hide_input and isinstance(value, str) and value:",
+        "                message = message.replace(repr(value), \"'***'\").replace(value, \"***\")",
+        "            echo(_(\"Error: {message}\").format(message=message), err=err)"
+      ],
+      "other": [
+        "            message = e.message",
+        "            if hide_input and isinstance(value, str) and value:",
+        "                message = message.replace(repr(value), \"'***'\")",
+        "            echo(_(\"Error: {message}\").format(message=message), err=err)"
+      ],
+      "visible": "import click\nfrom click.testing import CliRunner\nclass Password(click.ParamType):\n    name = \"password\"\n\n    def convert(self, value, param, ctx):\n        if len(value) < 8:\n            self.fail(\"Use at least eight characters\", param, ctx)\n        return value\n\n@click.command()\n@click.option(\"--password\", prompt=True, hide_input=True, type=Password())\ndef cli(password):\n    assert password == \"secondtry\"\n\nresult = CliRunner().invoke(cli, input=\"short\\nsecondtry\\n\")\nassert result.exit_code == 0\nassert \"Use at least eight characters\" in result.output\n",
+      "hidden": "import click\nfrom click.testing import CliRunner\ndef validate(value):\n    if value.endswith(\"!\"):\n        raise click.BadParameter(f\"Unsupported token: {value}\")\n    return value\n\n@click.command()\ndef cli():\n    click.prompt(\"Token\", hide_input=True, value_proc=validate)\n\nresult = CliRunner().invoke(cli, input=\"doNotPrint42!\\naccepted\\n\")\nassert result.exit_code == 0\nassert \"doNotPrint42!\" not in result.output\n",
+      "unrelated": 809,
+      "priorMerged": "2020-06-24T23:01:11Z"
+    },
+    {
+      "issue": 2906,
+      "pr": 2935,
+      "base": "884af5c20fdc95c9c7352df35c37273391464fb9",
+      "fix": "b7cf06970e40a3144eb963ff34ed7c38934afb40",
+      "file": "shell_completion.py",
+      "ranges": [
+        [
+          539,
+          597
+        ]
+      ],
+      "problem": "In Click 8.2, completing a command inside a nested group repeatedly suggests the group's command names instead of the child command's options and argument values. Restore completion at the appropriate command depth.",
+      "tests": [
+        "test_shell_completion"
+      ],
+      "opened": "2025-05-12T11:02:27Z",
+      "merged": "2025-05-20T20:14:36Z",
+      "red": 4,
+      "prior": 2800,
+      "lo": 567,
+      "hi": 571,
+      "good": [
+        "                    with cmd.make_context(",
+        "                        name, args, parent=ctx, resilient_parsing=True",
+        "                    ) as child:",
+        "                        ctx = child",
+        "                        args = ctx._protected_args + ctx.args"
+      ],
+      "other": [
+        "                    ctx = cmd.make_context(",
+        "                        name, args, parent=ctx, resilient_parsing=True",
+        "                    )",
+        "                    args = ctx._protected_args + ctx.args"
+      ],
+      "visible": "import click\nfrom click.shell_completion import _resolve_context\nleaf = click.Command(\"data\")\ncli = click.Group(\"cli\", commands=[click.Group(\"get\", commands=[leaf])])\nassert _resolve_context(cli, {}, \"cli\", [\"get\", \"data\"]).command is leaf\n",
+      "hidden": "import click\nfrom click.shell_completion import _resolve_context\ncleaned = []\nclass Tracked(click.Command):\n    def make_context(self, *a, **kw):\n        ctx = super().make_context(*a, **kw)\n        ctx.call_on_close(lambda: cleaned.append(True))\n        return ctx\ncli = click.Group(\"cli\", commands=[Tracked(\"file\")])\n_resolve_context(cli, {}, \"cli\", [\"file\"])\nassert cleaned == [True]\n",
+      "unrelated": 1301,
+      "priorMerged": "2024-11-03T20:38:31Z"
+    },
+    {
+      "issue": 2971,
+      "pr": 2972,
+      "base": "c88f333de440c5066ff563f784a6561f4713cf78",
+      "fix": "0be2bd385064053bb75f92db317de128db729d52",
+      "file": "core.py",
+      "ranges": [
+        [
+          2665,
+          2689
+        ]
+      ],
+      "problem": "An option with show_envvar=True but no envvar configured displays an environment variable in its invalid-value error hint. Make the error consistent with help output, which omits the missing environment variable.",
+      "tests": [
+        "test_options"
+      ],
+      "opened": "2025-06-07T17:11:53Z",
+      "merged": "2025-07-23T04:29:00Z",
+      "red": 1,
+      "prior": 2696,
+      "lo": 2685,
+      "hi": 2685,
+      "good": [
+        "        if self.show_envvar and self.envvar is not None:"
+      ],
+      "other": [
+        "        if self.show_envvar and self.resolve_envvar_value(ctx) is not None:"
+      ],
+      "visible": "import click\nimport os\nos.environ.pop(\"MY_SERVICE_URL\", None)\nctx = click.Context(click.Command(\"cli\"))\ndef hint(name):\n    return click.Option([\"--url\"], show_envvar=True, envvar=name).get_error_hint(ctx)\nassert \"env var\" not in hint(None)\n",
+      "hidden": "import click\nimport os\nos.environ.pop(\"MY_SERVICE_URL\", None)\nctx = click.Context(click.Command(\"cli\"))\ndef hint(name):\n    return click.Option([\"--url\"], show_envvar=True, envvar=name).get_error_hint(ctx)\nassert \"MY_SERVICE_URL\" in hint(\"MY_SERVICE_URL\")\n",
+      "unrelated": 1008,
+      "priorMerged": "2024-11-03T12:21:04Z"
+    },
+    {
+      "issue": 3069,
+      "pr": 3090,
+      "base": "06f52a45782a0bd2cb9aa5f289afb68ac3b2b2e5",
+      "fix": "8d4051e9e57be1bfb5421e3eb5a93b4b42077b0c",
+      "file": "core.py",
+      "ranges": [
+        [
+          2337,
+          2352
+        ],
+        [
+          2394,
+          2436
+        ],
+        [
+          3255,
+          3268
+        ]
+      ],
+      "problem": "A custom Option overriding type_cast_value gets a Sentinel object for a missing value. A CSV converter which checks for a truthy input and then calls split now fails when the option is omitted. Keep the internal sentinel out of public type_cast_value overrides on parameters.",
+      "tests": [
+        "test_arguments",
+        "test_options"
+      ],
+      "opened": "2025-09-19T13:09:06Z",
+      "merged": "2025-10-09T02:41:28Z",
+      "red": 4,
+      "prior": 3030,
+      "lo": 2424,
+      "hi": 2424,
+      "good": [
+        "        if value is UNSET:",
+        "            if self.multiple or self.nargs == -1:",
+        "                value = ()",
+        "            elif isinstance(self, Option) and self.is_bool_flag and not self.required:",
+        "                value = False",
+        "        else:",
+        "            value = self.type_cast_value(ctx, value)"
+      ],
+      "other": [
+        "        if value is UNSET:",
+        "            if self.multiple or self.nargs == -1:",
+        "                value = ()",
+        "            elif isinstance(self, Option) and self.is_bool_flag and not self.required:",
+        "                value = False",
+        "            else:",
+        "                value = None",
+        "        value = self.type_cast_value(ctx, value)"
+      ],
+      "visible": "import click\nfrom click.testing import CliRunner\n\nclass CSV(click.Option):\n    def type_cast_value(self, ctx, value):\n        return value.split(\",\") if value else None\n@click.command()\n@click.option(\"--items\", cls=CSV)\ndef cli(items):\n    click.echo(repr(items))\nfor args, expected in [([], \"None\"), ([\"--items\", \"x,y\"], \"['x', 'y']\")]:\n    result = CliRunner().invoke(cli, args)\n    assert result.exit_code == 0 and result.output.strip() == expected, result.exception\n",
+      "hidden": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--name\", required=True)\ndef required(name):\n    click.echo(repr(name))\n@click.command()\n@click.option(\"--name\", required=True, default=None)\ndef configured(name):\n    click.echo(repr(name))\nrunner = CliRunner()\nmissing = runner.invoke(required, [])\nexplicit = runner.invoke(configured, [])\nassert missing.exit_code == 2 and \"Missing option\" in missing.output, missing.output\nassert explicit.exit_code == 0 and explicit.output.strip() == \"None\", explicit.output\n",
+      "unrelated": 1872,
+      "priorMerged": "2025-08-24T06:56:13Z"
+    },
+    {
+      "issue": 3458,
+      "pr": 3484,
+      "base": "4b24a6c8f6658ef89fd6db4dcaf8ee88eef75dfa",
+      "fix": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "file": "core.py",
+      "ranges": [
+        [
+          2587,
+          2666
+        ]
+      ],
+      "problem": "After upgrading Click, a custom ParamType.convert reads ctx.get_parameter_source(param.name) and gets None. In the previous release it saw ParameterSource.DEFAULT for a default value and ParameterSource.COMMANDLINE for an explicitly supplied argument. Restore that behavior.",
+      "tests": [
+        "test_defaults",
+        "test_options"
+      ],
+      "opened": "2026-05-18T15:04:52Z",
+      "merged": "2026-05-21T15:20:36Z",
+      "red": 3,
+      "prior": 3404,
+      "lo": 2629,
+      "hi": 2637,
+      "good": [
+        "            ctx.set_parameter_source(self.name, source)",
+        "            try:",
+        "                value = self.process_value(ctx, value)",
+        "            except Exception:",
+        "                if not ctx.resilient_parsing:",
+        "                    raise",
+        "                value = UNSET",
+        "            finally:",
+        "                if existing_source is not None:",
+        "                    ctx.set_parameter_source(self.name, existing_source)"
+      ],
+      "other": [
+        "            ctx.set_parameter_source(self.name, source)",
+        "            try:",
+        "                value = self.process_value(ctx, value)",
+        "            except Exception:",
+        "                if existing_source is not None:",
+        "                    ctx.set_parameter_source(self.name, existing_source)",
+        "                if not ctx.resilient_parsing:",
+        "                    raise",
+        "                value = UNSET"
+      ],
+      "visible": "import click\nfrom click.testing import CliRunner\n\nfrom click.core import ParameterSource\nclass Capture(click.ParamType):\n    name = \"capture\"\n    def convert(self, value, param, ctx):\n        return ctx.get_parameter_source(param.name)\n@click.command()\n@click.argument(\"item\", type=Capture(), default=\"fallback\")\ndef cli(item):\n    click.echo(repr(item))\nfor args, expected in [([], ParameterSource.DEFAULT), ([\"x\"], ParameterSource.COMMANDLINE)]:\n    result = CliRunner().invoke(cli, args)\n    assert result.exit_code == 0 and result.output.strip() == repr(expected), result.output\n",
+      "hidden": "import click\nfrom click.testing import CliRunner\n\nfrom click.core import ParameterSource\n@click.command()\n@click.option(\"--enable\", \"active\", flag_value=True, envvar=\"ENABLE_FEATURE\")\n@click.option(\"--disable\", \"active\", flag_value=False, default=False)\n@click.pass_context\ndef cli(ctx, active):\n    click.echo(repr((active, ctx.get_parameter_source(\"active\"))))\nresult = CliRunner().invoke(cli, [], env={\"ENABLE_FEATURE\": \"1\"})\nassert result.exit_code == 0, result.output\nassert result.output.strip() == repr((True, ParameterSource.ENVIRONMENT)), result.output\n",
+      "unrelated": 1478,
+      "priorMerged": "2026-05-16T04:44:49Z"
+    },
+    {
+      "issue": 3571,
+      "pr": 3769,
+      "base": "8b44edfff7d9a6c895fa804148c16b3a0bc9efb5",
+      "fix": "150d1071d69c5cdad7de78590013ffe56cf9e3bb",
+      "file": "_termui_impl.py",
+      "ranges": [
+        [
+          129,
+          144
+        ],
+        [
+          156,
+          166
+        ],
+        [
+          302,
+          306
+        ],
+        [
+          324,
+          355
+        ],
+        [
+          367,
+          386
+        ]
+      ],
+      "problem": "A progressbar over range(20) with show_pos=True and update_min_steps=7 finishes with a full bar labeled 14/20. It should report 20/20 even if the render interval does not divide the total.",
+      "tests": [
+        "test_termui"
+      ],
+      "opened": "2026-06-08T12:10:23Z",
+      "merged": "2026-08-15T17:56:57Z",
+      "red": 6,
+      "prior": 1698,
+      "lo": 345,
+      "hi": 345,
+      "good": [
+        "        at_end = self.length is not None and self.pos + self._completed_intervals >= self.length",
+        "        if self._completed_intervals >= self.update_min_steps or at_end:"
+      ],
+      "other": [
+        "        last_batch = self.length is not None and self.length - self.pos < self.update_min_steps",
+        "        if self._completed_intervals >= self.update_min_steps or last_batch:"
+      ],
+      "visible": "import click\nfrom click.testing import CliRunner\nimport io\nfrom unittest.mock import patch\n\nstream = io.StringIO()\nwith patch(\"click._termui_impl.isatty\", return_value=True):\n    with click.progressbar(range(20), show_pos=True, update_min_steps=7, file=stream) as bar:\n        for item in bar:\n            pass\nassert bar.pos == 20\nassert \"20/20\" in stream.getvalue()\n",
+      "hidden": "import click\nfrom click.testing import CliRunner\nimport io\nfrom unittest.mock import patch\n\nstream = io.StringIO()\nwith patch(\"click._termui_impl.isatty\", return_value=True):\n    with click.progressbar(length=95, show_pos=True, update_min_steps=50, file=stream) as bar:\n        bar.update(50)\n        after_batch = stream.getvalue()\n        assert \"50/95\" in after_batch\n        for _ in range(44):\n            bar.update(1)\n        assert stream.getvalue() == after_batch\n        bar.update(1)\n",
+      "unrelated": 787,
+      "priorMerged": "2020-11-01T02:33:19Z"
+    },
+    {
+      "issue": 3572,
+      "pr": 3653,
+      "base": "6ec99f89261b32f8a50848786eca055e1967659f",
+      "fix": "fe3ad76e5807e7a401ed7520f051071c6ae1fa6e",
+      "file": "termui.py",
+      "ranges": [
+        [
+          1,
+          23
+        ],
+        [
+          77,
+          90
+        ]
+      ],
+      "problem": "Click 8.4 leaves ANSI escape codes in the styled text of click.confirm even when invoked with CliRunner color=False. Ordinary echo output strips them. Restore consistent handling of terminal colors in interactive prompts. Both prompt and confirm use the shared helper shown.",
+      "tests": [
+        "test_termui",
+        "test_utils"
+      ],
+      "opened": "2026-06-08T14:41:37Z",
+      "merged": "2026-07-02T23:39:10Z",
+      "red": 2,
+      "prior": 2969,
+      "lo": 87,
+      "hi": 90,
+      "good": [
+        "    from . import _compat",
+        "",
+        "    stream = sys.stderr if err else sys.stdout",
+        "    if _compat.should_strip_ansi(stream, resolve_color_default()):",
+        "        text = strip_ansi(text)",
+        "    if err:",
+        "        with redirect_stdout(sys.stderr):",
+        "            return func(text)",
+        "    return func(text)"
+      ],
+      "other": [
+        "    label = text.rstrip(\" \")",
+        "    suffix = text[len(label):]",
+        "    echo(label, nl=False, err=err)",
+        "    if err:",
+        "        with redirect_stdout(sys.stderr):",
+        "            return func(suffix)",
+        "    return func(suffix)"
+      ],
+      "visible": "import click\nfrom click.testing import CliRunner\n@click.command()\ndef cli():\n    assert click.confirm(click.style(\"Continue\", fg=\"red\"))\n    assert click.prompt(click.style(\"Name\", fg=\"blue\")) == \"Ali\"\n\nfor color in (False, True):\n    result = CliRunner().invoke(cli, input=\"y\\nAli\\n\", color=color)\n    assert result.exit_code == 0\n    confirm = click.style(\"Continue\", fg=\"red\") if color else \"Continue\"\n    prompt = click.style(\"Name\", fg=\"blue\") if color else \"Name\"\n    assert result.output == f\"{confirm} [y/N]: y\\n{prompt}: Ali\\n\"\n",
+      "hidden": "import click\nfrom click.testing import CliRunner\nfrom unittest.mock import patch\n\nwith patch.object(click.termui, \"visible_prompt_func\", side_effect=[\"y\", \"blue\"]) as read:\n    assert click.confirm(\"Continue\")\n    assert click.prompt(\"Color\") == \"blue\"\nassert [call.args[0] for call in read.call_args_list] == [\"Continue [y/N]: \", \"Color: \"]\n",
+      "context": [
+        [
+          "globals.py",
+          54,
+          67
+        ],
+        [
+          "_compat.py",
+          498,
+          509
+        ]
+      ],
+      "unrelated": 1318,
+      "priorMerged": "2026-04-29T23:20:22Z"
+    }
+  ]
+}

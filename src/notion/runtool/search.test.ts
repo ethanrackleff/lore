@@ -275,6 +275,25 @@ describe("searchViaRunTool — pre-call validation", () => {
 })
 
 describe("searchViaRunTool — error classification", () => {
+  it("gives a title search option without guessing the credential type on 403", async () => {
+    const { client } = makeStubClient(() => {
+      throw buildApiError(APIErrorCode.RestrictedResource, 403, "Endpoint unavailable.")
+    })
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true)
+    try {
+      const request = searchViaRunTool(client, {
+        query: "release",
+        dataSourceId: "ds-mem",
+        pageSize: 5,
+      })
+      await expect(request).rejects.toBeInstanceOf(RunToolSearchRestrictedError)
+      await expect(request).rejects.toThrow(/LORE_USE_RUNTOOL_SEARCH=0.*title/i)
+      await expect(request).rejects.not.toThrow(/rejected this token/i)
+    } finally {
+      stderr.mockRestore()
+    }
+  })
+
   it("converts 403 RestrictedResource to RunToolSearchRestrictedError and warns once", async () => {
     __resetRunToolSearchWarningsForTest()
     const sdkError = buildApiError(

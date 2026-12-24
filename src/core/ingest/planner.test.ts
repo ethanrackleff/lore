@@ -283,4 +283,16 @@ describe("inventory precedence", () => {
       check({ ...near, title: "Other", synopsis: "Completely unrelated" }).outcome
     ).toBe("preview")
   })
+
+  it("keeps the original choice match when the synopsis includes additional constraints", () => {
+    const rich = {
+      ...note,
+      keywords: [],
+      synopsis:
+        candidate.choice + " · When — a very large query is narrowed by project filters",
+      content: "**Choice** — " + candidate.choice + "\n\n**Scope** — src/a.ts",
+    }
+    expect(check(rich).reasons).toEqual(["similar_choice"])
+    expect(check({ ...rich, content: "src/a.ts" }).outcome).toBe("preview")
+  })
 })

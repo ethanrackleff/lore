@@ -1,4 +1,14 @@
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { execFileSync } from "node:child_process"
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
@@ -49,6 +59,7 @@ beforeEach(() => {
   vi.stubEnv("LORE_HOOK_STATE_DIR", process.cwd())
 })
 afterEach(() => {
+  vi.restoreAllMocks()
   vi.unstubAllEnvs()
   rmSync(home, { recursive: true, force: true })
 })
@@ -57,6 +68,10 @@ function markers() {
   return readdirSync(home, { recursive: true, encoding: "utf8" })
     .filter((name) => name.endsWith(".pending.json"))
     .map((name) => join(home, name))
+}
+
+function git(...args: string[]) {
+  return execFileSync("git", args, { cwd: home, encoding: "utf8" })
 }
 
 function setup() {
@@ -171,6 +186,20 @@ describe("guarded proposal creation", () => {
     expect(markers()).toEqual([marker])
   })
 
+  it("recovers an older body-only marker without rewriting the original page", async () => {
+    const { vault, run } = setup()
+    vault.visible.mockResolvedValueOnce(false)
+    expect(await run()).toMatchObject({ outcome: "write_unknown" })
+    const [marker] = markers()
+    const pending = JSON.parse(readFileSync(marker, "utf8"))
+    expect(pending.synopsisHash).toMatch(/^[a-f0-9]{64}$/)
+    delete pending.synopsisHash
+    writeFileSync(marker, JSON.stringify(pending))
+    expect(await reconcilePending(vault, plan)).toMatchObject({ outcome: "duplicate" })
+    expect(markers()).toEqual([])
+    expect(vault.create).toHaveBeenCalledOnce()
+  })
+
   it("isolates unresolved writes by project and vault without bypassing changed revisions", async () => {
     const { vault, run } = setup()
     vault.create.mockRejectedValueOnce(new Error("timeout"))
@@ -193,6 +222,61 @@ describe("guarded proposal creation", () => {
     expect(vault.create).not.toHaveBeenCalled()
   })
 
+  it("keeps recovery state private in a Git-managed home and reconciles a lost response", async () => {
+    git("init", "--quiet")
+    const checkout = join(home, "dev", "lore")
+    git("init", "--quiet", checkout)
+    vi.spyOn(process, "cwd").mockReturnValue(realpathSync(checkout))
+    const { vault, run } = setup()
+    const create = vault.create.getMockImplementation()!
+    vault.create.mockImplementationOnce(async (input) => {
+      await create(input)
+      throw new Error("lost response")
+    })
+    await expect(run()).resolves.toMatchObject({ outcome: "write_unknown" })
+    expect(markers()).toHaveLength(1)
+    expect(git("status", "--porcelain", "--untracked-files=all", "--", ".local")).toBe("")
+    await expect(reconcilePending(vault, plan)).resolves.toMatchObject({
+      outcome: "duplicate",
+    })
+    expect(markers()).toEqual([])
+    expect(vault.create).toHaveBeenCalledOnce()
+  })
+
+  it("rejects the home repository itself when invoked from a subdirectory", async () => {
+    git("init", "--quiet")
+    const cwd = join(home, "work")
+    mkdirSync(cwd)
+    vi.spyOn(process, "cwd").mockReturnValue(realpathSync(cwd))
+    const { vault, run } = setup()
+    await expect(run()).rejects.toMatchObject({ reason: "unsafe_state_directory" })
+    expect(vault.create).not.toHaveBeenCalled()
+  })
+
+  it.each(["tracked", "visible", "nested", "symlink"])(
+    "refuses %s storage in a Git-managed home",
+    async (fault) => {
+      git("init", "--quiet")
+      const { vault, run } = setup()
+      const root = join(home, ".local/state/lore/ingest")
+      if (fault === "symlink") {
+        symlinkSync(home, join(home, ".local"), "dir")
+      } else {
+        mkdirSync(root, { recursive: true })
+        if (fault === "nested") mkdirSync(join(root, ".git"))
+        if (fault === "tracked") {
+          writeFileSync(join(root, "tracked"), "existing")
+          git("add", "-f", ".local/state/lore/ingest/tracked")
+        }
+        if (fault === "visible") writeFileSync(join(root, ".gitignore"), "!*\n")
+      }
+      await expect(run()).rejects.toMatchObject({ reason: "unsafe_state_directory" })
+      expect(vault.create).not.toHaveBeenCalled()
+      if (fault === "visible")
+        expect(readFileSync(join(root, ".gitignore"), "utf8")).toBe("!*\n")
+    }
+  )
+
   it("preserves the exact page ID on interrupted Markdown writes even when the row disappears", async () => {
     const { vault, run } = setup()
     vault.create.mockRejectedValueOnce(
@@ -213,7 +297,16 @@ describe("guarded proposal creation", () => {
     expect(vault.create).toHaveBeenCalledOnce()
   })
 
-  it.each(["status", "project", "key", "digest", "evidence", "index", "read"])(
+  it.each([
+    "status",
+    "project",
+    "key",
+    "digest",
+    "evidence",
+    "synopsis",
+    "index",
+    "read",
+  ])(
     "blocks unverifiable %s, then reconciles only the original complete page",
     async (fault) => {
       const { vault, run, rows } = setup()
@@ -223,6 +316,7 @@ describe("guarded proposal creation", () => {
         if (fault === "read") throw new Error("private body error")
         if (fault === "status") row.status = "accepted"
         if (fault === "project") row.projectIds = ["q"]
+        if (fault === "synopsis") row.synopsis = "Altered behavior"
         if (fault === "key") row.keywords = row.keywords.slice(1)
         if (fault === "digest") row.keywords = row.keywords.slice(0, 1)
         if (fault === "evidence")

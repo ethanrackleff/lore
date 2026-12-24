@@ -1,5 +1,8 @@
-import { describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { execFileSync } from "node:child_process"
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { budget } from "./agent.mjs"
 import { audit } from "./audit.mjs"
 import { defaultOpenAIModel as model, openAIAgent } from "./openai.mjs"
@@ -22,6 +25,13 @@ function reply(text, extras = {}) {
   })
 }
 describe("OpenAI coding sessions", () => {
+  let root, ledger
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), "lore-test-spending-"))
+    ledger = join(root, ".openai-budget")
+  })
+  afterEach(() => rmSync(root, { recursive: true, force: true }))
+
   it("runs the entire four-arm study with isolated requests and a real fixture search", async () => {
     const cases = withExample()
     const request = vi.fn(async (url, options) => {
@@ -30,10 +40,11 @@ describe("OpenAI coding sessions", () => {
       if (body.instructions.includes("SEARCH")) return reply("SEARCH " + t.title)
       return reply(t.reference)
     })
-    const agent = openAIAgent(model, request, key)
+    const agent = openAIAgent(model, request, key, ledger)
     const report = await experiment({ tasks: cases, agent, search: fixtureSearch(cases) })
     report.example = true
     expect(request).toHaveBeenCalledTimes(120)
+    expect(readFileSync(ledger, "utf8")).toBe("0.01\n".repeat(120))
     expect(agent.problem).toBeNull()
     for (const [url, options] of request.mock.calls) {
       expect(url).toBe("https://api.openai.com/v1/responses")
@@ -90,7 +101,7 @@ describe("OpenAI coding sessions", () => {
     "stops further traffic after HTTP %s without echoing the body",
     async (status) => {
       const request = vi.fn(async () => new Response(key, { status }))
-      const agent = openAIAgent(model, request, key)
+      const agent = openAIAgent(model, request, key, ledger)
       for (let i = 0; i < 2; i++) {
         const row = await session({ task, agent, arm: "none" })
         expect(row.error).toBe("agent_error")
@@ -106,7 +117,7 @@ describe("OpenAI coding sessions", () => {
       .fn()
       .mockResolvedValueOnce(reply("true", { status: "incomplete" }))
       .mockResolvedValueOnce(reply("true", { model: "changed" }))
-    const agent = openAIAgent(model, request, key)
+    const agent = openAIAgent(model, request, key, ledger)
     expect(await session({ task, agent, arm: "none" })).toMatchObject({
       failure: "incomplete",
       outputTokens: 27,
@@ -117,6 +128,45 @@ describe("OpenAI coding sessions", () => {
       error: "agent_error",
     })
     expect(agent.problem).toContain("snapshot")
+  })
+  it("reserves the last cent before dispatch and keeps it after a connection failure", async () => {
+    writeFileSync(ledger, "0.01\n".repeat(1998))
+    let atDispatch
+    const request = vi.fn(async () => {
+      atDispatch = readFileSync(ledger, "utf8")
+      throw Error("connection lost")
+    })
+    const first = openAIAgent(model, request, key, ledger)
+    await session({ task, agent: first, arm: "none" })
+    expect(atDispatch).toBe("0.01\n".repeat(1999))
+    expect(first.problem).toContain("connection")
+    const retry = openAIAgent(model, request, key, ledger)
+    await session({ task, agent: retry, arm: "relevant" })
+    expect(retry.problem).toContain("budget exhausted")
+    expect(request).toHaveBeenCalledOnce()
+  })
+  it("fails closed for a damaged or unwritable ledger", async () => {
+    const request = vi.fn()
+    writeFileSync(ledger, "0.0")
+    for (const path of [ledger, root]) {
+      const agent = openAIAgent(model, request, key, path)
+      await session({ task, agent, arm: "none" })
+      expect(agent.problem).toContain("budget")
+    }
+    expect(request).not.toHaveBeenCalled()
+  })
+  it("refuses prompts or generation caps outside the reservation bounds", async () => {
+    const request = vi.fn()
+    for (const [text, cap] of [
+      ["é".repeat(780), 768],
+      ["ok", 769],
+    ]) {
+      const agent = openAIAgent(model, request, key, ledger)
+      await expect(
+        agent.next({ request: text, file: "" }, false, undefined, cap)
+      ).rejects.toThrow("cost allowance")
+    }
+    expect(request).not.toHaveBeenCalled()
   })
   it("previews hosted usage without a key or network", () => {
     const stdout = execFileSync(

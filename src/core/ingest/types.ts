@@ -73,20 +73,29 @@ export const citationSchema = z.strictObject({
   excerpt: z.string().trim().min(1).max(240),
 })
 const claim = z.string().trim().min(1).max(350)
-export const lessonSchema = z.strictObject({
-  title: z.string().trim().min(1).max(100),
+export const engineeringMemorySchema = z.strictObject({
   choice: claim,
   reason: claim,
-  alternative: claim.optional(),
-  citations: z.array(citationSchema).min(1).max(3),
+  when: claim.optional(),
+  preserve: claim.optional(),
+  example: claim.optional(),
 })
+export type EngineeringMemory = z.infer<typeof engineeringMemorySchema>
+export const lessonSchema = engineeringMemorySchema
+  .pick({ choice: true, reason: true })
+  .extend({
+    title: z.string().trim().min(1).max(100),
+    alternative: claim.optional(),
+    citations: z.array(citationSchema).min(1).max(3),
+  })
 export const extractionSchema = z.strictObject({ lesson: lessonSchema.nullable() })
 export type Lesson = z.infer<typeof lessonSchema>
-export type Candidate = Omit<Lesson, "citations"> & {
-  key: string
-  appliesTo: string[]
-  citations: Array<{ evidenceId: string; excerpt: string; url: string }>
-}
+export type Candidate = Omit<Lesson, "citations"> &
+  EngineeringMemory & {
+    key: string
+    appliesTo: string[]
+    citations: Array<{ evidenceId: string; excerpt: string; url: string }>
+  }
 export type Outcome =
   | "preview"
   | "created"

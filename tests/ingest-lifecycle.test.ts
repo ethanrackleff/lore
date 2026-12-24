@@ -5,6 +5,7 @@ import type { Client } from "@notionhq/client"
 import { afterEach, expect, it, vi } from "vitest"
 import { makeIngestCommand } from "../src/cli/commands/ingest.js"
 import { inboxCommand } from "../src/cli/commands/inbox.js"
+import { searchCommand, type SearchJsonOutput } from "../src/cli/commands/search.js"
 import { trapProcessExit } from "../src/cli/test-helpers.js"
 import { MemoryService } from "../src/core/memory.js"
 import type { Report } from "../src/core/ingest/types.js"
@@ -146,10 +147,10 @@ afterEach(() => {
   if (home) rmSync(home, { recursive: true, force: true })
 })
 
-async function sandbox() {
+async function sandbox(fixture = "cap") {
   home = mkdtempSync(join(tmpdir(), "lore-ingest-test-"))
   vi.stubEnv("HOME", home)
-  const { snapshot } = await loadFixture("tests/fixtures/ingest/cap.json")
+  const { snapshot } = await loadFixture("tests/fixtures/ingest/" + fixture + ".json")
   vi.stubEnv("GITHUB_TOKEN", undefined)
   const { repo, pr, repoId, paths, mergedAt, mergeSha, url } = snapshot.source
   const github = vi
@@ -215,14 +216,35 @@ async function sandbox() {
     await inboxCommand.parseAsync(args, { from: "user" })
     return log.mock.calls.flat().join("\n")
   }
-  return { ...vault, run, inbox, error, exitCodes, snapshot, github }
+  async function visibleIds() {
+    log.mockClear()
+    await searchCommand.parseAsync(
+      ["", "--project", project.name, "--limit", "100", "--json"],
+      { from: "user" }
+    )
+    expect(log).toHaveBeenCalledOnce()
+    const result: SearchJsonOutput = JSON.parse(log.mock.calls[0][0])
+    expect(result).toMatchObject({ query: "", projectId: project.id, capped: false })
+    return result.results.map((memory) => memory.id)
+  }
+  return { ...vault, run, inbox, visibleIds, error, exitCodes, snapshot, github }
 }
 
 it.each(["approve", "reject"] as const)(
   "ingests, reviews (%s), recalls and suppresses replays through the CLI",
   async (verdict) => {
-    const { memories, pages, run, inbox, error, exitCodes, snapshot, github } =
-      await sandbox()
+    vi.stubEnv("LORE_USE_RUNTOOL_SEARCH", "1")
+    const {
+      memories,
+      pages,
+      run,
+      inbox,
+      visibleIds,
+      error,
+      exitCodes,
+      snapshot,
+      github,
+    } = await sandbox()
     const preview = await run(false)
     expect(preview).toMatchObject({ outcome: "preview", inventory: "checked" })
     expect(pages.create).not.toHaveBeenCalled()
@@ -247,6 +269,7 @@ it.each(["approve", "reject"] as const)(
       includeContent: true,
     }
     expect(await inbox("list", "--project", project.name)).toContain(id)
+    expect(await visibleIds()).toEqual([])
     expect(await memories.search(query)).toEqual([])
     expect((await memories.list({ projectId: project.id })).items).toEqual([])
     expect(await run()).toMatchObject({ outcome: "duplicate", matches: [{ id }] })
@@ -266,6 +289,7 @@ it.each(["approve", "reject"] as const)(
     const recalled = await memories.search(query)
     const listed = await memories.list({ projectId: project.id })
     const visible = verdict === "approve" ? [id] : []
+    expect(await visibleIds()).toEqual(visible)
     expect(recalled.map((m) => m.id)).toEqual(visible)
     expect(listed.items.map((m) => m.id)).toEqual(visible)
     if (verdict === "approve") {
@@ -288,6 +312,70 @@ it.each(["approve", "reject"] as const)(
     expect(exitCodes).toEqual([])
   }
 )
+
+it("verifies a proposal after Notion formats the stored Markdown", async () => {
+  const { run, pages, snapshot, inbox, memories } = await sandbox("hidden-input")
+  snapshot.source.paths.push("docs/ci.md")
+  const read = pages.retrieveMarkdown
+  vi.spyOn(pages, "retrieveMarkdown").mockImplementation(async () => {
+    const body = await read()
+    return {
+      ...body,
+      markdown: body.markdown
+        .replace(/^\*\*(\w+)\*\*/gm, "<b>$1</b>")
+        .replace("docs/ci.md", "docs/[ci.md](http://ci.md)")
+        .replace("ghpr:v1:", "ghpr\\:v1\\:"),
+    }
+  })
+  const result = await run()
+  expect(result.candidate).toMatchObject({
+    when: "A hidden prompt fails validation.",
+    preserve: "Users can retry without exposing input.",
+    example: "Rejecting sample123 prints an error without sample123, then asks again.",
+  })
+  expect(result.candidate?.appliesTo).toContain("docs/ci.md")
+  expect(result).toMatchObject({ outcome: "created", memoryId: id })
+  expect(await run(false)).toMatchObject({ outcome: "duplicate", matches: [{ id }] })
+  const query = { query: "retry", projectId: project.id, mode: "contains" as const }
+  expect(await memories.search(query)).toEqual([])
+  expect(await inbox("list", "--project", project.name)).toContain(result.candidate!.when)
+  await inbox("approve", id, "--reviewer", "Test", "--reason", "Verified the retry")
+  const [recalled] = await memories.search({ ...query, includeContent: true })
+  expect(recalled.synopsis).toContain(result.candidate!.preserve)
+  expect(recalled.content).toContain(result.candidate!.example)
+  expect(recalled.content).toContain(result.candidate!.reason)
+  expect(await run()).toMatchObject({ outcome: "duplicate", matches: [{ id }] })
+  expect(pages.create).toHaveBeenCalledOnce()
+})
+
+it("keeps uncertain writes blocked until the original lesson and links are verified", async () => {
+  const { run, pages, snapshot } = await sandbox()
+  snapshot.source.paths.push("docs/ci.md")
+  const read = pages.retrieveMarkdown
+  const stored = vi.spyOn(pages, "retrieveMarkdown")
+  stored.mockRejectedValueOnce(new Error("read interrupted"))
+  expect(await run()).toMatchObject({ outcome: "write_unknown", memoryId: id })
+  const body = await read()
+  const formatted = body.markdown
+    .replace("**Choice**", "<b>Choice</b>")
+    .replace("docs/ci.md", "docs/[ci.md](http://ci.md)")
+    .replace("ghpr:v1:", "ghpr\\:v1\\:")
+  for (const markdown of [
+    formatted.replace("http://ci.md", "http://elsewhere.example"),
+    formatted.replace("http://ci.md", "http://ci.md/extra"),
+    formatted.replace("“We kept", "“We removed"),
+    formatted.replace(snapshot.source.url, snapshot.source.url + "0"),
+    formatted + "\n---\n## Reviewed (2026-01-01)\nextra",
+  ]) {
+    expect(markdown).not.toBe(formatted)
+    stored.mockResolvedValue({ ...body, markdown })
+    expect(await run()).toMatchObject({ outcome: "write_unknown", memoryId: id })
+  }
+  stored.mockResolvedValue({ ...body, markdown: formatted })
+  expect(await run()).toMatchObject({ outcome: "duplicate", matches: [{ id }] })
+  expect(pages.create).toHaveBeenCalledOnce()
+  expect(pages.updateMarkdown).toHaveBeenCalledOnce()
+})
 
 it("holds a properties-only page after an interrupted body write, including on a fresh invocation", async () => {
   const { run, pages, error, exitCodes } = await sandbox()

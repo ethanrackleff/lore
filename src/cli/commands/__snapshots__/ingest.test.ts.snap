@@ -27,7 +27,7 @@ Source key: ghpr:v1:90000000000000001:42
 
 Revision: sha256:b7da299ac7c253cba01e4fa1b1a9aade289f3fcce8e6d707f8c56d6379784b68
 
-Extractor: rules rules-v2
+Extractor: rules rules-v2-context
 
 Next: Review the excerpts and scope before requesting a live proposal."
 `;
@@ -53,7 +53,7 @@ exports[`ingest github > renders cap from only a fixture 2`] = `
   "engine": {
     "model": null,
     "name": "rules",
-    "revision": "rules-v2",
+    "revision": "rules-v2-context",
   },
   "inventory": "fixture",
   "matches": [],
@@ -98,7 +98,7 @@ exports[`ingest github > renders routine from only a fixture 2`] = `
   "engine": {
     "model": null,
     "name": "rules",
-    "revision": "rules-v2",
+    "revision": "rules-v2-context",
   },
   "inventory": "fixture",
   "matches": [],

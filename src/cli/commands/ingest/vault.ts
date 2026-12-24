@@ -26,17 +26,33 @@ async function activeProject(services: LoreServices, name: string) {
   }
 }
 
-async function loadNote(services: LoreServices, memory: Memory): Promise<Note> {
+function sourceToken(token: string) {
+  return token.replace(/^ghpr\\?:v1\\?:(\d+)\\?:(\d+)$/, "ghpr:v1:$1:$2")
+}
+
+function proposalMarkdown(markdown: string) {
+  return markdown
+    .replace(
+      /^<b>(Choice|When|Preserve|Example|Reason|Alternative|Scope|Evidence)<\/b>(?= — |$)/gm,
+      "**$1**"
+    )
+    .replace(
+      /^Source key: (\S+)$/gm,
+      (_, token: string) => "Source key: " + sourceToken(token)
+    )
+    .replace(/^\*\*Scope\*\* — .+$/gm, (line) =>
+      line.replace(/\[([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\]\(https?:\/\/\1\/?\)/g, "$1")
+    )
+}
+
+export function parseStoredNote(
+  memory: Pick<
+    Memory,
+    "id" | "title" | "synopsis" | "projectIds" | "status" | "keywords"
+  >,
+  markdown: string
+): Note {
   const { id, title, synopsis, projectIds, status, keywords } = memory
-  const body = await services.client.pages.retrieveMarkdown({ page_id: id })
-  if (
-    body.truncated !== false ||
-    !Array.isArray(body.unknown_block_ids) ||
-    body.unknown_block_ids.length ||
-    (body.id && body.id !== id)
-  ) {
-    throw new IngestError("inventory_incomplete", "incomplete")
-  }
   return noteSchema.parse({
     id,
     title,
@@ -44,9 +60,22 @@ async function loadNote(services: LoreServices, memory: Memory): Promise<Note> {
     projectIds,
     status,
     url: notionPageUrl(id),
-    keywords: keywords.split(/\s+/).filter(Boolean),
-    content: body.markdown,
+    keywords: keywords.split(/\s+/).filter(Boolean).map(sourceToken),
+    content: proposalMarkdown(markdown),
   })
+}
+
+async function loadNote(services: LoreServices, memory: Memory): Promise<Note> {
+  const body = await services.client.pages.retrieveMarkdown({ page_id: memory.id })
+  if (
+    body.truncated !== false ||
+    !Array.isArray(body.unknown_block_ids) ||
+    body.unknown_block_ids.length ||
+    (body.id && body.id !== memory.id)
+  ) {
+    throw new IngestError("inventory_incomplete", "incomplete")
+  }
+  return parseStoredNote(memory, body.markdown)
 }
 
 async function inventory(services: LoreServices, projectId: string): Promise<Note[]> {

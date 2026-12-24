@@ -8,7 +8,7 @@ const action =
 const cause =
   /,?\s+(?:because\s+|so (?:that )?|(?=to (?:prevent|avoid|ensure|protect|preserve|keep|stop)\b))/i
 const fields =
-  /^(?:[-*] )?\**Decision\s*:\s*\**([^\n]+)\n+\s*(?:[-*] )?\**(?:Rationale|Reason|Why)\s*:\s*\**([^\n]+)/gim
+  /^(?:[-*] )?\**Decision\**\s*:\s*\**([^\n]+)\n+\s*(?:[-*] )?\**(?:Rationale|Reason|Why)\**\s*:\s*\**([^\n]+)/gim
 const consequence =
   /^(?:otherwise\b|without (?:it|this|that)\b|this (?:avoids|prevents|ensures|keeps|allows|stops|protects)\b|previously,? |the alternative\b)/i
 const narrative =
@@ -41,7 +41,7 @@ function sentences(text: string) {
     .filter(Boolean)
 }
 
-function usable(s: string) {
+export function usable(s: string) {
   return (
     s.length >= 4 &&
     s.length <= 240 &&
@@ -123,7 +123,7 @@ export function passages({ excerpts }: Packet) {
         /^(?:we |i )?(?:did not|didn.t|never|do not|don.t)\b/i.test(line)
       )
         continue
-      const explicit = action.test(line)
+      const explicit = action.test(line.replace(/^(?:when|if) [^,]+, /i, ""))
       if (!explicit && (e.kind !== "pr" || !narrative.test(line))) continue
       const cut = cause.exec(line)
       const next = lines[index + 1]

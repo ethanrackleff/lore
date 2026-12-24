@@ -1,4 +1,5 @@
 import { confirmed, passages, reversed } from "./passages.js"
+import { contextualize } from "./representation.js"
 import { normalize, sensitive, type Packet } from "./evidence.js"
 import {
   IngestError,
@@ -96,10 +97,13 @@ export function validateLesson(
       cited.flatMap((e) => (e.path && packet.paths.includes(e.path) ? [e.path] : []))
     ),
   ]
-  return {
-    ...lesson,
-    key: sourceKey(source),
-    appliesTo: paths.length ? paths : packet.paths,
-    citations,
-  }
+  return contextualize(
+    {
+      ...lesson,
+      key: sourceKey(source),
+      appliesTo: paths.length ? paths : packet.paths,
+      citations,
+    },
+    packet
+  )
 }

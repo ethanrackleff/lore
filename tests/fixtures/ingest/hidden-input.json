@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "now": "2026-01-06T12:00:00Z",
+  "source": {
+    "repoId": "90000000000000002",
+    "repo": "example-labs/fictional-prompt",
+    "pr": 44,
+    "url": "https://github.com/example-labs/fictional-prompt/pull/44",
+    "mergeSha": "4444444444444444444444444444444444444444",
+    "mergedAt": "2026-01-05T12:00:00Z",
+    "paths": ["src/prompt.ts"]
+  },
+  "title": "Keep rejected values private",
+  "evidence": [
+    {
+      "id": "pr:44",
+      "kind": "pr",
+      "url": "https://github.com/example-labs/fictional-prompt/pull/44",
+      "at": "2026-01-04T12:00:00Z",
+      "text": "Decision: Mask rejected input.\nReason: Validators may repeat the value in their errors.\nWhen: A hidden prompt fails validation.\nPreserve: Users can retry without exposing input.\nExample: Rejecting sample123 prints an error without sample123, then asks again."
+    }
+  ],
+  "inventory": { "projectId": "fixture-sandbox", "notes": [] }
+}

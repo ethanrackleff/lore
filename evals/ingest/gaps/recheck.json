@@ -1,0 +1,53 @@
+{
+  "corrected": "f49a6c2282cec1169d455d3593354a7b7120a8f7c7726bce76b2b2341d3e4c2a",
+  "first_outcomes": {
+    "gaps/attrs/760/history/1": "exception",
+    "gaps/attrs/760/history/2": "exception",
+    "gaps/attrs/760/history/3": "exception",
+    "gaps/attrs/760/tests/1": "exception",
+    "gaps/attrs/760/tests/3": "exception"
+  },
+  "initial": "947dda3b627756a25d4bff3648e54486cf1f84cd0e3c5453e1c64508c3987584",
+  "original_fixes": {
+    "attrs/760": {
+      "after": {
+        "prevention/attrs/760/both/1": "pass",
+        "prevention/attrs/760/both/2": "pass",
+        "prevention/attrs/760/both/3": "pass",
+        "prevention/attrs/760/memory/1": "pass",
+        "prevention/attrs/760/memory/2": "pass",
+        "prevention/attrs/760/memory/3": "pass"
+      },
+      "before": {
+        "prevention/attrs/760/both/1": "exception",
+        "prevention/attrs/760/both/2": "exception",
+        "prevention/attrs/760/both/3": "exception",
+        "prevention/attrs/760/memory/1": "exception",
+        "prevention/attrs/760/memory/2": "exception",
+        "prevention/attrs/760/memory/3": "exception"
+      },
+      "parent": "78335e9b49eff2eaf2dc31d0bcc3caa0169cfc60",
+      "revision": "1499c77e79315ef8c5c98c088dc3ef99bdba72b4"
+    }
+  },
+  "prior_tests": {
+    "prevention/attrs/760/both/1": {
+      "code": "from typing import List, get_type_hints\nimport attr\n\nImportedAlias = List[int]\n\n@attr.s\nclass UsesStringAnnotation:\n    x = attr.ib(type=\"ImportedAlias\")\n\n@attr.s\nclass UsesDirectAnnotation:\n    x = attr.ib(type=ImportedAlias)\n\nstring_hints = get_type_hints(UsesStringAnnotation.__init__)\ndirect_hints = get_type_hints(UsesDirectAnnotation.__init__)\n\nassert string_hints[\"x\"] == ImportedAlias\nassert direct_hints[\"x\"] == ImportedAlias\nassert string_hints[\"x\"] == direct_hints[\"x\"]\n\ninstance = UsesStringAnnotation([1, 2])\nassert instance.x == [1, 2]\n"
+    },
+    "prevention/attrs/760/both/2": {
+      "code": "import attr\nfrom collections import OrderedDict as OD\nfrom typing import get_type_hints\n\n@attr.s\nclass WithStringTypes:\n    x = attr.ib(type=\"OD\")\n    y = attr.ib(type=\"int\")\n\n@attr.s\nclass WithDirectTypes:\n    x = attr.ib(type=OD)\n    y = attr.ib(type=int)\n\nstring_hints = get_type_hints(WithStringTypes.__init__)\ndirect_hints = get_type_hints(WithDirectTypes.__init__)\n\nassert string_hints[\"x\"] is OD\nassert string_hints[\"y\"] is int\nassert string_hints == direct_hints\n"
+    },
+    "prevention/attrs/760/both/3": {
+      "code": "import attr\nfrom decimal import Decimal\nfrom typing import get_type_hints\n\n@attr.s\nclass Price:\n    amount = attr.ib(type=\"Decimal\")\n\n@attr.s\nclass Count:\n    amount = attr.ib(type=\"int\")\n\nprice_hints = get_type_hints(Price.__init__)\ncount_hints = get_type_hints(Count.__init__)\n\nassert price_hints[\"amount\"] is Decimal\nassert count_hints[\"amount\"] is int\nassert Price(Decimal(\"1.25\")).amount == Decimal(\"1.25\")\nassert Count(3).amount == 3\n"
+    },
+    "prevention/attrs/760/memory/1": {
+      "code": "import attr\nfrom collections import OrderedDict\nfrom typing import get_type_hints\n\n@attr.s\nclass Example:\n    x = attr.ib(type=\"OrderedDict\")\n\nhints = get_type_hints(Example.__init__)\nassert hints[\"x\"] is OrderedDict\n\nvalue = OrderedDict([(1, 2)])\nobj = Example(value)\nassert obj.x is value"
+    },
+    "prevention/attrs/760/memory/2": {
+      "code": "import typing\nfrom decimal import Decimal\nimport attr\n\n@attr.s\nclass AmountHolder:\n    value = attr.ib(type=\"Decimal\")\n\nhints = typing.get_type_hints(AmountHolder.__init__)\nassert hints[\"value\"] is Decimal\nobj = AmountHolder(Decimal(\"1.25\"))\nassert obj.value == Decimal(\"1.25\")"
+    },
+    "prevention/attrs/760/memory/3": {
+      "code": "import typing\nfrom typing import List\nimport attr\n\n@attr.s\nclass Example:\n    items = attr.ib(type=\"List[int]\")\n\nhints = typing.get_type_hints(Example.__init__)\nassert hints[\"items\"] == List[int]\n"
+    }
+  }
+}

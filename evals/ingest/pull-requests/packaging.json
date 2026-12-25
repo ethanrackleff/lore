@@ -1,0 +1,302 @@
+[
+  {
+    "sha": "237ff3aa348486cf835a980592af3a59fccd6101",
+    "api": "packaging.version.parse",
+    "decision": "parse raises InvalidVersion for malformed input so callers can rely on every successful result being a Version.",
+    "file": "packaging/version.py",
+    "symbol": "parse",
+    "evidence": {
+      "file": "tests/test_version.py",
+      "quote": "with pytest.raises(InvalidVersion):\n        parse(\"lolwat\")"
+    },
+    "test": {
+      "file": "tests/test_version.py",
+      "symbol": "test_parse_raises"
+    }
+  },
+  {
+    "sha": "711b2dc91f41806e1bcdd7a09044522c7250d491",
+    "api": "packaging.version.Version.base_version",
+    "decision": "base_version keeps the nonzero epoch and release digits while dropping pre-release, post-release, development and local suffixes. This groups variants of a release without conflating epochs.",
+    "file": "packaging/version.py",
+    "symbol": "Version.base_version",
+    "evidence": {
+      "file": "tests/test_version.py",
+      "quote": "(\"1!1.0a1.post5.dev6+deadbeef\", \"1!1.0\")"
+    },
+    "test": {
+      "file": "tests/test_version.py",
+      "symbol": "TestVersion.test_version_base_version"
+    }
+  },
+  {
+    "sha": "f1b2b2222c8832a5a01f328afb46c9f898e67a1e",
+    "api": "packaging.version.Version.micro",
+    "decision": "The micro property returns zero when a release has fewer than three components, so callers can read the patch number without first checking the release length.",
+    "file": "packaging/version.py",
+    "symbol": "Version.micro",
+    "evidence": {
+      "file": "packaging/version.py",
+      "quote": "return self.release[2] if len(self.release) >= 3 else 0"
+    },
+    "test": {
+      "file": "tests/test_version.py",
+      "symbol": "TestVersion.test_micro_version"
+    }
+  },
+  {
+    "sha": "8de22d1824f83a29d0e464324e0aa19129216f71",
+    "api": "packaging.version.Version",
+    "decision": "Version treats a hyphen followed by digits as an implicit post-release. This gives 1.0-5 and 1.0.post5 a common spelling and sort position.",
+    "file": "packaging/version.py",
+    "symbol": "_parse_letter_version",
+    "evidence": {
+      "file": "tests/test_version.py",
+      "quote": "(\"1.0-5\", \"1.0.post5\")"
+    },
+    "test": {
+      "file": "tests/test_version.py",
+      "symbol": "TestVersion.test_normalized_versions"
+    }
+  },
+  {
+    "sha": "2321192911f3645c528c4a2918f806ddbe7571b1",
+    "api": "packaging.requirements.Requirement",
+    "decision": "When a direct URL has an environment marker, the string form inserts a space before the semicolon so parsing it again keeps the marker separate from the URL.",
+    "file": "packaging/requirements.py",
+    "symbol": "Requirement.__str__",
+    "evidence": {
+      "file": "packaging/requirements.py",
+      "quote": "if self.marker:\n                parts.append(\" \")"
+    },
+    "test": {
+      "file": "tests/test_requirements.py",
+      "symbol": "TestRequirementBehaviour.test_str_and_repr"
+    }
+  },
+  {
+    "sha": "aebc072a06925cc0004b031e6b6f3028e5e2e686",
+    "api": "packaging.requirements.Requirement",
+    "decision": "Requirement compares the parsed name, extras, specifier, URL and marker so differences in surrounding whitespace or marker quoting do not create distinct dependencies.",
+    "file": "packaging/requirements.py",
+    "symbol": "Requirement.__eq__",
+    "evidence": {
+      "file": "packaging/requirements.py",
+      "quote": "and self.specifier == other.specifier"
+    },
+    "test": {
+      "file": "tests/test_requirements.py",
+      "symbol": "TestRequirementBehaviour.test_equal_reqs_equal_hashes"
+    }
+  },
+  {
+    "sha": "7930b73d5815f475028a2600c47fb340ad72f40c",
+    "api": "packaging.requirements.Requirement",
+    "decision": "InvalidRequirement distinguishes a missing operator after the package name from junk after a valid version specifier. This tells a caller which part of the requirement the parser recognized.",
+    "file": "packaging/_parser.py",
+    "symbol": "_parse_requirement_details",
+    "evidence": {
+      "file": "tests/test_requirements.py",
+      "quote": "Expected end or semicolon (after name and no valid version specifier)"
+    },
+    "test": {
+      "file": "tests/test_requirements.py",
+      "symbol": "TestRequirementParsing.test_error_on_missing_op_after_name"
+    }
+  },
+  {
+    "sha": "53dbb257e5fef150d32ef85c7427133d71651989",
+    "api": "packaging.markers.Marker.evaluate",
+    "decision": "Marker evaluation normalizes both names in an extra comparison according to PEP 685, so case differences and runs of dots, underscores or hyphens do not change the result.",
+    "file": "packaging/markers.py",
+    "symbol": "_normalize",
+    "evidence": {
+      "file": "packaging/markers.py",
+      "quote": "return tuple(canonicalize_name(v) for v in values)"
+    },
+    "test": {
+      "file": "tests/test_markers.py",
+      "symbol": "TestMarker.test_evaluates"
+    }
+  },
+  {
+    "sha": "1aa82a856a1d6fbc7b111b4896a2fd28c7cdccc5",
+    "api": "packaging.markers.Marker.evaluate",
+    "decision": "Marker evaluation treats an omitted extra as the empty string so an optional dependency can be checked even when the caller selected no extras.",
+    "file": "packaging/markers.py",
+    "symbol": "Marker.evaluate",
+    "evidence": {
+      "file": "tests/test_markers.py",
+      "quote": "assert Marker('extra == \"im_valid\"').evaluate() is False"
+    },
+    "test": {
+      "file": "tests/test_markers.py",
+      "symbol": "TestMarker.test_environment_assumes_empty_extra"
+    }
+  },
+  {
+    "sha": "c5f1db976c89074e5f18f15b04cfa21132161a73",
+    "api": "packaging.markers.Marker.evaluate",
+    "decision": "Version comparisons in markers admit prereleases so a development interpreter can satisfy a bound on an older Python release.",
+    "file": "packaging/markers.py",
+    "symbol": "_eval_op",
+    "evidence": {
+      "file": "packaging/markers.py",
+      "quote": "return spec.contains(lhs, prereleases=True)"
+    },
+    "test": {
+      "file": "tests/test_markers.py",
+      "symbol": "TestOperatorEvaluation.test_allows_prerelease"
+    }
+  },
+  {
+    "sha": "e99b37eae68da4016d8d015452a3c031e5d75e5d",
+    "api": "packaging.specifiers.Specifier",
+    "decision": "Compatible-release specifiers preserve trailing zeros for equality because ~=1.18.0 restricts candidates to 1.18.x while ~=1.18 also allows later 1.x releases.",
+    "file": "packaging/specifiers.py",
+    "symbol": "Specifier._canonical_spec",
+    "evidence": {
+      "file": "tests/test_specifiers.py",
+      "quote": "assert Specifier(\"~=1.18.0\") != Specifier(\"~=1.18\")"
+    },
+    "test": {
+      "file": "tests/test_specifiers.py",
+      "symbol": "TestSpecifier.test_specifier_equal_for_compatible_operator"
+    }
+  },
+  {
+    "sha": "db291c7bdac5c6684b6256562903b361baf518fa",
+    "api": "packaging.specifiers.Specifier.contains",
+    "decision": "Inclusive version bounds ignore the candidate’s local label because these bounds compare public versions. A build named 1.0+local therefore satisfies <=1.0.",
+    "file": "packaging/specifiers.py",
+    "symbol": "Specifier._compare_less_than_equal",
+    "evidence": {
+      "file": "packaging/specifiers.py",
+      "quote": "return Version(prospective.public) <= Version(spec)"
+    },
+    "test": {
+      "file": "tests/test_specifiers.py",
+      "symbol": "TestSpecifierSet.test_comparison_ignores_local"
+    }
+  },
+  {
+    "sha": "f61a11b6c963253a1a53f0d19245463074e6ce43",
+    "api": "packaging.specifiers.SpecifierSet.contains",
+    "decision": "When prereleases are allowed, installed=True checks an installed prerelease against the bounds using its base version so it can meet the corresponding final release’s lower bound. The installed flag alone does not enable prereleases.",
+    "file": "packaging/specifiers.py",
+    "symbol": "SpecifierSet.contains",
+    "evidence": {
+      "file": "packaging/specifiers.py",
+      "quote": "if installed and item.is_prerelease:\n            item = parse(item.base_version)"
+    },
+    "test": {
+      "file": "tests/test_specifiers.py",
+      "symbol": "TestSpecifierSet.test_specifier_contains_installed_prereleases"
+    }
+  },
+  {
+    "sha": "e184feef1a28a5c574ec41f5c263a3a573861f5a",
+    "api": "packaging.specifiers.Specifier.contains",
+    "decision": "Wildcard equality pads missing release components with zeros before comparing the requested prefix. This lets ==2.0.* match 2 and, when prereleases are enabled, 2rc1.",
+    "file": "packaging/specifiers.py",
+    "symbol": "Specifier._compare_equal",
+    "evidence": {
+      "file": "packaging/specifiers.py",
+      "quote": "padded_prospective, _ = _pad_version(split_prospective, split_spec)"
+    },
+    "test": {
+      "file": "tests/test_specifiers.py",
+      "symbol": "TestSpecifier.test_specifiers"
+    }
+  },
+  {
+    "sha": "76bc450c18c909f5167f518cd310db550da0e0cb",
+    "api": "packaging.tags.parse_tag",
+    "decision": "parse_tag expands dot-separated interpreters, ABIs and platforms into a frozenset of every distinct combination so one compressed wheel tag can represent multiple compatible targets.",
+    "file": "packaging/tags.py",
+    "symbol": "parse_tag",
+    "evidence": {
+      "file": "packaging/tags.py",
+      "quote": "tags.add(Tag(interpreter, abi, platform_))"
+    },
+    "test": {
+      "file": "tests/test_tags.py",
+      "symbol": "TestParseTag.test_multi_platform"
+    }
+  },
+  {
+    "sha": "27c7d9b0523f11735ba5b51b134237fb99c7cb3b",
+    "api": "packaging.tags.cpython_tags",
+    "decision": "CPython tag generation omits abi3 for versions earlier than 3.2 because that was the first release to implement the stable ABI.",
+    "file": "packaging/tags.py",
+    "symbol": "_abi3_applies",
+    "evidence": {
+      "file": "packaging/tags.py",
+      "quote": "return len(python_version) > 1 and tuple(python_version) >= (3, 2)"
+    },
+    "test": {
+      "file": "tests/test_tags.py",
+      "symbol": "TestCPythonTags.test_no_abi3_python31"
+    }
+  },
+  {
+    "sha": "611982be44d7d91453a97082f58d8ea349f89d00",
+    "api": "packaging.tags.compatible_tags",
+    "decision": "Compatibility tags concatenate the major and minor digits even for a two-digit minor version, keeping Python 3.11’s tag consistent with the wheel spelling py311.",
+    "file": "packaging/tags.py",
+    "symbol": "_version_nodot",
+    "evidence": {
+      "file": "packaging/tags.py",
+      "quote": "return \"\".join(map(str, version))"
+    },
+    "test": {
+      "file": "tests/test_tags.py",
+      "symbol": "TestCompatibleTags.test_all_args_needs_underscore"
+    }
+  },
+  {
+    "sha": "deb584639f053d70924cd3aeb6e8f1614709fc91",
+    "api": "packaging.utils.canonicalize_name",
+    "decision": "canonicalize_name lowercases a project name and replaces each run of dots, underscores and hyphens with a single hyphen so PEP 503 aliases share one lookup key.",
+    "file": "packaging/utils.py",
+    "symbol": "canonicalize_name",
+    "evidence": {
+      "file": "packaging/utils.py",
+      "quote": "return _canonicalize_regex.sub(\"-\", name).lower()"
+    },
+    "test": {
+      "file": "tests/test_utils.py",
+      "symbol": "test_canonicalize_name"
+    }
+  },
+  {
+    "sha": "9120541acf0c03d448308daa9f8d0e55e996f92d",
+    "api": "packaging.utils.parse_wheel_filename",
+    "decision": "Wheel filename parsing returns the build tag as a leading integer and a text suffix, or an empty tuple for no build. This lets callers order build numbers numerically while preserving suffixes.",
+    "file": "packaging/utils.py",
+    "symbol": "parse_wheel_filename",
+    "evidence": {
+      "file": "packaging/utils.py",
+      "quote": "build = cast(BuildTag, (int(build_match.group(1)), build_match.group(2)))"
+    },
+    "test": {
+      "file": "tests/test_utils.py",
+      "symbol": "test_parse_wheel_filename"
+    }
+  },
+  {
+    "sha": "8c78c35bc20fc7b4aacb7a71ad5f5db9817630c1",
+    "api": "packaging.utils.parse_sdist_filename",
+    "decision": "parse_sdist_filename recognizes .zip alongside .tar.gz so the same distribution name and version can be recovered from either archive format.",
+    "file": "packaging/utils.py",
+    "symbol": "parse_sdist_filename",
+    "evidence": {
+      "file": "packaging/utils.py",
+      "quote": "elif filename.endswith(\".zip\"):\n        file_stem = filename[: -len(\".zip\")]"
+    },
+    "test": {
+      "file": "tests/test_utils.py",
+      "symbol": "test_parse_sdist_filename"
+    }
+  }
+]

@@ -1,0 +1,170 @@
+{
+  "attrs/563": {
+    "file": "src/attr/_make.py",
+    "new": "elif hash is False or (hash is None and (eq is False or is_exc)):",
+    "old": "elif hash is False or (hash is None and eq is False) or is_exc:",
+    "risk": "Grouping the exception exemption under the default hash setting lets hash=True generate a field-based hash. An exception carrying a dictionary then cannot serve as a key.",
+    "witness": "import attr\n@attr.s(auto_exc=True, hash=True)\nclass RequestError(Exception):\n    context = attr.ib()\n\na = RequestError({\"status\": 503})\nb = RequestError({\"status\": 503})\nfailures = {a: \"first\", b: \"second\"}\nassert a != b and len(failures) == 2 and failures[a] == \"first\"\n"
+  },
+  "attrs/586": {
+    "file": "src/attr/_make.py",
+    "new": "if had_default and a.default == NOTHING:",
+    "old": "if had_default is True and a.default is NOTHING:",
+    "risk": "Simplifying the positional argument order check compares subsequent defaults to the sentinel by value. A default without a usable equality operator breaks class creation when it follows another default.",
+    "witness": "import attr\nclass Array:\n    def __eq__(self, other):\n        raise ValueError(\"elementwise equality\")\n\ndata = Array()\n@attr.s(auto_attribs=True)\nclass Sample:\n    label: str = \"raw\"\n    values: Array = data\n\nassert Sample().values is data\n"
+  },
+  "attrs/675": {
+    "file": "src/attr/_next_gen.py",
+    "new": "        return do_it(cls, bool(getattr(cls, \"__annotations__\", {})))",
+    "old": "        try:\n            return do_it(cls, True)\n        except UnannotatedAttributeError:\n            return do_it(cls, False)",
+    "risk": "Replacing trial inference with an annotation check misses mixed classes. An annotated explicit field can coexist with another explicit field that lacks an annotation.",
+    "witness": "import attr\n@attr.define()\nclass Job:\n    name: str = attr.field()\n    retries = attr.field(default=0)\n\nassert Job(\"sync\", 2).retries == 2\nassert Job(\"sync\").name == \"sync\"\n"
+  },
+  "attrs/684": {
+    "file": "src/attr/_make.py",
+    "new": "            a = a.evolve(\n                inherited=True, type=_get_annotations(base_cls).get(a.name, a.type)\n            )\n            base_attrs.append(a)",
+    "old": "            a = a.evolve(inherited=True)\n            base_attrs.append(a)",
+    "risk": "Refreshing inherited types from a base annotation during MRO collection undoes type resolution. The child field carries a string where its parent already has the concrete type, breaking equality and dictionary lookup.",
+    "witness": "import attr\n@attr.define\nclass Item:\n    count: \"int\"\n\nattr.resolve_types(Item)\n@attr.define\nclass Line(Item):\n    pass\n\nparent = attr.fields(Item).count\nchild = attr.fields(Line).count\nassert child.inherited and child == parent and {parent: \"count\"}[child] == \"count\"\n"
+  },
+  "attrs/704": {
+    "file": "src/attr/_funcs.py",
+    "new": "                if not v:\n                    rv.append(v)\n                    continue\n                cf = v.__class__ if retain is True else list\n                rv.append(",
+    "old": "                cf = v.__class__ if retain is True else list\n                rv.append(",
+    "risk": "An empty-collection shortcut skips type conversion. Even an empty frozenset must become a list during recursive tuple serialization.",
+    "witness": "import attr\n@attr.s\nclass Access:\n    scopes = attr.ib(factory=frozenset)\n\nassert attr.astuple(Access(), retain_collection_types=False) == ([],)\n"
+  },
+  "attrs/718": {
+    "file": "src/attr/_make.py",
+    "new": "        for base_cls in self._cls.__bases__[0].__mro__[:-1]:\n            if base_cls.__dict__.get(\"__weakref__\", None) is not None:",
+    "old": "        for base_cls in self._cls.__mro__[1:-1]:\n            if base_cls.__dict__.get(\"__weakref__\", None) is not None:",
+    "risk": "Scanning only the first base hierarchy for storage skips a slotted secondary base after a stateless mixin. Redeclaring its field allocates a second slot.",
+    "witness": "import attr\nclass Mixin:\n    __slots__ = ()\n\nclass Record:\n    __slots__ = (\"key\",)\n\n@attr.s(slots=True)\nclass Entry(Mixin, Record):\n    key = attr.ib()\n\nassert Entry.key is Record.key and Entry(\"abc\").key == \"abc\"\n"
+  },
+  "attrs/760": {
+    "file": "src/attr/_make.py",
+    "new": "        globs.update({\n            name: value\n            for name, value in vars(sys.modules[cls.__module__]).items()\n            if inspect.isclass(value) or inspect.ismodule(value)\n        })",
+    "old": "        globs.update(sys.modules[cls.__module__].__dict__)",
+    "risk": "Filtering constructor globals down to classes and modules drops imported typing aliases. A string referring to a directly imported generic alias can no longer resolve.",
+    "witness": "import attr\nfrom typing import List, get_type_hints\n\n@attr.s\nclass Batch:\n    ids = attr.ib(type=\"List[int]\")\n\nassert get_type_hints(Batch.__init__)[\"ids\"] == List[int]\n"
+  },
+  "attrs/770": {
+    "file": "src/attr/_make.py",
+    "new": "    if not bases or isinstance(bases[0], type):\n        type_ = type(name, bases, body)\n    else:\n        type_ = new_class(name, bases, {}, lambda ns: ns.update(body))",
+    "old": "    type_ = new_class(name, bases, {}, lambda ns: ns.update(body))",
+    "risk": "Choosing the class creation shortcut by inspecting only the first base misses a parameterized generic after a plain mixin. All bases must support dynamic resolution.",
+    "witness": "import attr\nfrom typing import Generic, TypeVar\nT = TypeVar(\"T\")\n\nclass Labelled:\n    pass\n\nclass Container(Generic[T]):\n    pass\n\nBox = attr.make_class(\"Box\", [\"value\"], bases=(Labelled, Container[int]))\nbox = Box(3)\nassert isinstance(box, Container) and isinstance(box, Labelled) and box.value == 3\n"
+  },
+  "attrs/782": {
+    "file": "src/attr/_make.py",
+    "new": "    return annot.partition(\"[\")[0] in _classvar_prefixes",
+    "old": "    return annot.startswith(_classvar_prefixes)",
+    "risk": "Matching complete annotation names to avoid prefix collisions leaves whitespace before a type argument in the name. Valid spaced ClassVar annotations are misclassified as instance fields.",
+    "witness": "import attr\n@attr.s(auto_attribs=True)\nclass Envelope:\n    data: str\n    version: \"typing_extensions.ClassVar [int]\" = 3\n\nassert [field.name for field in attr.fields(Envelope)] == [\"data\"]\nassert Envelope(\"payload\").version == 3\n"
+  },
+  "attrs/806": {
+    "file": "src/attr/_funcs.py",
+    "new": "        if init_name not in changes:\n            changes[init_name] = getattr(inst, attr_name)\n        elif isinstance(changes[init_name], dict) and has(a.type):\n            changes[init_name] = a.type(**changes[init_name])",
+    "old": "        if init_name not in changes:\n            changes[init_name] = getattr(inst, attr_name)",
+    "risk": "Using declared attrs types to coerce dictionary updates treats a type hint as a converter. A replacement dictionary may use a different schema from the former instance.",
+    "witness": "import attr\n@attr.s\nclass Address:\n    city = attr.ib()\n\n@attr.s\nclass Contact:\n    location = attr.ib(type=Address)\n\nold = Contact(Address(\"Boston\"))\nreplacement = {\"region\": \"Northeast\"}\nupdated = attr.evolve(old, location=replacement)\nassert updated.location is replacement and old.location.city == \"Boston\"\n"
+  },
+  "attrs/843": {
+    "file": "src/attr/_funcs.py",
+    "new": "    if getattr(cls, \"__attrs_types_resolved__\", None) != cls.__qualname__:\n        import typing\n\n        hints = typing.get_type_hints(cls, globalns=globalns, localns=localns)\n        for field in fields(cls) if attribs is None else attribs:\n            if field.name in hints:\n                # Since fields have been frozen we must work around it.\n                _obj_setattr(field, \"type\", hints[field.name])\n        # We store the qualified name so that subclasses know they haven't\n        # been resolved.\n        cls.__attrs_types_resolved__ = cls.__qualname__",
+    "old": "    if getattr(cls, \"__attrs_types_resolved__\", None) != cls:\n        import typing\n\n        hints = typing.get_type_hints(cls, globalns=globalns, localns=localns)\n        for field in fields(cls) if attribs is None else attribs:\n            if field.name in hints:\n                # Since fields have been frozen we must work around it.\n                _obj_setattr(field, \"type\", hints[field.name])\n        # We store the class we resolved so that subclasses know they haven't\n        # been resolved.\n        cls.__attrs_types_resolved__ = cls",
+    "risk": "Using the qualified name as a cache key avoids storing a class reference but conflates different classes produced by the same factory. A child can inherit a matching marker despite having unresolved fields of its own.",
+    "witness": "import attr\ndef extend(base, kind):\n    @attr.s(auto_attribs=True)\n    class Row(base):\n        item: kind\n    return Row\n\nParent = extend(object, \"int\")\nattr.resolve_types(Parent)\nChild = extend(Parent, \"str\")\nattr.resolve_types(Child)\nassert attr.fields(Parent).item.type is int\nassert attr.fields(Child).item.type is str\n"
+  },
+  "attrs/888": {
+    "file": "src/attr/_funcs.py",
+    "new": "                    kk,\n                    is_key=is_key,\n                    filter=filter,",
+    "old": "                    kk,\n                    is_key=True,\n                    filter=filter,",
+    "risk": "Forwarding the enclosing key flag into a nested mapping forgets that its own keys always need hashable serialization. A tuple key in a dictionary inside a list becomes a list.",
+    "witness": "import attr\n@attr.s\nclass Index:\n    groups = attr.ib()\n\nvalue = Index([{(\"a\", 1): (\"x\", \"y\")}])\nassert attr.asdict(value) == {\"groups\": [{(\"a\", 1): [\"x\", \"y\"]}]}\n"
+  },
+  "more/284": {
+    "file": "more_itertools/more.py",
+    "new": "            self._len = int(q) + int(r != 0)",
+    "old": "            self._len = int(q) + int(r != self._zero)",
+    "risk": "Comparing a divmod remainder to integer zero rounds an exact timedelta span up by one. Length and negative indexing can then include the excluded stop.",
+    "witness": "import more_itertools as mi\nfrom datetime import datetime, timedelta\nstart = datetime(2024, 1, 2)\nstep = timedelta(hours=-6)\ntimes = mi.numeric_range(start, start + 3 * step, step)\nassert len(times) == 3 and times[-1] == start + 2 * step\n"
+  },
+  "more/313": {
+    "file": "more_itertools/more.py",
+    "new": "            too_short or ValueError('too few items in iterable (expected 1)')\n        ) from e\n\n    second_value = next(it, None)\n    if second_value is not None:",
+    "old": "            too_short or ValueError('too few items in iterable (expected 1)')\n        ) from e\n\n    try:\n        second_value = next(it)\n    except StopIteration:\n        pass\n    else:",
+    "risk": "Replacing StopIteration handling with a None default makes a real second item of None look like exhaustion. The two-value diagnostic disappears.",
+    "witness": "import more_itertools as mi\nsource = iter(['first', None, 'tail'])\ntry:\n    mi.one(source)\nexcept ValueError as exc:\n    assert \"'first', None\" in str(exc)\nelse:\n    assert False, 'None is still a second item'\nassert next(source) == 'tail'\n"
+  },
+  "more/368": {
+    "file": "more_itertools/recipes.py",
+    "new": "    if pred is None:\n        return (x for x in iterable if not x), filter(None, iterable)\n\n    evaluations = ((pred(x), x) for x in iterable)",
+    "old": "    if pred is None:\n        pred = bool\n\n    evaluations = ((pred(x), x) for x in iterable)",
+    "risk": "A filter shortcut for the default predicate makes both outputs read directly from the same one-shot source. Draining either side steals items needed by the other.",
+    "witness": "import more_itertools as mi\nfalsy, truthy = mi.partition(None, iter([0, 'x', [], 2]))\nassert list(truthy) == ['x', 2]\nassert list(falsy) == [0, []]\n"
+  },
+  "more/412": {
+    "file": "more_itertools/more.py",
+    "new": "    head = take(n, it)\n    if len(head) < n:\n        return head, iter(head)\n\n    return head.copy(), chain(head, it)",
+    "old": "    head = take(n, it)\n\n    return head.copy(), chain(head, it)",
+    "risk": "Skipping the replay buffer copy when the source runs out exposes the same list through both outputs. Replacing a preview entry then changes the replay.",
+    "witness": "import more_itertools as mi\nrow = [1]\npreview, replay = mi.spy(iter([row]), 2)\npreview[0].append(2)\npreview[0] = []\nassert next(replay) is row and row == [1, 2]\n"
+  },
+  "more/423": {
+    "file": "more_itertools/more.py",
+    "new": "    size = len(items)\n    if r is None:\n        if size < 2:\n            return iter((items,))\n        r = size\n\n    if 0 < r <= size:",
+    "old": "    size = len(items)\n    if r is None:\n        r = size\n\n    if 0 < r <= size:",
+    "risk": "A shortcut for trivial full-length permutations returns the sorted list directly as the sole result when r is omitted. Callers expect a hashable tuple.",
+    "witness": "import more_itertools as mi\nitem = next(mi.distinct_permutations(iter(['only'])))\nassert item == ('only',) and {item} == {('only',)}\n"
+  },
+  "more/454": {
+    "file": "more_itertools/more.py",
+    "new": "        if hasattr(iterable, '__getitem__') and not isinstance(iterable, dict):\n            return iterable[-1]",
+    "old": "        if isinstance(iterable, Sequence):\n            return iterable[-1]",
+    "risk": "A duck-typed indexing fast path excludes built-in dictionaries but mistakes other mapping types for sequences, returning the value stored at key -1.",
+    "witness": "import more_itertools as mi\nfrom types import MappingProxyType\ndata = MappingProxyType({-1: 'sentinel', 7: 'final'})\nassert mi.last(data) == 7\n"
+  },
+  "more/483": {
+    "file": "more_itertools/more.py",
+    "new": "    pool = tuple(iterable)\n    if r == len(pool):\n        return iter((pool,))\n    generators = [unique_everseen(enumerate(pool), key=itemgetter(1))]",
+    "old": "    pool = tuple(iterable)\n    generators = [unique_everseen(enumerate(pool), key=itemgetter(1))]",
+    "risk": "A shortcut for selecting the entire pool returns an iterator from a generator. The generator exits without yielding its single result, including for large r.",
+    "witness": "import more_itertools as mi\nvalues = tuple(range(1100))\nfirst = next(mi.distinct_combinations(iter(values), len(values)), None)\nassert first == values\n"
+  },
+  "more/488": {
+    "file": "more_itertools/recipes.py",
+    "new": "    for element in iterable:\n        k = (key(element) if use_key else None) or element",
+    "old": "    for element in iterable:\n        k = key(element) if use_key else element",
+    "risk": "An identity fallback applied to the transformed value discards meaningful falsy keys. Distinct source elements with the same zero key survive deduplication.",
+    "witness": "import more_itertools as mi\nclass Parity:\n    def __bool__(self):\n        return False\n    def __call__(self, value):\n        return value % 2\nassert list(mi.unique_everseen([2, 4, 3, 5], key=Parity())) == [2, 3]\n"
+  },
+  "more/509": {
+    "file": "more_itertools/more.py",
+    "new": "            maxsplit -= 1\n        buf.append(item)\n    if any(buf):\n        yield buf",
+    "old": "            maxsplit -= 1\n        buf.append(item)\n    if buf:\n        yield buf",
+    "risk": "An emptiness check using any discards a nonempty final group when every item is falsy. A separator with value zero still belongs to its group.",
+    "witness": "import more_itertools as mi\ngroups = mi.split_before([1, 0, None], lambda x: x == 0)\nassert list(groups) == [[1], [0, None]]\n"
+  },
+  "more/534": {
+    "file": "more_itertools/more.py",
+    "new": "    return chain.from_iterable(\n        repeat(value, n * ilen(run)) for value, run in groupby(iterable)\n    )",
+    "old": "    return chain.from_iterable(map(repeat, iterable, repeat(n)))",
+    "risk": "Coalescing equal runs forces the iterator to find the end of a run before yielding even the first copy. This reads past the requested prefix.",
+    "witness": "import more_itertools as mi\nsource = iter('aabc')\ncopies = mi.repeat_each(source, 3)\nassert next(copies) == 'a'\nassert list(source) == ['a', 'b', 'c']\n"
+  },
+  "more/539": {
+    "file": "more_itertools/more.py",
+    "new": "        def ret():\n            if n is None:\n                raise ValueError('n must not be None when using strict mode.')\n            for chunk in iterator:",
+    "old": "        if n is None:\n            raise ValueError('n must not be None when using strict mode.')\n\n        def ret():\n            for chunk in iterator:",
+    "risk": "Moving all strict checks into the generator delays the invalid-size error until someone consumes the result, even on empty input.",
+    "witness": "import more_itertools as mi\ntry:\n    mi.chunked(iter(()), None, strict=True)\nexcept ValueError as exc:\n    assert 'None' in str(exc)\nelse:\n    assert False, 'strict chunk size must be validated at construction'\n"
+  },
+  "more/573": {
+    "file": "more_itertools/more.py",
+    "new": "    it = iter(iterable)\n    if isinstance(iterable, abc.Sized) and len(iterable) > n:\n        too_long(n + 1)\n        yield from islice(it, n)\n        return\n    for i in range(n):\n        try:",
+    "old": "    it = iter(iterable)\n    for i in range(n):\n        try:",
+    "risk": "A length shortcut for sized inputs reports excess before yielding the requested prefix. Consumers that stop at n should see no callback.",
+    "witness": "import more_itertools as mi\nseen = []\nitems = mi.strictly_n('abcd', 2, too_long=seen.append)\nassert [next(items), next(items)] == ['a', 'b']\nassert seen == []\nassert list(items) == [] and seen == [3]\n"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "attrs/563": [
+    {
+      "file": "tests/test_dark_magic.py",
+      "symbol": "TestDarkMagic.test_auto_exc"
+    }
+  ],
+  "attrs/586": [
+    {
+      "file": "tests/test_annotations.py",
+      "symbol": "TestAnnotations.test_non_comparable_defaults"
+    }
+  ],
+  "attrs/675": [
+    {
+      "file": "tests/test_next_gen.py",
+      "symbol": "TestNextGen.test_auto_attribs_detect"
+    }
+  ],
+  "attrs/684": [
+    {
+      "file": "tests/test_make.py",
+      "symbol": "TestAttributes.test_inherited_does_not_affect_hashing_and_equality"
+    }
+  ],
+  "attrs/704": [
+    {
+      "file": "tests/test_funcs.py",
+      "symbol": "TestAsTuple.test_sets_no_retain"
+    }
+  ],
+  "attrs/718": [
+    {
+      "file": "tests/test_slots.py",
+      "symbol": "test_inherited_slot_reuses_slot_descriptor"
+    },
+    {
+      "file": "tests/test_slots.py",
+      "symbol": "test_inheritance_from_slots_with_attribute_override"
+    }
+  ],
+  "attrs/760": [
+    {
+      "file": "tests/test_annotations.py",
+      "symbol": "TestAnnotations.test_init_type_hints"
+    }
+  ],
+  "attrs/770": [
+    {
+      "file": "tests/test_make.py",
+      "symbol": "TestMakeClass.test_generic_dynamic_class"
+    }
+  ],
+  "attrs/782": [
+    {
+      "file": "tests/test_annotations.py",
+      "symbol": "TestAnnotations.test_typing_extensions_classvar"
+    }
+  ],
+  "attrs/806": [
+    {
+      "file": "tests/test_funcs.py",
+      "symbol": "TestEvolve.test_dicts"
+    }
+  ],
+  "attrs/843": [
+    {
+      "file": "tests/test_annotations.py",
+      "symbol": "TestAnnotations.test_inheritance"
+    }
+  ],
+  "attrs/888": [
+    {
+      "file": "tests/test_funcs.py",
+      "symbol": "TestAsDict.test_tuple_keys"
+    }
+  ],
+  "more/573": [
+    {
+      "file": "tests/test_more.py",
+      "symbol": "StrictlyNTests.test_too_long_default"
+    },
+    {
+      "file": "tests/test_more.py",
+      "symbol": "StrictlyNTests.test_too_long_custom"
+    },
+    {
+      "file": "tests/test_more.py",
+      "symbol": "StrictlyNTests.test_too_short_custom"
+    }
+  ],
+  "more/539": [
+    {
+      "file": "tests/test_more.py",
+      "symbol": "ChunkedTests.test_strict_being_true_with_size_none",
+      "cutoff": true
+    }
+  ],
+  "more/534": [
+    {
+      "file": "tests/test_more.py",
+      "symbol": "RepeatEachTests.test_infinite_input"
+    }
+  ],
+  "more/509": [
+    {
+      "file": "tests/test_more.py",
+      "symbol": "SplitBeforeTest.test_empty_collection"
+    }
+  ],
+  "more/488": [
+    {
+      "file": "tests/test_recipes.py",
+      "symbol": "UniqueEverseenTests.test_custom_key",
+      "cutoff": true
+    }
+  ],
+  "more/483": [
+    {
+      "file": "tests/test_more.py",
+      "symbol": "DistinctCombinationsTests.test_basic",
+      "cutoff": true
+    }
+  ],
+  "more/454": [
+    {
+      "file": "tests/test_more.py",
+      "symbol": "LastTests.test_basic"
+    }
+  ],
+  "more/423": [
+    {
+      "file": "tests/test_more.py",
+      "symbol": "DistinctPermutationsTests.test_r",
+      "cutoff": true
+    }
+  ],
+  "more/412": [
+    {
+      "file": "tests/test_more.py",
+      "symbol": "SpyTests.test_immutable"
+    }
+  ],
+  "more/368": [
+    {
+      "file": "tests/test_recipes.py",
+      "symbol": "PartitionTests.test_pred_is_none"
+    }
+  ],
+  "more/313": [
+    {
+      "file": "more_itertools/tests/test_more.py",
+      "symbol": "OneTests.test_too_long_default_message"
+    }
+  ],
+  "more/284": [
+    {
+      "file": "more_itertools/tests/test_more.py",
+      "symbol": "NumericRangeTests.test_basic"
+    }
+  ]
+}

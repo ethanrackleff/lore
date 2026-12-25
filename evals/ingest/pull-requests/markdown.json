@@ -1,0 +1,302 @@
+[
+  {
+    "sha": "af38c42706f8dff93694d4a7572003dbd8b0ddc0",
+    "api": "markdown.markdown(text)",
+    "decision": "A reference definition cannot contain another square bracket inside its label. This keeps a line like `[Text[]: /url` visible as prose instead of consuming it as a definition.",
+    "file": "markdown/blockprocessors.py",
+    "symbol": "ReferenceProcessor",
+    "evidence": {
+      "file": "markdown/blockprocessors.py",
+      "quote": "\\[([^\\[\\]]*)\\]:"
+    },
+    "test": {
+      "file": "tests/test_syntax/inline/test_links.py",
+      "symbol": "TestReferenceLinks.test_ref_link_nested_left_bracket"
+    }
+  },
+  {
+    "sha": "a38fd1bb8b15e5de44e322b3345d0b5c29d5bf6b",
+    "api": "markdown.markdown(text)",
+    "decision": "When looking up a reference, collapse runs of whitespace in its ID to one space. A label wrapped across indented lines can then match a single-line definition while keeping its original display text.",
+    "file": "markdown/inlinepatterns.py",
+    "symbol": "ReferenceInlineProcessor.handleMatch",
+    "evidence": {
+      "file": "markdown/inlinepatterns.py",
+      "quote": "NEWLINE_CLEANUP_RE = re.compile(r'\\s+', re.MULTILINE)"
+    },
+    "test": {
+      "file": "tests/test_syntax/inline/test_links.py",
+      "symbol": "TestReferenceLinks.test_reference_newlines"
+    }
+  },
+  {
+    "sha": "a4b6ec9fcea353dd6f1c509ad6834aa6fd10564d",
+    "api": "markdown.markdown(text)",
+    "decision": "The short image form `![label]` uses the label as the reference ID and alt text. This lets an image inside a link reuse its definition without repeating the label.",
+    "file": "markdown/inlinepatterns.py",
+    "symbol": "ShortImageReferenceInlineProcessor.evalId",
+    "evidence": {
+      "file": "markdown/inlinepatterns.py",
+      "quote": "ShortImageReferenceInlineProcessor(IMAGE_REFERENCE_RE, md), 'short_image_ref', 125"
+    },
+    "test": {
+      "file": "tests/test_syntax/inline/test_images.py",
+      "symbol": "TestAdvancedImages.test_short_ref_in_link"
+    }
+  },
+  {
+    "sha": "596be577c69c13ac3addcc84701e0a1014b088b0",
+    "api": "markdown.markdown(text)",
+    "decision": "An escaped trailing hash in an ATX heading stays in the heading text. Authors can write a literal hash just before the optional closing hashes.",
+    "file": "markdown/blockprocessors.py",
+    "symbol": "HashHeaderProcessor",
+    "evidence": {
+      "file": "markdown/blockprocessors.py",
+      "quote": "(?P<header>(?:\\\\.|[^\\\\])*?)#*"
+    },
+    "test": {
+      "file": "tests/test_syntax/blocks/test_headers.py",
+      "symbol": "TestHashHeaders.test_escaped_hash"
+    }
+  },
+  {
+    "sha": "be7ba7bfa17e7cb0c795e101662d1e490334ec84",
+    "api": "markdown.markdown(text)",
+    "decision": "A line of three asterisks directly after `***text***` becomes a horizontal rule. Matching each line separately preserves the preceding strong emphasis.",
+    "file": "markdown/blockprocessors.py",
+    "symbol": "HRProcessor",
+    "evidence": {
+      "file": "markdown/blockprocessors.py",
+      "quote": "RE = r'^[ ]{0,3}((-+[ ]{0,2}){3,}|(_+[ ]{0,2}){3,}|(\\*+[ ]{0,2}){3,})[ ]*$'"
+    },
+    "test": {
+      "file": "tests/test_syntax/blocks/test_hr.py",
+      "symbol": "TestHorizontalRules.test_hr_after_emstrong"
+    }
+  },
+  {
+    "sha": "4504f1097ea87de431da8f4e5d0303f22da2e94e",
+    "api": "markdown.markdown(text)",
+    "decision": "Treat a newline as whitespace around a standalone asterisk or underscore. This leaves spaced markers such as `* bar *` literal when surrounded by line breaks within a paragraph.",
+    "file": "markdown/inlinepatterns.py",
+    "symbol": "build_inlinepatterns",
+    "evidence": {
+      "file": "markdown/inlinepatterns.py",
+      "quote": "NOT_STRONG_RE = r'((^|\\s)(\\*|_)(\\s|$))'"
+    },
+    "test": {
+      "file": "tests/test_syntax/inline/test_emphasis.py",
+      "symbol": "TestNotEmphasis.test_standalone_asterisks_with_newlines"
+    }
+  },
+  {
+    "sha": "dbb9b3d766e847f1909fa0c92c6b997f0e7c868d",
+    "api": "markdown.markdown(text)",
+    "decision": "Close a complete double-asterisk span before interpreting a later triple-asterisk span. This keeps the intervening prose outside both spans and gives only the second phrase nested emphasis.",
+    "file": "markdown/inlinepatterns.py",
+    "symbol": "AsteriskProcessor",
+    "evidence": {
+      "file": "markdown/inlinepatterns.py",
+      "quote": "STRONG_EM3_RE = r'(\\*)\\1(?!\\1)([^*]+?)\\1(?!\\1)(.+?)\\1{3}'"
+    },
+    "test": {
+      "file": "tests/test_syntax/inline/test_emphasis.py",
+      "symbol": "TestNotEmphasis.test_complex_multple_emphasis_type_variant2"
+    }
+  },
+  {
+    "sha": "cab4b69e946ce82fcd5e97db962e1a706da05ff5",
+    "api": "markdown.markdown(text, extensions=['tables'])",
+    "decision": "Trim ordinary spaces at table cell boundaries while preserving nonbreaking spaces. A cell containing only a nonbreaking space therefore retains the author's placeholder.",
+    "file": "markdown/extensions/tables.py",
+    "symbol": "TableProcessor._build_row",
+    "evidence": {
+      "file": "markdown/extensions/tables.py",
+      "quote": "c.text = cells[i].strip(' ')"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_tables.py",
+      "symbol": "TestTableBlocks.test_empty_cells"
+    }
+  },
+  {
+    "sha": "ab9f4c2dfb678c773387fe478f24bb59a0908e27",
+    "api": "markdown.markdown(text, extensions=['tables'])",
+    "decision": "Recognize a single-column table when every line has a leading or trailing pipe and the separator is valid. Requiring that border distinguishes a table from an underlined heading or ordinary text.",
+    "file": "markdown/extensions/tables.py",
+    "symbol": "TableProcessor.test",
+    "evidence": {
+      "file": "markdown/extensions/tables.py",
+      "quote": "if not is_table and row0_len == 1 and self.border:"
+    },
+    "test": {
+      "file": "tests/extensions/extra/tables.txt",
+      "quote": "| Is a Table\n| ----------\n| row\n\nIs a Table |\n---------- |\nrow        |\n\n| Is not a Table\n--------------\n| row"
+    }
+  },
+  {
+    "sha": "2164c4b4752b9061c742326ea0413719333058fc",
+    "api": "markdown.markdown(text, extensions=['attr_list', 'tables'])",
+    "decision": "A trailing, space-separated attribute list in a table header applies to the header cell. This gives authors the same control over `<th>` as over `<td>` while leaving attributes attached directly to inline emphasis on that element.",
+    "file": "markdown/extensions/attr_list.py",
+    "symbol": "AttrListTreeprocessor.run",
+    "evidence": {
+      "file": "markdown/extensions/attr_list.py",
+      "quote": "if isheader(elem) or elem.tag in ['dt', 'td', 'th']:"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_attr_list.py",
+      "symbol": "TestAttrList.test_table_td"
+    }
+  },
+  {
+    "sha": "370e17b3923d7d8f4709652bc24b695271a0210d",
+    "api": "markdown.markdown(text, extensions=['def_list'])",
+    "decision": "Inside a definition, keep an indented continuation paragraph with the ordered or unordered list item it follows. Tracking both list items and definitions preserves the nesting of multi-paragraph items.",
+    "file": "markdown/extensions/def_list.py",
+    "symbol": "DefListIndentProcessor",
+    "evidence": {
+      "file": "markdown/extensions/def_list.py",
+      "quote": "ITEM_TYPES = ['dd', 'li']\n    LIST_TYPES = ['dl', 'ol', 'ul']"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_def_list.py",
+      "symbol": "TestDefList.test_def_list_with_ol"
+    }
+  },
+  {
+    "sha": "12be7c9a30247b1df9a211a4cc90dfb9aa136fae",
+    "api": "markdown.markdown(text, extensions=['admonition'])",
+    "decision": "When an admonition starts directly after prose, render the preceding lines as a separate block first. This preserves their text and inline formatting even without a blank line before the marker.",
+    "file": "markdown/extensions/admonition.py",
+    "symbol": "AdmonitionProcessor.run",
+    "evidence": {
+      "file": "markdown/extensions/admonition.py",
+      "quote": "self.parser.parseBlocks(parent, [block[:m.start()]])"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_admonition.py",
+      "symbol": "TestAdmonition.test_with_preceding_text"
+    }
+  },
+  {
+    "sha": "0e6dc4c4f5dc8d6691eb95549657034f6d9abcb6",
+    "api": "markdown.markdown(text, extensions=['admonition'])",
+    "decision": "Remove the enclosing indentation from every line of a list continuation inside an admonition. Equally indented children after a blank line then render as siblings under the same parent item.",
+    "file": "markdown/extensions/admonition.py",
+    "symbol": "AdmonitionProcessor.parse_content",
+    "evidence": {
+      "file": "markdown/extensions/admonition.py",
+      "quote": "block, the_rest = self.detab(old_block, indent)"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_admonition.py",
+      "symbol": "TestAdmonition.test_admontion_detabbing"
+    }
+  },
+  {
+    "sha": "908bd07618cec8b63a64f74e50dadb450715832b",
+    "api": "markdown.markdown(text, extensions=['footnotes'])",
+    "decision": "The `SEPARATOR` setting controls the delimiter in both footnote and reference IDs. Setting it to `-` produces `fn-1` and `fnref-1` with matching links in both directions.",
+    "file": "markdown/extensions/footnotes.py",
+    "symbol": "FootnoteExtension.get_separator",
+    "evidence": {
+      "file": "markdown/extensions/footnotes.py",
+      "quote": "return self.getConfig(\"SEPARATOR\")"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_footnotes.py",
+      "symbol": "TestFootnotes.test_footnote_separator"
+    }
+  },
+  {
+    "sha": "4b20c168bc4afa0a3775080d803e38694fac17b3",
+    "api": "markdown.markdown(text, extensions=['toc', 'nl2br'])",
+    "decision": "Replace `[TOC]` only when it occupies the whole text of an eligible element with no children. A line break inserted by `nl2br` followed by more text must leave the paragraph intact.",
+    "file": "markdown/extensions/toc.py",
+    "symbol": "TocTreeprocessor.replace_marker",
+    "evidence": {
+      "file": "markdown/extensions/toc.py",
+      "quote": "if c.text and c.text.strip() == self.marker and len(c) == 0:"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_toc.py",
+      "symbol": "TestTOC.testNl2brCompatibility"
+    }
+  },
+  {
+    "sha": "613ad502a4cf2293901e8f67690c198fc22c8f88",
+    "api": "markdown.markdown(text, extensions=['toc'])",
+    "decision": "Use `toc_depth` to select which headings appear in the table of contents. Headings outside the range still receive IDs and any enabled anchor links or permalinks so readers can link to them directly.",
+    "file": "markdown/extensions/toc.py",
+    "symbol": "TocTreeprocessor.run",
+    "evidence": {
+      "file": "markdown/extensions/toc.py",
+      "quote": "if int(el.tag[-1]) >= self.toc_top and int(el.tag[-1]) <= self.toc_bottom:\n                    toc_tokens.append({"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_toc.py",
+      "symbol": "TestTOC.testMinMaxLevelwithAnchorLink"
+    }
+  },
+  {
+    "sha": "2e0962ef1412b0cd566331954aff82711ce93acf",
+    "api": "markdown.markdown(text, extensions=['toc'])",
+    "decision": "Choosing `slugify_unicode` preserves non-Latin letters in heading IDs and permalink targets. Keeping this option separate preserves existing ASCII links and the two-argument callback interface.",
+    "file": "markdown/extensions/toc.py",
+    "symbol": "slugify_unicode",
+    "evidence": {
+      "file": "markdown/extensions/toc.py",
+      "quote": "return slugify(value, separator, 'utf-8')"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_toc.py",
+      "symbol": "TestTOC.testPermalinkWithUnicodeInID"
+    }
+  },
+  {
+    "sha": "81cc5b8bf1ad2a44b0a042d059caab3ed802ed33",
+    "api": "markdown.markdown(text, extensions=['md_in_html'])",
+    "decision": "In a Markdown-enabled HTML container, a heading tag inside a backtick span renders as literal code. The inline example therefore stays inside its paragraph without creating an actual heading.",
+    "file": "markdown/extensions/md_in_html.py",
+    "symbol": "HTMLExtractorExtra.handle_starttag",
+    "evidence": {
+      "file": "markdown/extensions/md_in_html.py",
+      "quote": "if tag in self.block_level_tags and (self.at_line_start() or self.intail):"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_md_in_html.py",
+      "symbol": "TestMdInHTML.test_md1_code_span"
+    }
+  },
+  {
+    "sha": "11c9e179390ba4e3fbc5ed35b9af16ea93f7d5ca",
+    "api": "markdown.markdown(text, extensions=['md_in_html'])",
+    "decision": "A standalone `<hr markdown=\"1\" />` renders as an empty horizontal rule with the processing attribute removed. It separates the surrounding paragraphs because a rule cannot contain Markdown content.",
+    "file": "markdown/extensions/md_in_html.py",
+    "symbol": "HTMLExtractorExtra.handle_startendtag",
+    "evidence": {
+      "file": "markdown/extensions/md_in_html.py",
+      "quote": "self.handle_empty_tag(data, is_block=self.md.is_block_level(tag))"
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_md_in_html.py",
+      "symbol": "TestMdInHTML.test_md1_hr_self_close"
+    }
+  },
+  {
+    "sha": "c0b1dc5d315624799ac1ba380eced9838e7f4bca",
+    "api": "markdown.markdown(text, extensions=['fenced_code'])",
+    "decision": "For a plain fenced code block, the first class names the language on `<code>`. Put the ID and remaining classes on `<pre>` so styling the block stays independent of the language marker.",
+    "file": "markdown/extensions/fenced_code.py",
+    "symbol": "FencedBlockPreprocessor.run",
+    "evidence": {
+      "file": "markdown/extensions/fenced_code.py",
+      "quote": "code = '<pre{id}{cls}><code{lang}{kv}>{code}</code></pre>'.format("
+    },
+    "test": {
+      "file": "tests/test_syntax/extensions/test_fenced_code.py",
+      "symbol": "TestFencedCode.testFencedIdAndLangAndClassInAttr"
+    }
+  }
+]

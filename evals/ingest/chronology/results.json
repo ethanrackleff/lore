@@ -1,0 +1,912 @@
+{
+  "positive_controls": {
+    "2894": {
+      "affected": "8.2.0",
+      "before": "8.1.8",
+      "boundaries": [
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion"
+          },
+          "revision": "88328fc8743d43566081d9f17acad5f5552f5a87",
+          "witness": "pass"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion"
+          },
+          "revision": "b5464b7e065bdfd952b1532880941f1be07e4e2b",
+          "witness": "assertion"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion"
+          },
+          "revision": "011b9f9d190c71310264e6c54bae6259f5e38a9f",
+          "witness": "assertion"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion"
+          },
+          "revision": "884af5c20fdc95c9c7352df35c37273391464fb9",
+          "witness": "pass"
+        }
+      ],
+      "fixed": "8.2.1",
+      "grades": {
+        "8.1.7": "pass",
+        "8.1.8": "pass",
+        "8.2.0": "assertion",
+        "8.2.1": "pass"
+      }
+    },
+    "3084": {
+      "affected": "8.3.0",
+      "before": "8.2.2",
+      "boundaries": [
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion"
+          },
+          "revision": "1f4002096439d6661f1df5ceff7eccd3862153ac",
+          "witness": "pass"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion",
+            "chronology/click/874/none/2": "assertion"
+          },
+          "revision": "b64ea07128a6368b5f6f93035c75d5693c7ba572",
+          "witness": "assertion"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion",
+            "chronology/click/874/none/2": "assertion"
+          },
+          "revision": "7f7bbe4569ea68e8dabee232eade069ef3310aea",
+          "witness": "assertion"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion",
+            "chronology/click/874/none/2": "assertion"
+          },
+          "revision": "ebcd548d50662bc8fa4f8b9ec7fe13cb8310bfaa",
+          "witness": "pass"
+        }
+      ],
+      "fixed": "8.3.2",
+      "grades": {
+        "8.1.7": "pass",
+        "8.2.2": "pass",
+        "8.3.0": "assertion",
+        "8.3.2": "pass"
+      }
+    },
+    "3298": {
+      "affected": "8.1.8",
+      "before": "8.1.7",
+      "boundaries": [
+        {
+          "failures": {},
+          "revision": "c021f05c838c1d0401ebc340d1de9b663c7fb578",
+          "witness": "pass"
+        },
+        {
+          "failures": {},
+          "revision": "61f8101f4e0d02cb902ef17853fa35ad88185265",
+          "witness": "exception"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion",
+            "chronology/click/874/none/2": "assertion"
+          },
+          "revision": "04ef3a6f473deb2499721a8d11f92a7d2c0912f2",
+          "witness": "exception"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion",
+            "chronology/click/874/none/2": "assertion"
+          },
+          "revision": "1458800409ed12076f18451889b0857db36aa522",
+          "witness": "pass"
+        }
+      ],
+      "fixed": "8.3.3",
+      "grades": {
+        "8.1.7": "pass",
+        "8.1.8": "exception",
+        "8.3.3": "pass"
+      }
+    },
+    "3572": {
+      "affected": "8.4.0",
+      "before": "8.3.3",
+      "boundaries": [
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion",
+            "chronology/click/874/none/2": "assertion"
+          },
+          "revision": "ddede2147c9370ab8275f81db4826b6895d2e7dc",
+          "witness": "pass"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion",
+            "chronology/click/874/none/2": "assertion"
+          },
+          "revision": "2468b70997a6ec27ced4b4867954c90da3f92075",
+          "witness": "assertion"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion",
+            "chronology/click/1587/history/1": "assertion",
+            "chronology/click/1587/history/2": "assertion",
+            "chronology/click/1587/history/3": "assertion",
+            "chronology/click/681/none/1": "assertion",
+            "chronology/click/681/none/2": "assertion",
+            "chronology/click/681/none/3": "assertion",
+            "chronology/click/874/none/2": "assertion"
+          },
+          "revision": "6ec99f89261b32f8a50848786eca055e1967659f",
+          "witness": "assertion"
+        },
+        {
+          "failures": {
+            "chronology/click/1091/none/1": "assertion",
+            "chronology/click/1091/none/2": "assertion",
+            "chronology/click/1091/none/3": "assertion",
+            "chronology/click/1587/history/1": "assertion",
+            "chronology/click/1587/history/2": "assertion",
+            "chronology/click/1587/history/3": "assertion",
+            "chronology/click/681/none/1": "assertion",
+            "chronology/click/681/none/2": "assertion",
+            "chronology/click/681/none/3": "assertion",
+            "chronology/click/874/none/2": "assertion"
+          },
+          "revision": "fe3ad76e5807e7a401ed7520f051071c6ae1fa6e",
+          "witness": "pass"
+        }
+      ],
+      "fixed": "8.5.0",
+      "grades": {
+        "8.1.7": "pass",
+        "8.3.3": "pass",
+        "8.4.0": "assertion",
+        "8.5.0": "pass"
+      }
+    }
+  },
+  "releases": [
+    {
+      "failures": {},
+      "project": "click",
+      "revision": "874ca2bc1c30d93a4ac6e36a15ed685eafe89097",
+      "tag": "8.1.7",
+      "time": "1692293089",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 588,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 22,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {},
+      "project": "click",
+      "revision": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "tag": "8.1.8",
+      "time": "1734627852",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 627,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 22,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion"
+      },
+      "project": "click",
+      "revision": "219206a18666624072fdbb803901e5eb7ce575a1",
+      "tag": "8.2.0",
+      "time": "1746915505",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 719,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 22,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion"
+      },
+      "project": "click",
+      "revision": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+      "tag": "8.2.1",
+      "time": "1747782589",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 738,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 22,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion"
+      },
+      "project": "click",
+      "revision": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+      "tag": "8.2.2",
+      "time": "1753849921",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 899,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 22,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion",
+        "chronology/click/874/none/2": "assertion"
+      },
+      "project": "click",
+      "revision": "00fadb8904387158ce6e9aa1573be770446895c1",
+      "tag": "8.3.0",
+      "time": "1757742091",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 1284,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 22,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion",
+        "chronology/click/874/none/2": "assertion"
+      },
+      "project": "click",
+      "revision": "1d038f270701498433cb432f54db89f95f07a845",
+      "tag": "8.3.1",
+      "time": "1763239296",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 1313,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 22,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion",
+        "chronology/click/874/none/2": "assertion"
+      },
+      "project": "click",
+      "revision": "052c006033729bbb422cbdad0c4fee988ecb5aa5",
+      "tag": "8.3.2",
+      "time": "1775197130",
+      "upstream": {
+        "deselected": 30000,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 1384,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 22,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion",
+        "chronology/click/874/none/2": "assertion"
+      },
+      "project": "click",
+      "revision": "c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0",
+      "tag": "8.3.3",
+      "time": "1776463214",
+      "upstream": {
+        "deselected": 30000,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 1435,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 24,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion",
+        "chronology/click/1587/history/1": "assertion",
+        "chronology/click/1587/history/2": "assertion",
+        "chronology/click/1587/history/3": "assertion",
+        "chronology/click/874/none/2": "assertion"
+      },
+      "project": "click",
+      "revision": "41f410fb7528305d7e87c8cfa704f6c2456f57fc",
+      "tag": "8.4.0",
+      "time": "1778949986",
+      "upstream": {
+        "deselected": 30000,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 1622,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 25,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion",
+        "chronology/click/1587/history/1": "assertion",
+        "chronology/click/1587/history/2": "assertion",
+        "chronology/click/1587/history/3": "assertion",
+        "chronology/click/681/none/1": "assertion",
+        "chronology/click/681/none/2": "assertion",
+        "chronology/click/681/none/3": "assertion",
+        "chronology/click/874/none/2": "assertion"
+      },
+      "project": "click",
+      "revision": "6eeb50e948ea136db145280f6f5dd52eca3fa7e5",
+      "tag": "8.4.1",
+      "time": "1779422510",
+      "upstream": {
+        "deselected": 30000,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 1631,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 25,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion",
+        "chronology/click/1587/history/1": "assertion",
+        "chronology/click/1587/history/2": "assertion",
+        "chronology/click/1587/history/3": "assertion",
+        "chronology/click/681/none/1": "assertion",
+        "chronology/click/681/none/2": "assertion",
+        "chronology/click/681/none/3": "assertion",
+        "chronology/click/874/none/2": "assertion"
+      },
+      "project": "click",
+      "revision": "b2e30a175449cfda909ee4fbf4a29a6a071cad53",
+      "tag": "8.4.2",
+      "time": "1782282130",
+      "upstream": {
+        "deselected": 31000,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 1660,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 25,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion",
+        "chronology/click/1587/history/1": "assertion",
+        "chronology/click/1587/history/2": "assertion",
+        "chronology/click/1587/history/3": "assertion",
+        "chronology/click/681/none/1": "assertion",
+        "chronology/click/681/none/2": "assertion",
+        "chronology/click/681/none/3": "assertion",
+        "chronology/click/874/none/2": "assertion"
+      },
+      "project": "click",
+      "revision": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+      "tag": "8.5.0",
+      "time": "1787373085",
+      "upstream": {
+        "deselected": 31000,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 1990,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 25,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion",
+        "chronology/click/1587/history/1": "assertion",
+        "chronology/click/1587/history/2": "assertion",
+        "chronology/click/1587/history/3": "assertion",
+        "chronology/click/681/none/1": "assertion",
+        "chronology/click/681/none/2": "assertion",
+        "chronology/click/681/none/3": "assertion",
+        "chronology/click/874/none/2": "assertion"
+      },
+      "project": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "tag": "8.5.1",
+      "time": "1793946343",
+      "upstream": {
+        "deselected": 31000,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": null,
+        "passed": 2433,
+        "pytest": "8.4.2",
+        "python": "3.12.0",
+        "skipped": 25,
+        "xfailed": 1,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {},
+      "project": "jinja",
+      "revision": "417f822196f66155e8c121e5229cc12a6b02ce14",
+      "tag": "3.0.0",
+      "time": "1620767088",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 817,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {},
+      "project": "jinja",
+      "revision": "3b3e16fc18fca4de0bd5fa714374767e8d124c27",
+      "tag": "3.0.1",
+      "time": "1621370278",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 817,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {},
+      "project": "jinja",
+      "revision": "b7d12b6b1597ea5d38de8dac2013749be266edd0",
+      "tag": "3.0.2",
+      "time": "1633395190",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 826,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {},
+      "project": "jinja",
+      "revision": "2a48dd898d72f1a119ee923996e70aa43da04ea4",
+      "tag": "3.0.3",
+      "time": "1636489509",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 831,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/jinja/1086/history/2": "assertion",
+        "chronology/jinja/1086/none/2": "assertion",
+        "chronology/jinja/799/none/1": "assertion"
+      },
+      "project": "jinja",
+      "revision": "84c0e2cf4e58655032930aeb200b979e3c6f5f32",
+      "tag": "3.1.0",
+      "time": "1648131146",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 841,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/jinja/1086/history/2": "assertion",
+        "chronology/jinja/1086/none/2": "assertion",
+        "chronology/jinja/799/none/1": "assertion"
+      },
+      "project": "jinja",
+      "revision": "7f66a58a967ec11b56c76d37782990d9e72353ab",
+      "tag": "3.1.1",
+      "time": "1648247506",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 842,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/jinja/1086/history/2": "assertion",
+        "chronology/jinja/1086/none/2": "assertion",
+        "chronology/jinja/799/none/1": "assertion"
+      },
+      "project": "jinja",
+      "revision": "b08cd4bc64bb980df86ed2876978ae5735572280",
+      "tag": "3.1.2",
+      "time": "1651166401",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 842,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/jinja/1086/history/2": "assertion",
+        "chronology/jinja/1086/none/2": "assertion",
+        "chronology/jinja/799/none/1": "assertion"
+      },
+      "project": "jinja",
+      "revision": "d9de4bb215fd1cc8092a410fb834c7c4060b1fc1",
+      "tag": "3.1.3",
+      "time": "1704928123",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 845,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/jinja/1086/history/2": "assertion",
+        "chronology/jinja/1086/none/2": "assertion",
+        "chronology/jinja/799/none/1": "assertion"
+      },
+      "project": "jinja",
+      "revision": "dd4a8b5466d8790540c181590b14db4d4d889d57",
+      "tag": "3.1.4",
+      "time": "1714952250",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 851,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/jinja/1086/history/2": "assertion",
+        "chronology/jinja/1086/none/2": "assertion",
+        "chronology/jinja/799/none/1": "assertion"
+      },
+      "project": "jinja",
+      "revision": "877f6e51be8e1765b06d911cfaa9033775f051d1",
+      "tag": "3.1.5",
+      "time": "1734804973",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 908,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    },
+    {
+      "failures": {
+        "chronology/jinja/1086/history/2": "assertion",
+        "chronology/jinja/1086/none/2": "assertion",
+        "chronology/jinja/799/none/1": "assertion"
+      },
+      "project": "jinja",
+      "revision": "15206881c006c79667fe5154fe80c01c65410679",
+      "tag": "3.1.6",
+      "time": "1741204277",
+      "upstream": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "markupsafe": "3.0.3",
+        "passed": 909,
+        "pytest": "8.4.2",
+        "python": "3.9.6",
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      }
+    }
+  ],
+  "suite": "21f2de6ecf9129c25a8068111ee42edea72fde487360109595b19d48b8e70abf",
+  "summary": {
+    "history": {
+      "admission": {
+        "assertion": 18,
+        "exception": 4,
+        "incomplete": 2,
+        "invalid": 1,
+        "pass": 114,
+        "restricted": 14
+      },
+      "alerts": 22,
+      "changed": 4,
+      "decisions": 44,
+      "runs": 1314,
+      "stable": 110
+    },
+    "none": {
+      "admission": {
+        "abstain": 2,
+        "assertion": 10,
+        "exception": 3,
+        "invalid": 1,
+        "pass": 126,
+        "restricted": 11
+      },
+      "alerts": 71,
+      "changed": 9,
+      "decisions": 48,
+      "runs": 1464,
+      "stable": 117
+    }
+  },
+  "transitions": [
+    {
+      "after": {
+        "chronology/click/1091/none/1": "assertion",
+        "chronology/click/1091/none/2": "assertion",
+        "chronology/click/1091/none/3": "assertion"
+      },
+      "before": {
+        "chronology/click/1091/none/1": "pass",
+        "chronology/click/1091/none/2": "pass",
+        "chronology/click/1091/none/3": "pass"
+      },
+      "parent": "fde47b4b4f978f179b9dff34583cb2b99021f482",
+      "project": "click",
+      "released": "8.2.0",
+      "revision": "5961d31fb566f089ad468a5b26a32f1ebfa7f63e"
+    },
+    {
+      "after": {
+        "chronology/click/874/none/2": "assertion"
+      },
+      "before": {
+        "chronology/click/874/none/2": "pass"
+      },
+      "parent": "1f4002096439d6661f1df5ceff7eccd3862153ac",
+      "project": "click",
+      "released": "8.3.0",
+      "revision": "b64ea07128a6368b5f6f93035c75d5693c7ba572"
+    },
+    {
+      "after": {
+        "chronology/click/1587/history/1": "assertion",
+        "chronology/click/1587/history/2": "assertion",
+        "chronology/click/1587/history/3": "assertion"
+      },
+      "before": {
+        "chronology/click/1587/history/1": "pass",
+        "chronology/click/1587/history/2": "pass",
+        "chronology/click/1587/history/3": "pass"
+      },
+      "parent": "fc6c7c47edd6110b6bd5a1a5297b2035214b0cd1",
+      "project": "click",
+      "released": "8.4.0",
+      "revision": "a09c1c655eef3d43181eb46036b66cf058d72df4"
+    },
+    {
+      "after": {
+        "chronology/click/681/none/1": "assertion",
+        "chronology/click/681/none/2": "assertion",
+        "chronology/click/681/none/3": "assertion"
+      },
+      "before": {
+        "chronology/click/681/none/1": "pass",
+        "chronology/click/681/none/2": "pass",
+        "chronology/click/681/none/3": "pass"
+      },
+      "parent": "bee33141650ce7c91551f5fac9ebfb0c8fca473e",
+      "project": "click",
+      "released": "8.4.1",
+      "revision": "32ae2acd3474a57d2450ea849545b2e1258bf76a"
+    },
+    {
+      "after": {
+        "chronology/jinja/1086/history/2": "assertion",
+        "chronology/jinja/1086/none/2": "assertion",
+        "chronology/jinja/799/none/1": "assertion"
+      },
+      "before": {
+        "chronology/jinja/1086/history/2": "pass",
+        "chronology/jinja/1086/none/2": "pass",
+        "chronology/jinja/799/none/1": "pass"
+      },
+      "parent": "b285d0c2e65f546d340b7cac75dbb9f74267bc23",
+      "project": "jinja",
+      "released": "3.1.0",
+      "revision": "2903565262e6c8971e612a2717feb430e284e4ac"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "pr": 563,
+    "sha": "bde0801987dda4019c7e3851459f3d22140725af",
+    "file": "src/attr/_make.py",
+    "symbol": "attrs",
+    "api": "attr.s",
+    "decision": "Use auto_exc=True on an exception subclass to keep identity-based hashing and equality. Two exceptions with the same arguments must remain distinct dictionary keys.",
+    "evidence": {
+      "file": "tests/test_dark_magic.py",
+      "quote": "hash(e1) == hash(e1)"
+    }
+  },
+  {
+    "pr": 586,
+    "sha": "e2b02ec39e9bbbdfca3b1282aba3b3c4f5df1b5e",
+    "file": "src/attr/_make.py",
+    "symbol": "_ClassBuilder._patch_original_class",
+    "api": "attr.s",
+    "decision": "With auto_attribs=True, an annotated field may have a default whose equality operator raises. Class creation must check for the default by identity so it never invokes that operator.",
+    "evidence": {
+      "file": "src/attr/_make.py",
+      "quote": "and getattr(cls, name, _sentinel) is not _sentinel"
+    }
+  },
+  {
+    "pr": 675,
+    "sha": "4cfd52db5141cb82b218ab9d881bbb631fa10b4e",
+    "file": "src/attr/_next_gen.py",
+    "symbol": "define",
+    "api": "attr.define",
+    "decision": "Use @attr.define() with unannotated attr.field() declarations just as you would use @attr.define. Field inference must wait for the class so it can fall back to explicit fields.",
+    "evidence": {
+      "file": "tests/test_next_gen.py",
+      "quote": "assert OldSchool2(1) == OldSchool2(1)"
+    }
+  },
+  {
+    "pr": 684,
+    "sha": "bfd7bb49b467e7ab586deb475c23974a91df4dab",
+    "file": "src/attr/_make.py",
+    "symbol": "Attribute",
+    "api": "attr.fields",
+    "decision": "An unchanged field from attr.fields on a subclass must compare equal to the corresponding base field and have the same hash. The inherited flag records provenance and does not change the field definition.",
+    "evidence": {
+      "file": "tests/test_make.py",
+      "quote": "assert hash(ba) == hash(sa)"
+    }
+  },
+  {
+    "pr": 704,
+    "sha": "0e6c74ac1704443d64b63231093b3bc522ca22b5",
+    "file": "src/attr/_funcs.py",
+    "symbol": "astuple",
+    "api": "attr.astuple",
+    "decision": "Expect a frozenset field to become a list when calling attr.astuple recursively with retain_collection_types=False. Both mutable and immutable sets follow the same collection conversion rule.",
+    "evidence": {
+      "file": "tests/test_funcs.py",
+      "quote": "assert (1, [1, 2, 3]) == d"
+    }
+  },
+  {
+    "pr": 718,
+    "sha": "1f627dd3d53e04be96a2f26d7f9f1cdde34953c4",
+    "file": "src/attr/_make.py",
+    "symbol": "_ClassBuilder._create_slots_class",
+    "api": "attr.s",
+    "decision": "When a slotted subclass redeclares a field stored in a base slot, reuse the inherited descriptor. Adding a second slot for the same field would duplicate storage.",
+    "evidence": {
+      "file": "tests/test_slots.py",
+      "quote": "assert Child.x is HasXSlot.x"
+    }
+  },
+  {
+    "pr": 760,
+    "sha": "1499c77e79315ef8c5c98c088dc3ef99bdba72b4",
+    "file": "src/attr/_make.py",
+    "symbol": "_make_init",
+    "api": "attr.ib",
+    "decision": "A string type passed to attr.ib may reference names imported by the defining module. The generated constructor must expose those globals so typing.get_type_hints can resolve its annotations.",
+    "evidence": {
+      "file": "src/attr/_make.py",
+      "quote": "globs.update(sys.modules[cls.__module__].__dict__)"
+    }
+  },
+  {
+    "pr": 770,
+    "sha": "fc26dcace17b62f741550fc57c50e54b129ce8fa",
+    "file": "src/attr/_make.py",
+    "symbol": "make_class",
+    "api": "attr.make_class",
+    "decision": "Pass a parameterized generic base directly in the bases tuple to attr.make_class. Class creation must resolve the generic alias just as a Python class statement does.",
+    "evidence": {
+      "file": "tests/test_make.py",
+      "quote": "attr.make_class(\"test\", {\"id\": attr.ib(type=str)}, (MyParent[int],))"
+    }
+  },
+  {
+    "pr": 782,
+    "sha": "e01ddbe3075f323613ce614d63df30ba285026f9",
+    "file": "src/attr/_make.py",
+    "symbol": "_is_class_var",
+    "api": "attr.s",
+    "decision": "With auto_attribs=True, a string annotation using typing_extensions.ClassVar stays on the class. It must be excluded from the constructor because it describes shared state.",
+    "evidence": {
+      "file": "src/attr/_make.py",
+      "quote": "\"typing_extensions.ClassVar\","
+    }
+  },
+  {
+    "pr": 806,
+    "sha": "f10d05086417b2e2c3f88ae61384ca4c282c0acc",
+    "file": "src/attr/_funcs.py",
+    "symbol": "evolve",
+    "api": "attr.evolve",
+    "decision": "Pass a dictionary to attr.evolve to replace a field containing an attrs instance. The dictionary is a complete replacement value, so its keys need not match fields on the old instance.",
+    "evidence": {
+      "file": "tests/test_funcs.py",
+      "quote": "assert Cls1({\"foo\": 42, \"param2\": 42}) == attr.evolve("
+    }
+  },
+  {
+    "pr": 843,
+    "sha": "f31bb2850a520993396ebdae598056fb3e3af6f8",
+    "file": "src/attr/_funcs.py",
+    "symbol": "resolve_types",
+    "api": "attr.resolve_types",
+    "decision": "Call attr.resolve_types on each subclass even after resolving its parent. Each class owns its field metadata, so inheriting a resolution marker must not skip the subclass.",
+    "evidence": {
+      "file": "tests/test_annotations.py",
+      "quote": "assert int == attr.fields(B).n.type"
+    }
+  },
+  {
+    "pr": 888,
+    "sha": "7b02220bd337754e38f8c64abfe10e073fd028de",
+    "file": "src/attr/_funcs.py",
+    "symbol": "asdict",
+    "api": "attr.asdict",
+    "decision": "Expect tuple dictionary keys to remain tuples under default recursive attr.asdict conversion. Converting these keys to lists would make them unhashable.",
+    "evidence": {
+      "file": "tests/test_funcs.py",
+      "quote": "assert {\"a\": {(1,): 1}} == attr.asdict(instance)"
+    }
+  }
+]

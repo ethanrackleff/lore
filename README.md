@@ -18,7 +18,7 @@ context loading and session saving into supported hosts.
 
 ## Engineering memory in this fork
 
-The [experiment summary](evals/ingest/FINDINGS.md) explains where earlier engineering decisions helped, where they failed to improve real bug fixes, and which regressions the extra checks caught.
+The [experiment summary](https://github.com/ethanrackleff/lore/blob/codex/engineering-memory/evals/ingest/FINDINGS.md) covers the GitHub ingestion prototype and historical regression studies. Earlier decisions helped generate tests for 23 of 24 known mistakes, up from 3 without history. In a separate replay of 120 real pull requests, both groups missed all four later failures we reproduced.
 
 Build this checkout with Node 22 and run `node dist/cli.js ingest github --fixture tests/fixtures/ingest/cap.json` to preview a cited engineering lesson offline. The [ingest guide](docs/ingest.md) covers public pull requests, local extraction and inbox review. The published package below describes upstream Lore.
 

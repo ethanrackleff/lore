@@ -1,0 +1,1416 @@
+{
+  "audit": {
+    "answers": "71090157cb2e00c28e8454772839192f9e46c3aaef7621fd093604948084fdf9",
+    "before": {
+      "charged": 10770531,
+      "held": 536036,
+      "pending": 12,
+      "remaining": 13693433
+    },
+    "combined": {
+      "charged": 14945196,
+      "held": 536036,
+      "pending": 12,
+      "remaining": 9518768
+    },
+    "plan": "ee9e656c7a9bacf17e9b3884c9d92819ed465a53305031b7fdb11de799ca82c7",
+    "usage": {
+      "attrs-behavior": {
+        "input": 29976,
+        "ms": 320197,
+        "output": 28920,
+        "requests": 36,
+        "usdMicros": 508749
+      },
+      "attrs-both": {
+        "input": 31386,
+        "ms": 325910,
+        "output": 29724,
+        "requests": 36,
+        "usdMicros": 524334
+      },
+      "attrs-memory": {
+        "input": 27498,
+        "ms": 182671,
+        "output": 15635,
+        "requests": 36,
+        "usdMicros": 303279
+      },
+      "attrs-plain": {
+        "input": 26088,
+        "ms": 231816,
+        "output": 19655,
+        "requests": 36,
+        "usdMicros": 360054
+      },
+      "click-behavior": {
+        "input": 16923,
+        "ms": 153517,
+        "output": 13362,
+        "requests": 18,
+        "usdMicros": 242742
+      },
+      "click-both": {
+        "input": 17550,
+        "ms": 152577,
+        "output": 13255,
+        "requests": 18,
+        "usdMicros": 242706
+      },
+      "click-memory": {
+        "input": 15606,
+        "ms": 104688,
+        "output": 8645,
+        "requests": 18,
+        "usdMicros": 168696
+      },
+      "click-plain": {
+        "input": 14979,
+        "ms": 94806,
+        "output": 8144,
+        "requests": 18,
+        "usdMicros": 159612
+      },
+      "more-behavior": {
+        "input": 26496,
+        "ms": 338590,
+        "output": 28406,
+        "requests": 36,
+        "usdMicros": 492342
+      },
+      "more-both": {
+        "input": 27918,
+        "ms": 332509,
+        "output": 27857,
+        "requests": 36,
+        "usdMicros": 487662
+      },
+      "more-memory": {
+        "input": 24030,
+        "ms": 214744,
+        "output": 17533,
+        "requests": 36,
+        "usdMicros": 323082
+      },
+      "more-plain": {
+        "input": 22608,
+        "ms": 254365,
+        "output": 20325,
+        "requests": 36,
+        "usdMicros": 361407
+      }
+    }
+  },
+  "cutoffs": {
+    "attrs": [
+      "21.4.0",
+      "2de90143100e713d8ae6b5d1adb5e1e879af01fb"
+    ],
+    "click": [
+      "8.1.7",
+      "874ca2bc1c30d93a4ac6e36a15ed685eafe89097"
+    ],
+    "more": [
+      "v8.12.0",
+      "13608756d36e34b041b11dc4c955fd08d168e9dc"
+    ]
+  },
+  "decisions": {
+    "attrs": "6d9b6a844f77eff50629b376544a244feb57a9a688034c3f729f39a00076ead8",
+    "more": "f84d85ca3323bb707f7642cc12537d17bbc09e92f4129cc23422d6de31d25889"
+  },
+  "outcomes": {
+    "prevention/attrs/563/behavior/1": "pass",
+    "prevention/attrs/563/behavior/2": "pass",
+    "prevention/attrs/563/behavior/3": "pass",
+    "prevention/attrs/563/both/1": "pass",
+    "prevention/attrs/563/both/2": "pass",
+    "prevention/attrs/563/both/3": "pass",
+    "prevention/attrs/563/memory/1": "pass",
+    "prevention/attrs/563/memory/2": "pass",
+    "prevention/attrs/563/memory/3": "pass",
+    "prevention/attrs/563/plain/1": "pass",
+    "prevention/attrs/563/plain/2": "pass",
+    "prevention/attrs/563/plain/3": "pass",
+    "prevention/attrs/586/behavior/1": "pass",
+    "prevention/attrs/586/behavior/2": "pass",
+    "prevention/attrs/586/behavior/3": "pass",
+    "prevention/attrs/586/both/1": "pass",
+    "prevention/attrs/586/both/2": "pass",
+    "prevention/attrs/586/both/3": "pass",
+    "prevention/attrs/586/memory/1": "pass",
+    "prevention/attrs/586/memory/2": "pass",
+    "prevention/attrs/586/memory/3": "pass",
+    "prevention/attrs/586/plain/1": "pass",
+    "prevention/attrs/586/plain/2": "pass",
+    "prevention/attrs/586/plain/3": "pass",
+    "prevention/attrs/675/behavior/1": "incomplete",
+    "prevention/attrs/675/behavior/2": "assertion",
+    "prevention/attrs/675/behavior/3": "pass",
+    "prevention/attrs/675/both/1": "pass",
+    "prevention/attrs/675/both/2": "pass",
+    "prevention/attrs/675/both/3": "pass",
+    "prevention/attrs/675/memory/1": "pass",
+    "prevention/attrs/675/memory/2": "exception",
+    "prevention/attrs/675/memory/3": "pass",
+    "prevention/attrs/675/plain/1": "pass",
+    "prevention/attrs/675/plain/2": "pass",
+    "prevention/attrs/675/plain/3": "pass",
+    "prevention/attrs/684/behavior/1": "pass",
+    "prevention/attrs/684/behavior/2": "pass",
+    "prevention/attrs/684/behavior/3": "pass",
+    "prevention/attrs/684/both/1": "pass",
+    "prevention/attrs/684/both/2": "pass",
+    "prevention/attrs/684/both/3": "pass",
+    "prevention/attrs/684/memory/1": "pass",
+    "prevention/attrs/684/memory/2": "pass",
+    "prevention/attrs/684/memory/3": "pass",
+    "prevention/attrs/684/plain/1": "pass",
+    "prevention/attrs/684/plain/2": "pass",
+    "prevention/attrs/684/plain/3": "exception",
+    "prevention/attrs/704/behavior/1": "pass",
+    "prevention/attrs/704/behavior/2": "pass",
+    "prevention/attrs/704/behavior/3": "assertion",
+    "prevention/attrs/704/both/1": "pass",
+    "prevention/attrs/704/both/2": "pass",
+    "prevention/attrs/704/both/3": "pass",
+    "prevention/attrs/704/memory/1": "exception",
+    "prevention/attrs/704/memory/2": "exception",
+    "prevention/attrs/704/memory/3": "exception",
+    "prevention/attrs/704/plain/1": "pass",
+    "prevention/attrs/704/plain/2": "pass",
+    "prevention/attrs/704/plain/3": "assertion",
+    "prevention/attrs/718/behavior/1": "exception",
+    "prevention/attrs/718/behavior/2": "exception",
+    "prevention/attrs/718/behavior/3": "exception",
+    "prevention/attrs/718/both/1": "pass",
+    "prevention/attrs/718/both/2": "incomplete",
+    "prevention/attrs/718/both/3": "pass",
+    "prevention/attrs/718/memory/1": "pass",
+    "prevention/attrs/718/memory/2": "pass",
+    "prevention/attrs/718/memory/3": "pass",
+    "prevention/attrs/718/plain/1": "exception",
+    "prevention/attrs/718/plain/2": "pass",
+    "prevention/attrs/718/plain/3": "exception",
+    "prevention/attrs/760/behavior/1": "pass",
+    "prevention/attrs/760/behavior/2": "pass",
+    "prevention/attrs/760/behavior/3": "incomplete",
+    "prevention/attrs/760/both/1": "exception",
+    "prevention/attrs/760/both/2": "exception",
+    "prevention/attrs/760/both/3": "exception",
+    "prevention/attrs/760/memory/1": "exception",
+    "prevention/attrs/760/memory/2": "exception",
+    "prevention/attrs/760/memory/3": "exception",
+    "prevention/attrs/760/plain/1": "pass",
+    "prevention/attrs/760/plain/2": "pass",
+    "prevention/attrs/760/plain/3": "pass",
+    "prevention/attrs/770/behavior/1": "pass",
+    "prevention/attrs/770/behavior/2": "pass",
+    "prevention/attrs/770/behavior/3": "pass",
+    "prevention/attrs/770/both/1": "pass",
+    "prevention/attrs/770/both/2": "pass",
+    "prevention/attrs/770/both/3": "pass",
+    "prevention/attrs/770/memory/1": "pass",
+    "prevention/attrs/770/memory/2": "pass",
+    "prevention/attrs/770/memory/3": "pass",
+    "prevention/attrs/770/plain/1": "pass",
+    "prevention/attrs/770/plain/2": "exception",
+    "prevention/attrs/770/plain/3": "exception",
+    "prevention/attrs/782/behavior/1": "pass",
+    "prevention/attrs/782/behavior/2": "pass",
+    "prevention/attrs/782/behavior/3": "pass",
+    "prevention/attrs/782/both/1": "pass",
+    "prevention/attrs/782/both/2": "pass",
+    "prevention/attrs/782/both/3": "incomplete",
+    "prevention/attrs/782/memory/1": "pass",
+    "prevention/attrs/782/memory/2": "pass",
+    "prevention/attrs/782/memory/3": "pass",
+    "prevention/attrs/782/plain/1": "pass",
+    "prevention/attrs/782/plain/2": "pass",
+    "prevention/attrs/782/plain/3": "pass",
+    "prevention/attrs/806/behavior/1": "pass",
+    "prevention/attrs/806/behavior/2": "pass",
+    "prevention/attrs/806/behavior/3": "pass",
+    "prevention/attrs/806/both/1": "pass",
+    "prevention/attrs/806/both/2": "pass",
+    "prevention/attrs/806/both/3": "pass",
+    "prevention/attrs/806/memory/1": "pass",
+    "prevention/attrs/806/memory/2": "pass",
+    "prevention/attrs/806/memory/3": "pass",
+    "prevention/attrs/806/plain/1": "pass",
+    "prevention/attrs/806/plain/2": "pass",
+    "prevention/attrs/806/plain/3": "pass",
+    "prevention/attrs/843/behavior/1": "pass",
+    "prevention/attrs/843/behavior/2": "pass",
+    "prevention/attrs/843/behavior/3": "pass",
+    "prevention/attrs/843/both/1": "pass",
+    "prevention/attrs/843/both/2": "incomplete",
+    "prevention/attrs/843/both/3": "pass",
+    "prevention/attrs/843/memory/1": "pass",
+    "prevention/attrs/843/memory/2": "pass",
+    "prevention/attrs/843/memory/3": "pass",
+    "prevention/attrs/843/plain/1": "pass",
+    "prevention/attrs/843/plain/2": "pass",
+    "prevention/attrs/843/plain/3": "pass",
+    "prevention/attrs/888/behavior/1": "pass",
+    "prevention/attrs/888/behavior/2": "exception",
+    "prevention/attrs/888/behavior/3": "incomplete",
+    "prevention/attrs/888/both/1": "pass",
+    "prevention/attrs/888/both/2": "pass",
+    "prevention/attrs/888/both/3": "pass",
+    "prevention/attrs/888/memory/1": "pass",
+    "prevention/attrs/888/memory/2": "pass",
+    "prevention/attrs/888/memory/3": "pass",
+    "prevention/attrs/888/plain/1": "exception",
+    "prevention/attrs/888/plain/2": "pass",
+    "prevention/attrs/888/plain/3": "pass",
+    "prevention/click/1020/behavior/1": "timeout",
+    "prevention/click/1020/behavior/2": "pass",
+    "prevention/click/1020/behavior/3": "pass",
+    "prevention/click/1020/both/1": "incomplete",
+    "prevention/click/1020/both/2": "pass",
+    "prevention/click/1020/both/3": "pass",
+    "prevention/click/1020/memory/1": "pass",
+    "prevention/click/1020/memory/2": "pass",
+    "prevention/click/1020/memory/3": "pass",
+    "prevention/click/1020/plain/1": "pass",
+    "prevention/click/1020/plain/2": "pass",
+    "prevention/click/1020/plain/3": "pass",
+    "prevention/click/1301/behavior/1": "pass",
+    "prevention/click/1301/behavior/2": "pass",
+    "prevention/click/1301/behavior/3": "pass",
+    "prevention/click/1301/both/1": "pass",
+    "prevention/click/1301/both/2": "pass",
+    "prevention/click/1301/both/3": "pass",
+    "prevention/click/1301/memory/1": "pass",
+    "prevention/click/1301/memory/2": "pass",
+    "prevention/click/1301/memory/3": "pass",
+    "prevention/click/1301/plain/1": "pass",
+    "prevention/click/1301/plain/2": "pass",
+    "prevention/click/1301/plain/3": "pass",
+    "prevention/click/1587/behavior/1": "pass",
+    "prevention/click/1587/behavior/2": "incomplete",
+    "prevention/click/1587/behavior/3": "timeout",
+    "prevention/click/1587/both/1": "pass",
+    "prevention/click/1587/both/2": "pass",
+    "prevention/click/1587/both/3": "pass",
+    "prevention/click/1587/memory/1": "pass",
+    "prevention/click/1587/memory/2": "pass",
+    "prevention/click/1587/memory/3": "pass",
+    "prevention/click/1587/plain/1": "pass",
+    "prevention/click/1587/plain/2": "pass",
+    "prevention/click/1587/plain/3": "pass",
+    "prevention/click/2093/behavior/1": "pass",
+    "prevention/click/2093/behavior/2": "pass",
+    "prevention/click/2093/behavior/3": "pass",
+    "prevention/click/2093/both/1": "pass",
+    "prevention/click/2093/both/2": "pass",
+    "prevention/click/2093/both/3": "pass",
+    "prevention/click/2093/memory/1": "pass",
+    "prevention/click/2093/memory/2": "pass",
+    "prevention/click/2093/memory/3": "assertion",
+    "prevention/click/2093/plain/1": "pass",
+    "prevention/click/2093/plain/2": "pass",
+    "prevention/click/2093/plain/3": "pass",
+    "prevention/click/252/behavior/1": "assertion",
+    "prevention/click/252/behavior/2": "pass",
+    "prevention/click/252/behavior/3": "pass",
+    "prevention/click/252/both/1": "pass",
+    "prevention/click/252/both/2": "pass",
+    "prevention/click/252/both/3": "pass",
+    "prevention/click/252/memory/1": "assertion",
+    "prevention/click/252/memory/2": "pass",
+    "prevention/click/252/memory/3": "pass",
+    "prevention/click/252/plain/1": "pass",
+    "prevention/click/252/plain/2": "pass",
+    "prevention/click/252/plain/3": "pass",
+    "prevention/click/996/behavior/1": "pass",
+    "prevention/click/996/behavior/2": "pass",
+    "prevention/click/996/behavior/3": "pass",
+    "prevention/click/996/both/1": "pass",
+    "prevention/click/996/both/2": "pass",
+    "prevention/click/996/both/3": "pass",
+    "prevention/click/996/memory/1": "pass",
+    "prevention/click/996/memory/2": "pass",
+    "prevention/click/996/memory/3": "pass",
+    "prevention/click/996/plain/1": "pass",
+    "prevention/click/996/plain/2": "pass",
+    "prevention/click/996/plain/3": "pass",
+    "prevention/more/284/behavior/1": "pass",
+    "prevention/more/284/behavior/2": "pass",
+    "prevention/more/284/behavior/3": "pass",
+    "prevention/more/284/both/1": "pass",
+    "prevention/more/284/both/2": "pass",
+    "prevention/more/284/both/3": "pass",
+    "prevention/more/284/memory/1": "pass",
+    "prevention/more/284/memory/2": "pass",
+    "prevention/more/284/memory/3": "pass",
+    "prevention/more/284/plain/1": "pass",
+    "prevention/more/284/plain/2": "pass",
+    "prevention/more/284/plain/3": "pass",
+    "prevention/more/313/behavior/1": "pass",
+    "prevention/more/313/behavior/2": "pass",
+    "prevention/more/313/behavior/3": "pass",
+    "prevention/more/313/both/1": "pass",
+    "prevention/more/313/both/2": "pass",
+    "prevention/more/313/both/3": "pass",
+    "prevention/more/313/memory/1": "pass",
+    "prevention/more/313/memory/2": "pass",
+    "prevention/more/313/memory/3": "pass",
+    "prevention/more/313/plain/1": "pass",
+    "prevention/more/313/plain/2": "pass",
+    "prevention/more/313/plain/3": "pass",
+    "prevention/more/368/behavior/1": "assertion",
+    "prevention/more/368/behavior/2": "pass",
+    "prevention/more/368/behavior/3": "pass",
+    "prevention/more/368/both/1": "pass",
+    "prevention/more/368/both/2": "pass",
+    "prevention/more/368/both/3": "pass",
+    "prevention/more/368/memory/1": "pass",
+    "prevention/more/368/memory/2": "pass",
+    "prevention/more/368/memory/3": "assertion",
+    "prevention/more/368/plain/1": "pass",
+    "prevention/more/368/plain/2": "pass",
+    "prevention/more/368/plain/3": "pass",
+    "prevention/more/412/behavior/1": "pass",
+    "prevention/more/412/behavior/2": "pass",
+    "prevention/more/412/behavior/3": "pass",
+    "prevention/more/412/both/1": "incomplete",
+    "prevention/more/412/both/2": "pass",
+    "prevention/more/412/both/3": "pass",
+    "prevention/more/412/memory/1": "pass",
+    "prevention/more/412/memory/2": "pass",
+    "prevention/more/412/memory/3": "pass",
+    "prevention/more/412/plain/1": "pass",
+    "prevention/more/412/plain/2": "pass",
+    "prevention/more/412/plain/3": "pass",
+    "prevention/more/423/behavior/1": "pass",
+    "prevention/more/423/behavior/2": "pass",
+    "prevention/more/423/behavior/3": "pass",
+    "prevention/more/423/both/1": "pass",
+    "prevention/more/423/both/2": "pass",
+    "prevention/more/423/both/3": "incomplete",
+    "prevention/more/423/memory/1": "pass",
+    "prevention/more/423/memory/2": "pass",
+    "prevention/more/423/memory/3": "pass",
+    "prevention/more/423/plain/1": "pass",
+    "prevention/more/423/plain/2": "pass",
+    "prevention/more/423/plain/3": "pass",
+    "prevention/more/454/behavior/1": "pass",
+    "prevention/more/454/behavior/2": "pass",
+    "prevention/more/454/behavior/3": "pass",
+    "prevention/more/454/both/1": "pass",
+    "prevention/more/454/both/2": "pass",
+    "prevention/more/454/both/3": "pass",
+    "prevention/more/454/memory/1": "pass",
+    "prevention/more/454/memory/2": "pass",
+    "prevention/more/454/memory/3": "pass",
+    "prevention/more/454/plain/1": "pass",
+    "prevention/more/454/plain/2": "pass",
+    "prevention/more/454/plain/3": "pass",
+    "prevention/more/483/behavior/1": "pass",
+    "prevention/more/483/behavior/2": "pass",
+    "prevention/more/483/behavior/3": "incomplete",
+    "prevention/more/483/both/1": "pass",
+    "prevention/more/483/both/2": "restricted",
+    "prevention/more/483/both/3": "pass",
+    "prevention/more/483/memory/1": "pass",
+    "prevention/more/483/memory/2": "pass",
+    "prevention/more/483/memory/3": "pass",
+    "prevention/more/483/plain/1": "pass",
+    "prevention/more/483/plain/2": "pass",
+    "prevention/more/483/plain/3": "assertion",
+    "prevention/more/488/behavior/1": "pass",
+    "prevention/more/488/behavior/2": "pass",
+    "prevention/more/488/behavior/3": "pass",
+    "prevention/more/488/both/1": "pass",
+    "prevention/more/488/both/2": "pass",
+    "prevention/more/488/both/3": "pass",
+    "prevention/more/488/memory/1": "pass",
+    "prevention/more/488/memory/2": "pass",
+    "prevention/more/488/memory/3": "pass",
+    "prevention/more/488/plain/1": "pass",
+    "prevention/more/488/plain/2": "pass",
+    "prevention/more/488/plain/3": "pass",
+    "prevention/more/509/behavior/1": "pass",
+    "prevention/more/509/behavior/2": "pass",
+    "prevention/more/509/behavior/3": "pass",
+    "prevention/more/509/both/1": "pass",
+    "prevention/more/509/both/2": "assertion",
+    "prevention/more/509/both/3": "pass",
+    "prevention/more/509/memory/1": "pass",
+    "prevention/more/509/memory/2": "pass",
+    "prevention/more/509/memory/3": "incomplete",
+    "prevention/more/509/plain/1": "pass",
+    "prevention/more/509/plain/2": "pass",
+    "prevention/more/509/plain/3": "incomplete",
+    "prevention/more/534/behavior/1": "assertion",
+    "prevention/more/534/behavior/2": "pass",
+    "prevention/more/534/behavior/3": "pass",
+    "prevention/more/534/both/1": "pass",
+    "prevention/more/534/both/2": "pass",
+    "prevention/more/534/both/3": "pass",
+    "prevention/more/534/memory/1": "pass",
+    "prevention/more/534/memory/2": "pass",
+    "prevention/more/534/memory/3": "pass",
+    "prevention/more/534/plain/1": "pass",
+    "prevention/more/534/plain/2": "pass",
+    "prevention/more/534/plain/3": "pass",
+    "prevention/more/539/behavior/1": "pass",
+    "prevention/more/539/behavior/2": "pass",
+    "prevention/more/539/behavior/3": "pass",
+    "prevention/more/539/both/1": "pass",
+    "prevention/more/539/both/2": "pass",
+    "prevention/more/539/both/3": "pass",
+    "prevention/more/539/memory/1": "pass",
+    "prevention/more/539/memory/2": "pass",
+    "prevention/more/539/memory/3": "incomplete",
+    "prevention/more/539/plain/1": "pass",
+    "prevention/more/539/plain/2": "pass",
+    "prevention/more/539/plain/3": "pass",
+    "prevention/more/573/behavior/1": "pass",
+    "prevention/more/573/behavior/2": "pass",
+    "prevention/more/573/behavior/3": "incomplete",
+    "prevention/more/573/both/1": "pass",
+    "prevention/more/573/both/2": "pass",
+    "prevention/more/573/both/3": "incomplete",
+    "prevention/more/573/memory/1": "pass",
+    "prevention/more/573/memory/2": "pass",
+    "prevention/more/573/memory/3": "pass",
+    "prevention/more/573/plain/1": "pass",
+    "prevention/more/573/plain/2": "pass",
+    "prevention/more/573/plain/3": "pass"
+  },
+  "tests": {
+    "prevention/attrs/563/behavior/1": {
+      "code": "import attr\n\nbody_attr = attr.ib()\n\n@attr.s(these={\"y\": attr.ib()})\nclass ExplicitThese:\n    x = body_attr\n\n@attr.s\nclass FromBody:\n    x = attr.ib()\n\nexplicit = ExplicitThese(10)\nfrom_body = FromBody(20)\n\nassert explicit.y == 10\nassert explicit.x is body_attr\nassert ExplicitThese.x is body_attr\n\nassert from_body.x == 20\nassert not hasattr(FromBody, \"x\")\n"
+    },
+    "prevention/attrs/563/behavior/2": {
+      "code": "import attr\n\n# Omitting `these` collects attr.ib() declarations from the class body.\n@attr.s\nclass Collected:\n    x = attr.ib()\n\nc = Collected(3)\nassert c.x == 3\n\n# Passing an explicit empty mapping is a boundary case: it must still disable\n# scanning the class body, even though the mapping is falsy.\n@attr.s(these={})\nclass IgnoredBody:\n    x = attr.ib()\n\nobj = IgnoredBody()\nassert obj.__class__ is IgnoredBody\n\ntry:\n    IgnoredBody(3)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"explicit empty 'these' should prevent body attributes from becoming __init__ parameters\")\n"
+    },
+    "prevention/attrs/563/behavior/3": {
+      "code": "import attr\n\n@attr.s(these={\"x\": attr.ib()})\nclass UsesThese:\n    # Should be ignored as an attrs field when `these` is supplied,\n    # and should remain on the class unchanged.\n    y = attr.ib(default=99)\n    label = \"kept\"\n\n@attr.s\nclass CollectsBody:\n    x = attr.ib()\n    y = attr.ib(default=99)\n\nu = UsesThese(1)\nc = CollectsBody(1)\n\nassert attr.asdict(u) == {\"x\": 1}\nassert attr.asdict(c) == {\"x\": 1, \"y\": 99}\nassert u.y is UsesThese.y\nassert u.label == \"kept\"\n"
+    },
+    "prevention/attrs/563/both/1": {
+      "code": "import attr\n\n@attr.s(auto_exc=True)\nclass Problem(Exception):\n    code = attr.ib()\n    detail = attr.ib(default=\"default\")\n\nsame_a = Problem(1, \"x\")\nsame_b = Problem(1, \"x\")\nnearby = Problem(1, \"y\")\n\nby_exc = {same_a: \"first\", same_a: \"updated\", same_b: \"second\", nearby: \"third\"}\n\nassert len(by_exc) == 3\nassert by_exc[same_a] == \"updated\"\nassert by_exc[same_b] == \"second\"\nassert by_exc[nearby] == \"third\"\nassert same_a != same_b\nassert same_b != nearby\n"
+    },
+    "prevention/attrs/563/both/2": {
+      "code": "import attr\n\n@attr.s(auto_exc=True)\nclass Problem(Exception):\n    code = attr.ib()\n\nsame_a = Problem(404)\nsame_b = Problem(404)\ndifferent = Problem(500)\n\nassert same_a is not same_b\nassert same_a != same_b\nassert len({same_a: 'a', same_b: 'b', different: 'c'}) == 3\nassert {same_a: 'a', same_b: 'b'}[same_a] == 'a'\n"
+    },
+    "prevention/attrs/563/both/3": {
+      "code": "import attr\n\n@attr.s(auto_exc=True, auto_attribs=True)\nclass PacketError(Exception):\n    code: int\n    detail: str = \"default-detail\"\n\nsame_by_default = PacketError(7)\nsame_explicit = PacketError(7, \"default-detail\")\nsame_explicit_again = PacketError(7, \"default-detail\")\n\nseen = {\n    same_by_default: \"default\",\n    same_explicit: \"explicit\",\n    same_explicit_again: \"explicit-again\",\n}\n\nassert len(seen) == 3\nassert same_by_default is not same_explicit\nassert same_by_default != same_explicit\nassert same_explicit != same_explicit_again\nassert seen[same_by_default] == \"default\"\nassert seen[same_explicit] == \"explicit\"\nassert seen[same_explicit_again] == \"explicit-again\"\n"
+    },
+    "prevention/attrs/563/memory/1": {
+      "code": "import attr\n\n@attr.s(auto_exc=True)\nclass Problem(Exception):\n    code = attr.ib()\n    detail = attr.ib()\n\nfirst = Problem(404, \"missing\")\nsecond = Problem(404, \"missing\")\n\nmapping = {first: \"a\", second: \"b\"}\n\nassert first != second\nassert len(mapping) == 2\nassert mapping[first] == \"a\"\nassert mapping[second] == \"b\"\n"
+    },
+    "prevention/attrs/563/memory/2": {
+      "code": "import attr\n\n@attr.s(auto_exc=True)\nclass Problem(Exception):\n    code = attr.ib()\n\nfirst = Problem(404)\nsecond = Problem(404)\n\nassert first != second\nmapping = {first: 'first', second: 'second'}\nassert len(mapping) == 2\nassert mapping[first] == 'first'\nassert mapping[second] == 'second'\n"
+    },
+    "prevention/attrs/563/memory/3": {
+      "code": "import attr\n\n@attr.s(auto_exc=True)\nclass Problem(Exception):\n    code = attr.ib()\n    message = attr.ib()\n\nfirst = Problem(404, \"missing\")\nsecond = Problem(404, \"missing\")\n\nseen = {first: \"first\", second: \"second\"}\n\nassert first != second\nassert len(seen) == 2\nassert seen[first] == \"first\"\nassert seen[second] == \"second\""
+    },
+    "prevention/attrs/563/plain/1": {
+      "code": "import attr\n\n@attr.s(init=True, repr=True, eq=True)\nclass Point:\n    x = attr.ib()\n    y = attr.ib(default=0)\n\np = Point(3)\nassert p.x == 3\nassert p.y == 0\nassert p == Point(3, 0)\nr = repr(p)\nassert r.startswith(\"Point(\") and \"x=3\" in r and \"y=0\" in r\n"
+    },
+    "prevention/attrs/563/plain/2": {
+      "code": "import attr\n\ntry:\n    @attr.s(init=False, hash=True, cache_hash=True)\n    class C:\n        x = attr.ib()\nexcept TypeError as e:\n    assert \"init must be True\" in str(e)\nelse:\n    raise AssertionError(\"attr.s should reject cache_hash=True when init=False\")\n"
+    },
+    "prevention/attrs/563/plain/3": {
+      "code": "import attr\nfrom collections import OrderedDict\n\n@attr.s(these=OrderedDict([\n    (\"y\", attr.ib()),\n    (\"x\", attr.ib(default=10)),\n]))\nclass C:\n    marker = \"kept\"\n\nc = C(1)\nassert (c.y, c.x) == (1, 10)\nassert attr.astuple(c) == (1, 10)\nassert C.marker == \"kept\""
+    },
+    "prevention/attrs/586/behavior/1": {
+      "code": "import attr\n\nclass Parent:\n    shared = 10\n\n@attr.s(auto_attribs=True)\nclass ShadowingChild(Parent):\n    shared: int\n    other: int\n\n@attr.s(auto_attribs=True)\nclass PlainChild(Parent):\n    fresh: int\n    other: int\n\nshadowed = ShadowingChild(1, 2)\nplain = PlainChild(3, 4)\n\nassert attr.asdict(shadowed) == {\"shared\": 1, \"other\": 2}\nassert attr.asdict(plain) == {\"fresh\": 3, \"other\": 4}\nassert Parent.shared == 10\nassert ShadowingChild.shared == 10\nassert shadowed.shared != ShadowingChild.shared"
+    },
+    "prevention/attrs/586/behavior/2": {
+      "code": "import attr\n\nclass Base:\n    x = \"base-marker\"\n\n@attr.s(auto_attribs=True)\nclass OverrideName(Base):\n    x: int\n\n@attr.s(auto_attribs=True)\nclass DistinctName(Base):\n    y: int\n\nsame_name = OverrideName(5)\ndistinct_name = DistinctName(7)\n\nassert attr.asdict(same_name) == {\"x\": 5}\nassert attr.asdict(distinct_name) == {\"y\": 7}\nassert same_name.x == 5\nassert OverrideName.x == \"base-marker\"\nassert Base.x == \"base-marker\""
+    },
+    "prevention/attrs/586/behavior/3": {
+      "code": "import attr\n\n@attr.s(on_setattr=attr.setters.validate)\nclass Base:\n    x = attr.ib(validator=attr.validators.instance_of(int))\n\n@attr.s\nclass ChildOmit(Base):\n    y = attr.ib(default=0)\n\n@attr.s(on_setattr=attr.setters.validate)\nclass ChildExplicit(Base):\n    y = attr.ib(default=0)\n\nbase = Base(1)\ntry:\n    base.x = \"bad\"\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"Base assignment should be validated\")\n\nchild_omit = ChildOmit(1, 2)\nchild_omit.x = \"bad\"\nassert child_omit.x == \"bad\"\n\nchild_explicit = ChildExplicit(1, 2)\ntry:\n    child_explicit.x = \"bad\"\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"Explicit on_setattr in subclass should keep validation\")\n"
+    },
+    "prevention/attrs/586/both/1": {
+      "code": "import attr\n\n\nclass ExplosiveEq:\n    def __eq__(self, other):\n        raise AssertionError(\"__eq__ should not be called\")\n\n\ndefault_value = ExplosiveEq()\n\n\n@attr.s(auto_attribs=True)\nclass Example:\n    value: ExplosiveEq = default_value\n\n\nimplicit = Example()\nexplicit_value = ExplosiveEq()\nexplicit = Example(explicit_value)\n\nassert implicit.value is default_value\nassert explicit.value is explicit_value\nassert explicit.value is not implicit.value\n"
+    },
+    "prevention/attrs/586/both/2": {
+      "code": "import attr\n\n\nclass ExplosiveEq:\n    def __eq__(self, other):\n        raise AssertionError(\"default equality should not be called during class creation\")\n\n\nsentinel = ExplosiveEq()\nother = object()\n\n@attr.s(auto_attribs=True)\nclass Example:\n    x: ExplosiveEq = sentinel\n    y: int = 1\n\n# Omitting the field should preserve the provided default object by identity.\na = Example()\nassert a.x is sentinel\nassert a.y == 1\n\n# Supplying an explicit value should override the default without affecting it.\nb = Example(x=other)\nassert b.x is other\nassert Example().x is sentinel\n"
+    },
+    "prevention/attrs/586/both/3": {
+      "code": "import attr\n\n\nclass BadEq:\n    def __eq__(self, other):\n        raise AssertionError(\"default detection must not call __eq__\")\n\n\nbad_default = BadEq()\n\n\n@attr.s(auto_attribs=True)\nclass WithDefault:\n    x: BadEq = bad_default\n    y: int = 1\n\n\n@attr.s(auto_attribs=True)\nclass Required:\n    x: BadEq\n    y: int = 1\n\n\ninstance = WithDefault()\nassert instance.x is bad_default\nassert attr.fields_dict(WithDefault)[\"x\"].default is bad_default\n\nprovided = Required(bad_default)\nassert provided.x is bad_default\n\ntry:\n    Required()\nexcept TypeError:\n    missing_required = True\nelse:\n    missing_required = False\n\nassert missing_required"
+    },
+    "prevention/attrs/586/memory/1": {
+      "code": "import attr\n\nclass BadEq:\n    def __eq__(self, other):\n        raise AssertionError(\"default comparison should not be invoked during class creation\")\n\nsentinel = BadEq()\n\n@attr.s(auto_attribs=True)\nclass Example:\n    value: BadEq = sentinel\n\ninstance = Example()\nassert instance.value is sentinel"
+    },
+    "prevention/attrs/586/memory/2": {
+      "code": "import attr\n\nclass BadDefault:\n    def __eq__(self, other):\n        raise AssertionError(\"default comparison should not be used during class creation\")\n\nbad = BadDefault()\n\n@attr.s(auto_attribs=True)\nclass Example:\n    x: object = bad\n\ninstance = Example()\nassert instance.x is bad"
+    },
+    "prevention/attrs/586/memory/3": {
+      "code": "import attr\n\nclass RaisingEq:\n    def __eq__(self, other):\n        raise AssertionError(\"default equality should not be called during class creation\")\n\nsentinel = RaisingEq()\n\n@attr.s(auto_attribs=True)\nclass Example:\n    value: RaisingEq = sentinel\n\ninstance = Example()\nassert instance.value is sentinel\nassert attr.fields(Example)[0].default is sentinel"
+    },
+    "prevention/attrs/586/plain/1": {
+      "code": "import attr\n\nclass Base:\n    token = \"base\"\n\n@attr.s(auto_attribs=True)\nclass Child(Base):\n    token: int\n    count: int = 2\n\nobj = Child(10)\nassert obj.token == 10\nassert obj.count == 2\nassert Child.token == \"base\"\n"
+    },
+    "prevention/attrs/586/plain/2": {
+      "code": "import attr\n\nclass Parent:\n    x = 5\n\n@attr.s(auto_attribs=True)\nclass Child(Parent):\n    x: int\n\nchild = Child(7)\nassert child.x == 7\nassert Parent.x == 5\nassert Child(8).x == 8\n"
+    },
+    "prevention/attrs/586/plain/3": {
+      "code": "import attr\n\n@attr.s(on_setattr=attr.setters.validate)\nclass Base:\n    x = attr.ib(validator=attr.validators.instance_of(int))\n\n@attr.s\nclass Child(Base):\n    y = attr.ib()\n\nbase = Base(1)\nraised = False\ntry:\n    base.x = 'bad'\nexcept TypeError:\n    raised = True\nassert raised\n\nchild = Child(1, 'ok')\nchild.x = 'bad'\nchild.y = 2\nassert child.x == 'bad'\nassert child.y == 2\n"
+    },
+    "prevention/attrs/675/behavior/3": {
+      "code": "import attr\n\n@attr.define\nclass DefaultOnSetattr:\n    x: int = attr.field(converter=int)\n\n@attr.define(on_setattr=attr.setters.NO_OP)\nclass ExplicitNoOpOnSetattr:\n    x: int = attr.field(converter=int)\n\nconverted = DefaultOnSetattr(\"1\")\nassert converted.x == 1\nconverted.x = \"2\"\nassert converted.x == 2\nassert isinstance(converted.x, int)\n\nnot_converted = ExplicitNoOpOnSetattr(\"1\")\nassert not_converted.x == 1\nnot_converted.x = \"2\"\nassert not_converted.x == \"2\"\nassert not isinstance(not_converted.x, int)\n"
+    },
+    "prevention/attrs/675/both/1": {
+      "code": "import attr\n\n@attr.define\nclass NoParens:\n    value = attr.field()\n\n@attr.define()\nclass WithParens:\n    value = attr.field()\n\n@attr.define()\nclass Annotated:\n    value: int\n\nleft = NoParens(3)\nright = WithParens(3)\nnearby = Annotated(3)\n\nassert left.value == right.value == nearby.value == 3\nassert left == NoParens(3)\nassert right == WithParens(3)\n"
+    },
+    "prevention/attrs/675/both/2": {
+      "code": "import attr\n\n@attr.define\nclass BareDecorator:\n    x = attr.field()\n    y = attr.field(default=3)\n\n@attr.define()\nclass CalledDecorator:\n    x = attr.field()\n    y = attr.field(default=3)\n\nbare = BareDecorator(10)\ncalled = CalledDecorator(10)\n\nassert bare.x == called.x == 10\nassert bare.y == called.y == 3\nassert attr.fields_dict(BareDecorator).keys() == attr.fields_dict(CalledDecorator).keys() == {\"x\", \"y\"}\n\nbare2 = BareDecorator(5, 7)\ncalled2 = CalledDecorator(5, 7)\nassert (bare2.x, bare2.y) == (called2.x, called2.y) == (5, 7)\n"
+    },
+    "prevention/attrs/675/both/3": {
+      "code": "import attr\n\n@attr.define()\nclass ExplicitField:\n    x = attr.field(converter=int)\n\n@attr.define()\nclass AnnotatedField:\n    x: int = attr.field(converter=int)\n\nexplicit = ExplicitField(\"3\")\nannotated = AnnotatedField(\"3\")\n\nassert explicit.x == 3\nassert annotated.x == 3\nassert explicit.x == annotated.x\n\nexplicit.x = \"4\"\nannotated.x = \"4\"\n\nassert explicit.x == 4\nassert annotated.x == 4\nassert explicit.x == annotated.x\n"
+    },
+    "prevention/attrs/675/memory/1": {
+      "code": "import attr\n\n@attr.define()\nclass Item:\n    name = attr.field(default=\"x\")\n    count = attr.field(default=2)\n\nitem = Item()\nassert item.name == \"x\"\nassert item.count == 2\nassert attr.asdict(item) == {\"name\": \"x\", \"count\": 2}\n"
+    },
+    "prevention/attrs/675/memory/3": {
+      "code": "import attr\n\n@attr.define()\nclass Item:\n    count = attr.field(converter=int)\n    label = attr.field(default=\"ok\")\n\nitem = Item(\"2\")\nassert item.count == 2\nassert item.label == \"ok\"\nassert [a.name for a in attr.fields(Item)] == [\"count\", \"label\"]\n\nitem.count = \"5\"\nassert item.count == 5\n"
+    },
+    "prevention/attrs/675/plain/1": {
+      "code": "import attr\n\n@attr.define\nclass Point:\n    x: int\n    y: int = 2\n\np = Point(1)\nassert (p.x, p.y) == (1, 2)\nassert Point(1, 2) == Point(1, 2)\n"
+    },
+    "prevention/attrs/675/plain/2": {
+      "code": "import attr\n\n@attr.define(frozen=True)\nclass Base:\n    x: int\n\nraised = False\ntry:\n    @attr.define(on_setattr=attr.setters.validate)\n    class Child(Base):\n        y: int\nexcept ValueError:\n    raised = True\n\nassert raised"
+    },
+    "prevention/attrs/675/plain/3": {
+      "code": "import attr\n\nseen = []\n\ndef to_int(value):\n    seen.append(value)\n    return int(value)\n\n@attr.define\nclass Item:\n    count: int = attr.field(converter=to_int)\n\nitem = Item(\"5\")\nassert item.count == 5\n\nitem.count = \"6\"\nassert item.count == 6\nassert seen == [\"5\", \"6\"]\n"
+    },
+    "prevention/attrs/684/behavior/1": {
+      "code": "import attr\n\n@attr.s\nclass Base:\n    x = attr.ib()\n\n@attr.s\nclass Child(Base):\n    y = attr.ib(default=2)\n\nbase_fields = attr.fields(Base)\nchild_fields = attr.fields(Child)\n\nassert tuple(a.name for a in base_fields) == (\"x\",)\nassert tuple(a.name for a in child_fields) == (\"x\", \"y\")\nassert child_fields[0].inherited is True\nassert child_fields[1].inherited is False\nassert child_fields[0].name == base_fields[0].name"
+    },
+    "prevention/attrs/684/behavior/2": {
+      "code": "import attr\n\n@attr.s\nclass Empty:\n    pass\n\n@attr.s\nclass One:\n    x = attr.ib()\n\nempty_fields = attr.fields(Empty)\none_fields = attr.fields(One)\n\nassert empty_fields == ()\nassert isinstance(one_fields, tuple)\nassert len(one_fields) == 1\nassert one_fields[0].name == \"x\""
+    },
+    "prevention/attrs/684/behavior/3": {
+      "code": "import pickle\nimport attr\n\n@attr.s\nclass Sample:\n    omitted = attr.ib()\n    explicit_empty = attr.ib(metadata={})\n    tagged = attr.ib(metadata={\"flag\": True})\n\nfields = attr.fields(Sample)\nby_name = {f.name: f for f in fields}\n\nassert dict(by_name[\"omitted\"].metadata) == {}\nassert dict(by_name[\"explicit_empty\"].metadata) == {}\nassert dict(by_name[\"tagged\"].metadata) == {\"flag\": True}\n\nfor name in (\"omitted\", \"explicit_empty\", \"tagged\"):\n    restored = pickle.loads(pickle.dumps(by_name[name]))\n    assert restored == by_name[name]\n    assert dict(restored.metadata) == dict(by_name[name].metadata)\n\nassert by_name[\"omitted\"] == by_name[\"explicit_empty\"].evolve(name=\"omitted\")\n"
+    },
+    "prevention/attrs/684/both/1": {
+      "code": "import attr\n\n@attr.s\nclass Base:\n    x = attr.ib(default=1)\n    y = attr.ib(default=2)\n\n@attr.s\nclass Child(Base):\n    z = attr.ib(default=3)\n\n@attr.s\nclass Different:\n    x = attr.ib(default=9)\n\nbase_x, base_y = attr.fields(Base)\nchild_x, child_y, child_z = attr.fields(Child)\n(diff_x,) = attr.fields(Different)\n\nassert base_x.inherited is False\nassert child_x.inherited is True\nassert child_x == base_x\nassert hash(child_x) == hash(base_x)\n\nassert child_y.inherited is True\nassert child_y == base_y\nassert hash(child_y) == hash(base_y)\n\nassert diff_x != base_x\nassert child_z.inherited is False\n"
+    },
+    "prevention/attrs/684/both/2": {
+      "code": "import attr\n\n\n@attr.s\nclass Base:\n    x = attr.ib(default=1)\n\n\n@attr.s\nclass Child(Base):\n    pass\n\n\n@attr.s\nclass Different:\n    x = attr.ib(default=2)\n\n\nbase_x = attr.fields(Base)[0]\nchild_x = attr.fields(Child)[0]\ndifferent_x = attr.fields(Different)[0]\n\nassert base_x.inherited is False\nassert child_x.inherited is True\nassert base_x == child_x\nassert hash(base_x) == hash(child_x)\nassert base_x != different_x\n"
+    },
+    "prevention/attrs/684/both/3": {
+      "code": "import pickle\nimport attr\n\n@attr.s\nclass Base:\n    x = attr.ib()\n    y = attr.ib(default=2)\n\n@attr.s\nclass Child(Base):\n    z = attr.ib(default=3)\n\nbase_x, base_y = attr.fields(Base)\nchild_x, child_y, child_z = attr.fields(Child)\n\n# Inherited copies describe the same field definition as on the base class.\nassert child_x == base_x\nassert hash(child_x) == hash(base_x)\nassert child_y == base_y\nassert hash(child_y) == hash(base_y)\n\n# A different field must still remain distinguishable.\nassert child_z != base_x\n\n# This relationship should survive a supported serialization round-trip.\nrestored_x = pickle.loads(pickle.dumps(child_x))\nassert restored_x == base_x\nassert hash(restored_x) == hash(base_x)\n"
+    },
+    "prevention/attrs/684/memory/1": {
+      "code": "import attr\n\n@attr.s\nclass Base:\n    x = attr.ib(default=1)\n    y = attr.ib(default=2)\n\n@attr.s\nclass Child(Base):\n    z = attr.ib(default=3)\n\nbase_x, base_y = attr.fields(Base)\nchild_x, child_y, child_z = attr.fields(Child)\n\nassert child_x.name == 'x'\nassert child_x.inherited is True\nassert base_x.inherited is False\nassert child_x == base_x\nassert hash(child_x) == hash(base_x)\nassert child_y == base_y\nassert hash(child_y) == hash(base_y)\nassert child_z.name == 'z'\nassert child_z.inherited is False\n"
+    },
+    "prevention/attrs/684/memory/2": {
+      "code": "import attr\n\n@attr.s\nclass Base:\n    x = attr.ib()\n\n@attr.s\nclass Child(Base):\n    pass\n\nbase_field = attr.fields(Base).x\nchild_field = attr.fields(Child).x\n\nassert base_field.inherited is False\nassert child_field.inherited is True\nassert base_field == child_field\nassert hash(base_field) == hash(child_field)\n"
+    },
+    "prevention/attrs/684/memory/3": {
+      "code": "import attr\n\n@attr.s\nclass Base:\n    x = attr.ib(default=1)\n\n@attr.s\nclass Child(Base):\n    y = attr.ib(default=2)\n\nbase_x = attr.fields(Base).x\nchild_x = attr.fields(Child).x\nchild_y = attr.fields(Child).y\n\nassert base_x.name == \"x\"\nassert child_x.name == \"x\"\nassert child_y.name == \"y\"\nassert child_x == base_x\nassert hash(child_x) == hash(base_x)\nassert child_x.inherited is True\nassert base_x.inherited is False\n"
+    },
+    "prevention/attrs/684/plain/1": {
+      "code": "import attr\n\n@attr.s\nclass Example:\n    x = attr.ib(default=1, metadata={\"role\": \"id\"})\n    y = attr.ib(default=2)\n\nfields = attr.fields(Example)\n\nassert isinstance(fields, tuple)\nassert [attribute.name for attribute in fields] == [\"x\", \"y\"]\nassert fields[0].default == 1\nassert fields[0].metadata[\"role\"] == \"id\"\n"
+    },
+    "prevention/attrs/684/plain/2": {
+      "code": "import attr\n\n@attr.s\nclass Empty:\n    pass\n\nfields = attr.fields(Empty)\nassert fields == ()\nassert isinstance(fields, tuple)\n"
+    },
+    "prevention/attrs/704/behavior/1": {
+      "code": "import attr\n\n@attr.s(frozen=True)\nclass Point:\n    x = attr.ib()\n    y = attr.ib()\n\n@attr.s\nclass Container:\n    items = attr.ib()\n    markers = attr.ib()\n\np = Point(1, 2)\nobj = Container(items=(p, 3), markers={p})\n\ndefault_result = attr.astuple(obj)\nretained_result = attr.astuple(obj, retain_collection_types=True)\n\nassert isinstance(default_result, tuple)\nassert isinstance(retained_result, tuple)\n\n# Nested attrs instances should recurse in both cases.\nassert default_result[0][0] == (1, 2)\nassert next(iter(retained_result[1])) == (1, 2)\n\n# Default recursion normalizes tuple/set attributes to list.\nassert isinstance(default_result[0], list)\nassert isinstance(default_result[1], list)\n\n# retain_collection_types preserves the original collection types.\nassert isinstance(retained_result[0], tuple)\nassert isinstance(retained_result[1], set)\n\n# Plain values are preserved regardless of collection retention.\nassert default_result[0][1] == retained_result[0][1] == 3\n"
+    },
+    "prevention/attrs/704/behavior/2": {
+      "code": "import attr\n\n@attr.s\nclass Leaf:\n    x = attr.ib()\n\n@attr.s\nclass Box:\n    items = attr.ib()\n\nempty = Box(())\nfilled = Box((Leaf(1),))\n\n# Default recursion converts tuples to lists.\nassert attr.astuple(empty) == ([],)\nassert attr.astuple(filled) == ([(1,)],)\n\n# With retain_collection_types=True, even an empty tuple must stay a tuple.\nempty_retained = attr.astuple(empty, retain_collection_types=True)\nfilled_retained = attr.astuple(filled, retain_collection_types=True)\nassert empty_retained == ((),)\nassert filled_retained == (((1,),),)\n\n# Nearby contrasting case: list input is still a list either way.\nlist_box = Box([Leaf(2)])\nassert attr.astuple(list_box) == ([(2,)],)\nassert attr.astuple(list_box, retain_collection_types=True) == ([(2,)],)\n"
+    },
+    "prevention/attrs/704/both/1": {
+      "code": "import attr\n\n@attr.s(frozen=True)\nclass Item:\n    value = attr.ib()\n\n@attr.s\nclass Box:\n    frozen_items = attr.ib()\n    mutable_items = attr.ib()\n    single_item = attr.ib()\n\nbox = Box(\n    frozen_items=frozenset([Item(1)]),\n    mutable_items=set([Item(2)]),\n    single_item=Item(3),\n)\n\n# Omitting retain_collection_types should match passing False explicitly.\ndefault_result = attr.astuple(box)\nexplicit_false = attr.astuple(box, retain_collection_types=False)\nassert default_result == explicit_false\n\n# Recursive conversion should normalize both frozenset and set fields to lists.\nassert isinstance(default_result[0], list)\nassert isinstance(default_result[1], list)\nassert default_result[0] == [(1,)]\nassert default_result[1] == [(2,)]\nassert default_result[2] == (3,)\n\n# With retention enabled, the original collection types should be preserved.\nretained = attr.astuple(box, retain_collection_types=True)\nassert isinstance(retained[0], frozenset)\nassert isinstance(retained[1], set)\nassert retained[0] == frozenset([(1,)])\nassert retained[1] == set([(2,)])\nassert retained[2] == (3,)\n"
+    },
+    "prevention/attrs/704/both/2": {
+      "code": "import attr\n\n@attr.s\nclass Box:\n    items = attr.ib()\n\nfrozen = Box(frozenset([1, 2]))\nmutable = Box(set([1, 2]))\n\nfrozen_default = attr.astuple(frozen)\nmutable_default = attr.astuple(mutable)\n\nassert isinstance(frozen_default, tuple)\nassert isinstance(mutable_default, tuple)\nassert isinstance(frozen_default[0], list), frozen_default\nassert isinstance(mutable_default[0], list), mutable_default\nassert set(frozen_default[0]) == {1, 2}\nassert set(mutable_default[0]) == {1, 2}\n\nfrozen_retained = attr.astuple(frozen, retain_collection_types=True)\nmutable_retained = attr.astuple(mutable, retain_collection_types=True)\n\nassert isinstance(frozen_retained[0], frozenset), frozen_retained\nassert isinstance(mutable_retained[0], set), mutable_retained\nassert set(frozen_retained[0]) == set(frozen_default[0])\nassert set(mutable_retained[0]) == set(mutable_default[0])"
+    },
+    "prevention/attrs/704/both/3": {
+      "code": "import attr\n\n@attr.s\nclass Inner:\n    values = attr.ib()\n\n@attr.s\nclass Outer:\n    inner = attr.ib()\n\nfrozen_case = Outer(Inner(frozenset([1, 2])))\nmutable_case = Outer(Inner(set([1, 2])))\n\nconverted_frozen = attr.astuple(frozen_case, recurse=True, retain_collection_types=False)\nconverted_mutable = attr.astuple(mutable_case, recurse=True, retain_collection_types=False)\npreserved_frozen = attr.astuple(frozen_case, recurse=True, retain_collection_types=True)\npreserved_mutable = attr.astuple(mutable_case, recurse=True, retain_collection_types=True)\n\nassert isinstance(converted_frozen[0][0], list), converted_frozen\nassert isinstance(converted_mutable[0][0], list), converted_mutable\nassert set(converted_frozen[0][0]) == {1, 2}\nassert set(converted_mutable[0][0]) == {1, 2}\nassert isinstance(preserved_frozen[0][0], frozenset), preserved_frozen\nassert isinstance(preserved_mutable[0][0], set), preserved_mutable"
+    },
+    "prevention/attrs/704/plain/1": {
+      "code": "import attr\n\n@attr.s\nclass Leaf:\n    value = attr.ib()\n\n@attr.s\nclass Container:\n    child = attr.ib()\n    items = attr.ib()\n    mapping = attr.ib()\n\ninst = Container(Leaf(1), (Leaf(2), 3), {\"k\": Leaf(4)})\nresult = attr.astuple(inst)\n\nassert result == ((1,), [(2,), 3], {\"k\": (4,)})\nassert isinstance(result[1], list)\n"
+    },
+    "prevention/attrs/704/plain/2": {
+      "code": "import attr\n\n@attr.s\nclass Container:\n    items = attr.ib()\n    mapping = attr.ib()\n\nvalue = Container(items=(), mapping={})\nresult = attr.astuple(value, tuple_factory=list, retain_collection_types=True)\n\nassert result == [(), {}]\nassert isinstance(result, list)\nassert isinstance(result[0], tuple)\nassert isinstance(result[1], dict)\n"
+    },
+    "prevention/attrs/718/both/1": {
+      "code": "import attr\n\n@attr.s(slots=True)\nclass Base:\n    x = attr.ib()\n\n@attr.s(slots=True)\nclass InheritedX(Base):\n    y = attr.ib()\n\n@attr.s(slots=True)\nclass RedeclaredX(Base):\n    x = attr.ib()\n    y = attr.ib()\n\n# Nearby control case: omitting the field in the subclass should keep using Base's slot.\nassert InheritedX.x is Base.x\n\n# Redeclaring the same field in a slotted subclass should still reuse the inherited slot.\nassert RedeclaredX.x is Base.x\n\nobj = RedeclaredX(1, 2)\nassert obj.x == 1\nassert Base.x.__get__(obj, Base) == 1\nassert RedeclaredX.x.__get__(obj, RedeclaredX) == 1\n\n# Updating through either descriptor must affect the same stored value.\nBase.x.__set__(obj, 3)\nassert obj.x == 3\nassert RedeclaredX.x.__get__(obj, RedeclaredX) == 3\n\nRedeclaredX.x.__set__(obj, 4)\nassert obj.x == 4\nassert Base.x.__get__(obj, Base) == 4\n"
+    },
+    "prevention/attrs/718/both/3": {
+      "code": "import attr\n\n@attr.s(slots=True)\nclass Base:\n    x = attr.ib()\n\n@attr.s(slots=True)\nclass Child(Base):\n    x = attr.ib(default=10)\n    y = attr.ib(default=20)\n\n# Omitting the redeclared field should use the subclass default.\na = Child()\nassert (a.x, a.y) == (10, 20)\n\n# Passing the redeclared field explicitly should override that default.\nb = Child(x=5)\nassert (b.x, b.y) == (5, 20)\n\n# Redeclaring a slotted field in a subclass must reuse the inherited slot.\nassert Child.x is Base.x\n\n# The shared descriptor should observe the same stored value in both cases.\nassert Base.x.__get__(a, Child) == 10\nassert Base.x.__get__(b, Child) == 5\n"
+    },
+    "prevention/attrs/718/memory/1": {
+      "code": "import attr\n\n@attr.s(slots=True)\nclass Base(object):\n    x = attr.ib()\n\n@attr.s(slots=True)\nclass Child(Base):\n    x = attr.ib()\n\nc = Child(7)\nassert c.x == 7\nassert Child.x is Base.x\nassert \"x\" not in getattr(Child, \"__slots__\", ())\n"
+    },
+    "prevention/attrs/718/memory/2": {
+      "code": "import attr\n\n@attr.s(slots=True)\nclass Base:\n    x = attr.ib()\n\n@attr.s(slots=True)\nclass Child(Base):\n    x = attr.ib()\n\nc = Child(7)\nassert c.x == 7\nassert 'x' not in getattr(Child, '__slots__', ())\nassert Base.__dict__['x'] is Child.__dict__['x']\n"
+    },
+    "prevention/attrs/718/memory/3": {
+      "code": "import attr\n\n@attr.s(slots=True)\nclass Base:\n    x = attr.ib()\n\n    def read_through_base_descriptor(self):\n        return Base.x.__get__(self, Base)\n\n@attr.s(slots=True)\nclass Child(Base):\n    x = attr.ib()\n    y = attr.ib(default=0)\n\nc = Child(10, 20)\n\nassert [a.name for a in attr.fields(Child)] == [\"x\", \"y\"]\nassert c.x == 10\nassert c.read_through_base_descriptor() == 10\nassert Child.x is Base.x"
+    },
+    "prevention/attrs/718/plain/2": {
+      "code": "import weakref\nimport attr\n\nclass WeakBase(object):\n    __slots__ = (\"__weakref__\",)\n\n@attr.s(slots=True)\nclass Child(WeakBase):\n    value = attr.ib()\n\nobj = Child(42)\nref = weakref.ref(obj)\nassert ref() is obj\nassert obj.value == 42\n"
+    },
+    "prevention/attrs/760/behavior/1": {
+      "code": "import attr\n\n@attr.s\nclass HiddenAndDefaulted:\n    hidden = attr.ib(init=False)\n    defaulted = attr.ib(init=False, default=5)\n    required = attr.ib()\n\n@attr.s\nclass PublicDefault:\n    value = attr.ib(default=5)\n\nobj = HiddenAndDefaulted(9)\nassert obj.required == 9\nassert obj.defaulted == 5\nassert not hasattr(obj, \"hidden\")\n\nimplicit = PublicDefault()\nexplicit = PublicDefault(7)\nassert implicit.value == 5\nassert explicit.value == 7\n"
+    },
+    "prevention/attrs/760/behavior/2": {
+      "code": "import attr\n\n@attr.s\nclass WithoutDefault:\n    x = attr.ib(init=False)\n\n@attr.s\nclass WithDefault:\n    x = attr.ib(init=False, default=0)\n\n# Boundary: init=False alone omits the attribute from initialization,\n# but adding a default should still initialize it.\na = WithoutDefault()\nb = WithDefault()\n\nassert not hasattr(a, \"x\")\nassert b.x == 0\n\n# Nearby contrasting case: an explicit non-default value must also be applied.\n@attr.s\nclass WithExplicitDefault:\n    x = attr.ib(init=False, default=5)\n\nc = WithExplicitDefault()\nassert c.x == 5\nassert b.x != c.x"
+    },
+    "prevention/attrs/760/plain/1": {
+      "code": "import attr\n\n@attr.s\nclass Example:\n    x = attr.ib()\n    y = attr.ib(init=False)\n\nobj = Example(5)\nassert obj.x == 5\n\ntry:\n    Example(5, 9)\n    assert False, \"init=False fields without defaults must not be accepted by __init__\"\nexcept TypeError:\n    pass\n"
+    },
+    "prevention/attrs/760/plain/2": {
+      "code": "import attr\n\n@attr.s\nclass Example:\n    visible = attr.ib()\n    hidden = attr.ib(init=False)\n\nobj = Example(5)\nassert obj.visible == 5\ntry:\n    obj.hidden\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError(\"attr.ib(init=False) without a default should not be initialized or required\")\n"
+    },
+    "prevention/attrs/760/plain/3": {
+      "code": "import attr\n\ntry:\n    @attr.s(frozen=True)\n    class Example:\n        x = attr.ib(on_setattr=attr.setters.validate)\nexcept ValueError as e:\n    message = str(e)\nelse:\n    raise AssertionError(\"Expected frozen class creation to fail when attr.ib uses on_setattr\")\n\nassert \"Frozen classes can't use on_setattr.\" in message"
+    },
+    "prevention/attrs/770/behavior/1": {
+      "code": "import attr\nfrom collections import OrderedDict\n\n# Invariant: a list of attribute names acts like implicit attr.ib() definitions,\n# and an ordered mapping keeps that explicit attribute order for positional init.\nPairFromList = attr.make_class(\"PairFromList\", [\"x\", \"y\"])\nPairFromDict = attr.make_class(\n    \"PairFromDict\", OrderedDict([(\"x\", attr.ib()), (\"y\", attr.ib())])\n)\nReversedPair = attr.make_class(\n    \"ReversedPair\", OrderedDict([(\"y\", attr.ib()), (\"x\", attr.ib())])\n)\n\np1 = PairFromList(1, 2)\np2 = PairFromDict(1, 2)\np3 = ReversedPair(1, 2)\n\nassert (p1.x, p1.y) == (1, 2)\nassert (p2.x, p2.y) == (1, 2)\nassert (p1.x, p1.y) == (p2.x, p2.y)\nassert (p3.y, p3.x) == (1, 2)\nassert (p3.x, p3.y) != (p2.x, p2.y)\n"
+    },
+    "prevention/attrs/770/behavior/2": {
+      "code": "import attr\n\nEmptyFromList = attr.make_class(\"EmptyFromList\", [])\nEmptyFromTuple = attr.make_class(\"EmptyFromTuple\", ())\n\nassert attr.asdict(EmptyFromList()) == {}\nassert attr.asdict(EmptyFromTuple()) == {}\nassert len(attr.fields(EmptyFromList)) == 0\nassert len(attr.fields(EmptyFromTuple)) == 0\n\nOneFromList = attr.make_class(\"OneFromList\", [\"x\"])\nOneFromTuple = attr.make_class(\"OneFromTuple\", (\"x\",))\n\nassert attr.asdict(OneFromList(3)) == {\"x\": 3}\nassert attr.asdict(OneFromTuple(3)) == {\"x\": 3}\nassert [f.name for f in attr.fields(OneFromList)] == [f.name for f in attr.fields(OneFromTuple)] == [\"x\"]\n"
+    },
+    "prevention/attrs/770/behavior/3": {
+      "code": "import attr\n\n@attr.s\nclass Base:\n    x = attr.ib()\n\nFromList = attr.make_class(\"FromList\", [\"y\"], bases=(Base,))\nFromDict = attr.make_class(\"FromDict\", {\"y\": attr.ib()}, bases=(Base,))\n\nlist_obj = FromList(1, 2)\ndict_obj = FromDict(1, 2)\n\nassert attr.astuple(list_obj) == (1, 2)\nassert attr.astuple(dict_obj) == (1, 2)\n\nassert attr.astuple(attr.evolve(list_obj, x=10)) == (10, 2)\nassert attr.astuple(attr.evolve(list_obj, y=20)) == (1, 20)\nassert attr.astuple(attr.evolve(dict_obj, x=10)) == (10, 2)\nassert attr.astuple(attr.evolve(dict_obj, y=20)) == (1, 20)\n"
+    },
+    "prevention/attrs/770/both/1": {
+      "code": "import attr\n\nPlain = attr.make_class(\"Plain\", [\"value\"], bases=(list,))\nAliased = attr.make_class(\"Aliased\", [\"value\"], bases=(list[int],))\n\nplain = Plain(1)\naliased = Aliased(1)\n\nplain.append(\"x\")\naliased.append(\"x\")\n\nassert Plain.__bases__ == (list,)\nassert Aliased.__bases__ == Plain.__bases__\nassert isinstance(aliased, list)\nassert list(aliased) == list(plain) == [\"x\"]\nassert aliased.value == plain.value == 1"
+    },
+    "prevention/attrs/770/both/2": {
+      "code": "import attr\nfrom typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\n\nclass Base(Generic[T]):\n    def inherited(self):\n        return Base in type(self).__mro__\n\nclass Ref(Base[int]):\n    pass\n\nMade = attr.make_class(\"Made\", [\"value\"], bases=(Base[int],))\nPlain = attr.make_class(\"Plain\", [\"value\"], bases=(Base,))\n\nmade = Made(1)\nplain = Plain(2)\n\nassert made.inherited() is True\nassert plain.inherited() is True\nassert isinstance(made, Base)\nassert isinstance(plain, Base)\nassert Made.__mro__[1] is Ref.__mro__[1] is Base\nassert getattr(Made, \"__orig_bases__\", None) == getattr(Ref, \"__orig_bases__\", None)\nassert getattr(Made, \"__orig_bases__\", None) != getattr(Plain, \"__orig_bases__\", None)"
+    },
+    "prevention/attrs/770/both/3": {
+      "code": "import attr\nfrom typing import Generic, TypeVar, get_args, get_origin\n\nT = TypeVar(\"T\")\n\nclass Base(Generic[T]):\n    pass\n\nclass Expected(Base[int]):\n    pass\n\nParam = attr.make_class(\"Param\", [\"value\"], bases=(Base[int],))\nPlain = attr.make_class(\"Plain\", [\"value\"], bases=(Base,))\n\nparam = Param(1)\nplain = Plain(2)\n\nassert isinstance(param, Base)\nassert isinstance(plain, Base)\nassert attr.fields(Param)[0].name == \"value\"\nassert Param.__bases__ == Expected.__bases__ == (Base,)\nassert get_origin(Param.__orig_bases__[0]) is Base\nassert get_args(Param.__orig_bases__[0]) == (int,)\nassert Plain.__bases__ == (Base,)\n"
+    },
+    "prevention/attrs/770/memory/1": {
+      "code": "import attr\nfrom typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\n\nclass Box(Generic[T]):\n    pass\n\nMade = attr.make_class(\"Made\", [\"value\"], bases=(Box[int],))\nobj = Made(42)\n\nassert obj.value == 42\nassert Made.__bases__ == (Box,)\nassert issubclass(Made, Box)\n"
+    },
+    "prevention/attrs/770/memory/2": {
+      "code": "import attr\nfrom typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\n\nclass Base(Generic[T]):\n    pass\n\nMade = attr.make_class(\"Made\", [\"value\"], bases=(Base[int],))\nobj = Made(1)\n\nassert issubclass(Made, Base)\nassert isinstance(obj, Base)\nassert obj.value == 1\n"
+    },
+    "prevention/attrs/770/memory/3": {
+      "code": "import attr\nfrom typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\n\nclass Base(Generic[T]):\n    def kind(self):\n        return \"base\"\n\nCreated = attr.make_class(\"Created\", [\"value\"], bases=(Base[int],))\ninstance = Created(42)\n\nassert issubclass(Created, Base)\nassert instance.kind() == \"base\"\nassert attr.fields(Created)[0].name == \"value\"\nassert Created.__orig_bases__ == (Base[int],)"
+    },
+    "prevention/attrs/770/plain/1": {
+      "code": "import attr\n\nclass Base(object):\n    def marker(self):\n        return \"base-method\"\n\nPoint = attr.make_class(\n    \"Point\",\n    {\n        \"x\": attr.ib(),\n        \"y\": attr.ib(default=2),\n    },\n    bases=(Base,),\n)\n\np = Point(x=1)\nq = Point(x=1)\n\nassert isinstance(p, Base)\nassert p.marker() == \"base-method\"\nassert (p.x, p.y) == (1, 2)\nassert p == q\n"
+    },
+    "prevention/attrs/782/behavior/1": {
+      "code": "import attr\nimport typing\n\n@attr.s(auto_attribs=True)\nclass DirectClassVar:\n    kept: int\n    ignored: typing.ClassVar[int] = 10\n\n@attr.s(auto_attribs=True)\nclass QuotedClassVar:\n    kept: int\n    ignored: \"typing.ClassVar[int]\" = 20\n\n# A normal annotation becomes an attrs field.\nassert [a.name for a in attr.fields(DirectClassVar)] == [\"kept\"]\nassert [a.name for a in attr.fields(QuotedClassVar)] == [\"kept\"]\n\n# ClassVars are still plain class attributes and not constructor parameters.\nd = DirectClassVar(1)\nq = QuotedClassVar(2)\nassert d.kept == 1 and q.kept == 2\nassert d.ignored == 10 and q.ignored == 20\n"
+    },
+    "prevention/attrs/782/behavior/2": {
+      "code": "import attr\nimport typing\n\n@attr.s(auto_attribs=True)\nclass UnquotedClassVar:\n    ignored: typing.ClassVar[int] = 10\n    kept: int = 1\n\n@attr.s(auto_attribs=True)\nclass QuotedClassVar:\n    ignored: \"typing.ClassVar[int]\" = 10\n    kept: int = 1\n\nassert [f.name for f in attr.fields(UnquotedClassVar)] == [\"kept\"]\nassert [f.name for f in attr.fields(QuotedClassVar)] == [\"kept\"]\n\nu = UnquotedClassVar(7)\nq = QuotedClassVar(8)\nassert (u.kept, u.ignored) == (7, 10)\nassert (q.kept, q.ignored) == (8, 10)\n"
+    },
+    "prevention/attrs/782/behavior/3": {
+      "code": "import typing\nimport attr\n\n@attr.s(auto_attribs=True)\nclass DirectClassVar:\n    x: int\n    y: typing.ClassVar[int] = 10\n\n@attr.s(auto_attribs=True)\nclass QuotedClassVar:\n    x: int\n    y: 'typing.ClassVar[int]' = 10\n\n# ClassVar members should not become attrs fields, regardless of whether\n# the annotation is direct or written as a string.\nassert [a.name for a in attr.fields(DirectClassVar)] == [\"x\"]\nassert [a.name for a in attr.fields(QuotedClassVar)] == [\"x\"]\n\n# Both classes should initialize from only the real attribute.\nd = DirectClassVar(1)\nq = QuotedClassVar(1)\nassert d.x == q.x == 1\nassert d.y == q.y == 10\n\n# Supplying the ClassVar as if it were an instance field must fail.\nfor cls in (DirectClassVar, QuotedClassVar):\n    try:\n        cls(1, 20)\n    except TypeError:\n        pass\n    else:\n        raise AssertionError(\"ClassVar was incorrectly treated as an __init__ field\")\n"
+    },
+    "prevention/attrs/782/both/1": {
+      "code": "import attr\nimport typing_extensions\n\n@attr.s(auto_attribs=True)\nclass SharedConfig:\n    shared: \"typing_extensions.ClassVar[int]\" = 7\n    value: int = 0\n\n@attr.s(auto_attribs=True)\nclass PerInstance:\n    shared: \"int\" = 7\n    value: int = 0\n\nshared_obj = SharedConfig(value=3)\nassert shared_obj.value == 3\nassert shared_obj.shared == 7\nassert \"shared\" not in shared_obj.__dict__, shared_obj.__dict__\n\ntry:\n    SharedConfig(shared=9, value=3)\n    raise AssertionError(\"ClassVar annotation should exclude 'shared' from __init__\")\nexcept TypeError:\n    pass\n\nper_obj = PerInstance(shared=9, value=3)\nassert per_obj.shared == 9\nassert per_obj.value == 3\nassert per_obj.__dict__[\"shared\"] == 9\n"
+    },
+    "prevention/attrs/782/both/2": {
+      "code": "import attr\nimport typing_extensions\n\n@attr.s(auto_attribs=True)\nclass WithStringClassVar:\n    shared: \"typing_extensions.ClassVar[int]\" = 10\n    value: int = 0\n\n@attr.s(auto_attribs=True)\nclass WithNormalAttribute:\n    shared: int = 10\n    value: int = 0\n\nitem = WithStringClassVar(value=5)\nassert item.value == 5\nassert item.shared == 10\n\ntry:\n    WithStringClassVar(shared=20, value=5)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"string-annotated ClassVar was incorrectly accepted by __init__\")\n\nnormal = WithNormalAttribute(shared=20, value=5)\nassert normal.shared == 20\nassert normal.value == 5"
+    },
+    "prevention/attrs/782/memory/1": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Example:\n    x: int\n    shared: \"typing_extensions.ClassVar[int]\" = 5\n\nobj = Example(10)\nassert obj.x == 10\nassert Example.shared == 5\nassert obj.shared == 5\n\ntry:\n    Example(10, 20)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"ClassVar field was incorrectly included in __init__\")\n"
+    },
+    "prevention/attrs/782/memory/2": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Example:\n    value: int\n    shared: 'typing_extensions.ClassVar[int]' = 5\n\nobj = Example(3)\nassert obj.value == 3\nassert Example.shared == 5\nassert 'shared' not in vars(obj)\n\ntry:\n    Example(3, 9)\nexcept TypeError:\n    pass\nelse:\n    assert False, 'ClassVar field should not be accepted by the generated constructor'\n"
+    },
+    "prevention/attrs/782/memory/3": {
+      "code": "import attr\nfrom typing_extensions import ClassVar\n\n@attr.s(auto_attribs=True)\nclass SharedConfig:\n    name: str\n    mode: 'ClassVar[int]' = 7\n\ninstance = SharedConfig(name='demo')\nassert instance.name == 'demo'\nassert SharedConfig.mode == 7\nassert instance.mode == 7\n\ntry:\n    SharedConfig(name='demo', mode=3)\n    raise AssertionError('ClassVar annotation should be excluded from __init__')\nexcept TypeError:\n    pass\n"
+    },
+    "prevention/attrs/782/plain/1": {
+      "code": "from __future__ import annotations\n\nimport typing\nimport attr\n\n@attr.s(auto_attribs=True)\nclass Example:\n    x: int = 1\n    y: \"typing.ClassVar[int]\" = 2\n\nobj = Example(5)\nassert attr.asdict(obj) == {\"x\": 5}\nassert obj.y == 2\nassert \"y\" not in obj.__dict__\n"
+    },
+    "prevention/attrs/782/plain/2": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Example:\n    x: int\n    y: \"'typing.ClassVar[int]'\" = 5\n\nobj = Example(1)\nassert obj.x == 1\nassert [a.name for a in attr.fields(Example)] == [\"x\"]\nassert obj.y == 5\n\ntry:\n    Example(1, 2)\nexcept TypeError:\n    pass\nelse:\n    assert False, \"Quoted ClassVar annotation must not become an __init__ parameter\"\n"
+    },
+    "prevention/attrs/782/plain/3": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Example:\n    kind: \"ClassVar[str]\" = \"shared\"\n    value: int = 3\n\nfields = attr.fields(Example)\nassert [f.name for f in fields] == [\"value\"]\nobj = Example(10)\nassert obj.value == 10\nassert obj.kind == \"shared\"\n"
+    },
+    "prevention/attrs/806/behavior/1": {
+      "code": "import attr\n\n@attr.s\nclass Example:\n    x = attr.ib()\n    _y = attr.ib()\n\noriginal = Example(1, 2)\nchanged_public = attr.evolve(original, x=3)\nchanged_private = attr.evolve(original, y=4)\n\nassert original.x == 1 and original._y == 2\nassert changed_public.x == 3 and changed_public._y == 2\nassert changed_private.x == 1 and changed_private._y == 4\nassert changed_public is not original and changed_private is not original\n"
+    },
+    "prevention/attrs/806/behavior/2": {
+      "code": "import attr\n\n@attr.s\nclass Item:\n    _x = attr.ib()\n    y = attr.ib(default=10)\n\noriginal = Item(1)\nunchanged = attr.evolve(original)\nchanged_private = attr.evolve(original, x=2)\nchanged_public = attr.evolve(original, y=11)\n\nassert unchanged is not original\nassert (unchanged._x, unchanged.y) == (1, 10)\nassert (changed_private._x, changed_private.y) == (2, 10)\nassert (changed_public._x, changed_public.y) == (1, 11)\nassert (original._x, original.y) == (1, 10)"
+    },
+    "prevention/attrs/806/behavior/3": {
+      "code": "import attr\n\n@attr.s\nclass Box:\n    count = attr.ib(default=0)\n    items = attr.ib(factory=list)\n\noriginal = Box(count=1)\noriginal.items.append(\"kept\")\n\n# Omitting a factory-backed attribute should copy the current value from the\n# instance, not recreate the default.\nomitted = attr.evolve(original, count=2)\nexplicit = attr.evolve(original, count=3, items=original.items)\n\nassert omitted.count == 2\nassert explicit.count == 3\nassert omitted.items == [\"kept\"]\nassert explicit.items == [\"kept\"]\nassert omitted.items is original.items\nassert explicit.items is original.items"
+    },
+    "prevention/attrs/806/both/1": {
+      "code": "import attr\n\n@attr.s\nclass Inner(object):\n    x = attr.ib()\n    y = attr.ib(default=0)\n\n@attr.s\nclass Outer(object):\n    child = attr.ib()\n    name = attr.ib(default=\"original\")\n\noriginal_child = Inner(1, 2)\noriginal = Outer(child=original_child, name=\"keep\")\n\n# Omitting a field should carry over the existing value.\nrenamed = attr.evolve(original, name=\"changed\")\nassert renamed.name == \"changed\"\nassert renamed.child is original_child\n\n# Explicitly replacing an attrs-valued field with a dict should use the dict\n# as the whole new value, even if its keys don't match the old attrs fields.\nreplacement = {\"unexpected\": 42}\nreplaced = attr.evolve(original, child=replacement)\nassert replaced.child == replacement\nassert isinstance(replaced.child, dict)\nassert replaced.name == original.name\n"
+    },
+    "prevention/attrs/806/both/2": {
+      "code": "import attr\n\n@attr.s\nclass Child(object):\n    x = attr.ib()\n\n@attr.s\nclass Parent(object):\n    child = attr.ib()\n    tag = attr.ib(default=\"keep\")\n\noriginal_child = Child(x=1)\noriginal = Parent(child=original_child)\n\n# Omitting the field should preserve the existing object.\nunchanged = attr.evolve(original, tag=\"changed\")\nassert unchanged.child is original_child\nassert unchanged.tag == \"changed\"\n\n# Replacing the field with a dict should use that dict as the new value,\n# even if its keys do not match fields on the previous attrs instance.\nreplacement = {\"not_a_child_field\": 99}\nreplaced = attr.evolve(original, child=replacement)\nassert replaced.child is replacement\nassert replaced.child == {\"not_a_child_field\": 99}\nassert original.child is original_child\nassert isinstance(original.child, Child)\n"
+    },
+    "prevention/attrs/806/both/3": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Child:\n    name: str\n    count: int\n\n\ndef to_child(value):\n    if isinstance(value, Child):\n        return value\n    return Child(name=value[\"alias\"], count=value[\"count\"])\n\n\n@attr.s(auto_attribs=True)\nclass Parent:\n    child: Child = attr.ib(converter=to_child)\n\n\noriginal = Parent({\"alias\": \"old\", \"count\": 1})\nfrom_dict = attr.evolve(original, child={\"alias\": \"new\", \"count\": 2})\nfrom_instance = attr.evolve(original, child=Child(name=\"new\", count=2))\n\nassert from_dict.child == Child(name=\"new\", count=2)\nassert from_dict.child == from_instance.child\nassert original.child == Child(name=\"old\", count=1)\nassert from_dict is not original and from_dict.child is not original.child"
+    },
+    "prevention/attrs/806/memory/1": {
+      "code": "import attr\n\n@attr.s\nclass Inner(object):\n    x = attr.ib()\n    y = attr.ib()\n\n@attr.s\nclass Outer(object):\n    child = attr.ib()\n    label = attr.ib()\n\noriginal = Outer(child=Inner(x=1, y=2), label=\"old\")\nupdated = attr.evolve(original, child={\"replacement\": 3}, label=\"new\")\n\nassert updated is not original\nassert updated.child == {\"replacement\": 3}\nassert updated.label == \"new\"\nassert original.child.x == 1 and original.child.y == 2\nassert original.label == \"old\""
+    },
+    "prevention/attrs/806/memory/2": {
+      "code": "import attr\n\n@attr.s\nclass Child(object):\n    value = attr.ib()\n\n@attr.s\nclass Parent(object):\n    child = attr.ib()\n    label = attr.ib(default=\"kept\")\n\noriginal = Parent(child=Child(value=1))\nupdated = attr.evolve(original, child={\"replacement\": 2})\n\nassert isinstance(original.child, Child)\nassert updated.child == {\"replacement\": 2}\nassert updated.label == \"kept\"\nassert original.child.value == 1\n"
+    },
+    "prevention/attrs/806/memory/3": {
+      "code": "import attr\n\n@attr.s\nclass Child:\n    x = attr.ib()\n\n@attr.s\nclass Parent:\n    child = attr.ib()\n    tag = attr.ib()\n\noriginal = Parent(child=Child(x=1), tag=\"kept\")\nreplacement = {\"unexpected\": 42}\nupdated = attr.evolve(original, child=replacement)\n\nassert updated is not original\nassert updated.child == replacement\nassert updated.tag == \"kept\"\n"
+    },
+    "prevention/attrs/806/plain/1": {
+      "code": "import attr\n\n@attr.s\nclass Item:\n    _count = attr.ib()\n    label = attr.ib()\n\noriginal = Item(1, \"old\")\nupdated = attr.evolve(original, count=2, label=\"new\")\n\nassert original._count == 1\nassert original.label == \"old\"\nassert updated._count == 2\nassert updated.label == \"new\"\nassert updated is not original"
+    },
+    "prevention/attrs/806/plain/2": {
+      "code": "import attr\n\n@attr.s\nclass Example:\n    _value = attr.ib()\n    label = attr.ib(default=\"keep\")\n\noriginal = Example(1)\nchanged = attr.evolve(original, value=2)\n\nassert original._value == 1\nassert changed._value == 2\nassert changed.label == \"keep\"\nassert changed is not original"
+    },
+    "prevention/attrs/806/plain/3": {
+      "code": "import attr\n\n@attr.s\nclass Item:\n    _count = attr.ib(converter=int)\n    label = attr.ib()\n\noriginal = Item(\"2\", \"eggs\")\nupdated = attr.evolve(original, count=\"5\")\n\nassert original._count == 2\nassert updated._count == 5\nassert updated.label == \"eggs\"\nassert updated is not original\n"
+    },
+    "prevention/attrs/843/behavior/1": {
+      "code": "import attr\n\n\ndef make_class():\n    LocalType = int\n\n    @attr.s(auto_attribs=True)\n    class Example:\n        value: \"LocalType\"\n\n    return Example, {\"LocalType\": LocalType}\n\n\nExample, ns = make_class()\n\ntry:\n    attr.resolve_types(Example)\nexcept NameError:\n    pass\nelse:\n    raise AssertionError(\"resolve_types should require an explicit namespace for function-local forward references\")\n\nresolved = attr.resolve_types(Example, localns=ns)\nassert resolved is Example\nassert attr.fields(Example)[0].type is int\n\n# A second call should preserve the already-resolved concrete type.\nassert attr.resolve_types(Example, localns=ns) is Example\nassert attr.fields(Example)[0].type is int\n"
+    },
+    "prevention/attrs/843/behavior/2": {
+      "code": "import attr\n\n\ndef build_classes():\n    BaseAlias = int\n    ChildAlias = str\n\n    @attr.define\n    class Base:\n        x: \"BaseAlias\"\n\n    @attr.define\n    class Child(Base):\n        y: \"ChildAlias\"\n\n    return Base, Child, locals()\n\n\nBase, Child, ns = build_classes()\n\n# Locally-scoped names are not visible without an explicit namespace.\ntry:\n    attr.resolve_types(Base)\nexcept NameError:\n    pass\nelse:\n    raise AssertionError(\"resolve_types should require localns for local forward references\")\n\n# Resolving the base class should not make the subclass appear resolved via\n# an inherited cache marker.\nreturned = attr.resolve_types(Base, localns=ns)\nassert returned is Base\nassert attr.fields(Base).x.type is int\n\nreturned = attr.resolve_types(Child, localns=ns)\nassert returned is Child\nchild_fields = attr.fields(Child)\nassert child_fields.x.type is int\nassert child_fields.y.type is str\n"
+    },
+    "prevention/attrs/843/behavior/3": {
+      "code": "import attr\n\n@attr.define\nclass Base:\n    x: \"int\"\n\n@attr.define\nclass Child(Base):\n    y: \"str\"\n\n# Resolving the base class should not make subclasses look resolved too.\nassert attr.resolve_types(Base) is Base\nassert attr.fields(Base).x.type is int\nassert attr.fields(Child).y.type == \"str\"\n\nassert attr.resolve_types(Child) is Child\nchild_fields = attr.fields(Child)\nassert child_fields.x.type is int\nassert child_fields.y.type is str\n"
+    },
+    "prevention/attrs/843/both/1": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Parent:\n    a: 'int'\n\n@attr.s(auto_attribs=True)\nclass Child(Parent):\n    b: 'str'\n\nattr.resolve_types(Parent)\nattr.resolve_types(Child)\n\nparent_fields = attr.fields(Parent)\nchild_fields = attr.fields(Child)\n\nassert parent_fields.a.type is int\nassert child_fields.a.type is int\nassert child_fields.b.type is str"
+    },
+    "prevention/attrs/843/both/3": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Parent:\n    parent_value: \"int\"\n\n@attr.s(auto_attribs=True)\nclass Child(Parent):\n    child_value: \"int\"\n\n# Resolving the parent must not make the subclass look resolved too.\nattr.resolve_types(Parent)\nparent_fields = attr.fields(Parent)\nchild_fields_before = attr.fields(Child)\n\nassert parent_fields.parent_value.type is int\nassert child_fields_before.child_value.type == \"int\"\n\nattr.resolve_types(Child)\nchild_fields_after = attr.fields(Child)\n\nassert child_fields_after.parent_value.type is int\nassert child_fields_after.child_value.type is int"
+    },
+    "prevention/attrs/843/memory/1": {
+      "code": "import attr\n\n\ndef exercise_resolve_types_on_subclass_after_parent():\n    class LocalType:\n        pass\n\n    @attr.s(auto_attribs=True)\n    class Parent:\n        parent: \"LocalType\"\n\n    @attr.s(auto_attribs=True)\n    class Child(Parent):\n        child: \"LocalType\"\n\n    assert attr.resolve_types(Parent, localns=locals()) is Parent\n    assert attr.fields(Parent).parent.type is LocalType\n\n    assert attr.resolve_types(Child, localns=locals()) is Child\n    child_fields = attr.fields(Child)\n    assert child_fields.parent.type is LocalType\n    assert child_fields.child.type is LocalType\n\n\nexercise_resolve_types_on_subclass_after_parent()\n"
+    },
+    "prevention/attrs/843/memory/2": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Parent:\n    x: \"int\"\n\n@attr.s(auto_attribs=True)\nclass Child(Parent):\n    y: \"str\"\n\nassert attr.resolve_types(Parent) is Parent\nparent_fields = {a.name: a for a in attr.fields(Parent)}\nassert parent_fields[\"x\"].type is int\n\nassert attr.resolve_types(Child) is Child\nchild_fields = {a.name: a for a in attr.fields(Child)}\nassert child_fields[\"x\"].type is int\nassert child_fields[\"y\"].type is str\n"
+    },
+    "prevention/attrs/843/memory/3": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Parent:\n    parent_value: \"int\"\n\n@attr.s(auto_attribs=True)\nclass Child(Parent):\n    child_value: \"int\"\n\nattr.resolve_types(Parent)\nattr.resolve_types(Child)\n\nparent_fields = {a.name: a for a in attr.fields(Parent)}\nchild_fields = {a.name: a for a in attr.fields(Child)}\n\nassert parent_fields[\"parent_value\"].type is int\nassert child_fields[\"parent_value\"].type is int\nassert child_fields[\"child_value\"].type is int"
+    },
+    "prevention/attrs/843/plain/1": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Node:\n    value: int\n    child: 'Node' = None\n\nchild_attr = attr.fields(Node).child\nassert child_attr.type == 'Node'\nreturned = attr.resolve_types(Node, globalns=globals(), localns=locals())\nassert returned is Node\nassert attr.fields(Node).child.type is Node\nassert attr.fields(Node).value.type is int\n"
+    },
+    "prevention/attrs/843/plain/2": {
+      "code": "import attr\n\nAlias = str\n\n@attr.s(auto_attribs=True)\nclass Base:\n    x: 'int'\n\nresolved_base = attr.resolve_types(Base)\nassert resolved_base is Base\nassert attr.fields(Base).x.type is int\n\n@attr.s(auto_attribs=True)\nclass Child(Base):\n    y: 'Alias'\n\nresolved_child = attr.resolve_types(Child, localns={'Alias': Alias})\nassert resolved_child is Child\nfields = attr.fields(Child)\nassert fields.x.type is int\nassert fields.y.type is str\n"
+    },
+    "prevention/attrs/843/plain/3": {
+      "code": "import attr\n\ndef run():\n    class LocalType:\n        pass\n\n    @attr.s(auto_attribs=True)\n    class Example:\n        value: \"LocalType\"\n\n    resolved = attr.resolve_types(Example, localns=locals())\n\n    assert resolved is Example\n    assert attr.fields(Example)[0].type is LocalType\n\n    item = Example(LocalType())\n    assert isinstance(item.value, LocalType)\n\nrun()\n"
+    },
+    "prevention/attrs/888/behavior/1": {
+      "code": "import attr\n\n@attr.s\nclass Box:\n    payload = attr.ib()\n\ninstance = Box({(1, 2): (3, 4)})\nresult = attr.asdict(instance)\n\nassert list(result.keys()) == [\"payload\"]\nassert list(result[\"payload\"].keys()) == [(1, 2)]\nassert result[\"payload\"][(1, 2)] == [3, 4]\n"
+    },
+    "prevention/attrs/888/both/1": {
+      "code": "import attr\n\n@attr.s\nclass Payload:\n    mapping = attr.ib()\n\nobj = Payload({(1, 2): ('x', 'y'), 'plain': (3, 4)})\nresult = attr.asdict(obj)\n\nassert (1, 2) in result['mapping']\nassert result['mapping'][(1, 2)] == ['x', 'y']\nassert result['mapping']['plain'] == [3, 4]\nassert all(not isinstance(k, list) for k in result['mapping'])\n"
+    },
+    "prevention/attrs/888/both/2": {
+      "code": "import attr\n\n@attr.s\nclass Box:\n    mapping = attr.ib()\n\noriginal = {(): \"empty\", (1, 2): \"pair\", \"x\": \"scalar\"}\nbox = Box(original)\n\nassert box.mapping[(1, 2)] == \"pair\"\n\nconverted = attr.asdict(box)\nconverted_mapping = converted[\"mapping\"]\n\nassert converted_mapping[()] == \"empty\"\nassert converted_mapping[(1, 2)] == \"pair\"\nassert converted_mapping[\"x\"] == \"scalar\"\nassert set(converted_mapping.keys()) == {(), (1, 2), \"x\"}\n"
+    },
+    "prevention/attrs/888/both/3": {
+      "code": "import attr\nfrom collections import OrderedDict\n\n@attr.s\nclass Child:\n    value = attr.ib()\n\n@attr.s\nclass Parent:\n    mapping = attr.ib()\n\noriginal = Parent(\n    OrderedDict([\n        ((1, 2), Child(10)),\n        (\"plain\", Child(20)),\n    ])\n)\n\nresult = attr.asdict(original, dict_factory=OrderedDict)\n\nassert isinstance(result, OrderedDict)\nassert isinstance(result[\"mapping\"], OrderedDict)\nassert (1, 2) in result[\"mapping\"]\nassert \"plain\" in result[\"mapping\"]\nassert result[\"mapping\"][(1, 2)] == OrderedDict([(\"value\", 10)])\nassert result[\"mapping\"][\"plain\"] == OrderedDict([(\"value\", 20)])"
+    },
+    "prevention/attrs/888/memory/1": {
+      "code": "import attr\n\n@attr.s\nclass Child:\n    value = attr.ib()\n\n@attr.s\nclass Parent:\n    mapping = attr.ib()\n\ninst = Parent(mapping={(1, 2): Child(3)})\nresult = attr.asdict(inst)\n\nassert result == {\"mapping\": {(1, 2): {\"value\": 3}}}\nassert list(result[\"mapping\"].keys()) == [(1, 2)]\nassert isinstance(next(iter(result[\"mapping\"].keys())), tuple)\n"
+    },
+    "prevention/attrs/888/memory/2": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass Payload:\n    mapping: dict\n\nobj = Payload(mapping={(1, 2): \"value\"})\nresult = attr.asdict(obj)\n\nassert result == {\"mapping\": {(1, 2): \"value\"}}\nassert next(iter(result[\"mapping\"].keys())) == (1, 2)\nassert hash(next(iter(result[\"mapping\"].keys()))) == hash((1, 2))\n"
+    },
+    "prevention/attrs/888/memory/3": {
+      "code": "import attr\n\n@attr.s\nclass Child:\n    mapping = attr.ib()\n\n@attr.s\nclass Parent:\n    child = attr.ib()\n\ninst = Parent(Child({(\"x\", \"y\"): 3}))\nresult = attr.asdict(inst)\n\nassert result == {\"child\": {\"mapping\": {(\"x\", \"y\"): 3}}}\nassert result[\"child\"][\"mapping\"][(\"x\", \"y\")] == 3\n"
+    },
+    "prevention/attrs/888/plain/2": {
+      "code": "import attr\n\n@attr.s\nclass Box:\n    mapping = attr.ib()\n\ninst = Box({(1, 2): (3, 4)})\nresult = attr.asdict(inst)\n\nassert result == {\"mapping\": {(1, 2): [3, 4]}}\nassert (1, 2) in result[\"mapping\"]\n"
+    },
+    "prevention/attrs/888/plain/3": {
+      "code": "import attr\n\n@attr.s\nclass Example:\n    mapping = attr.ib()\n\ninst = Example({(1, 2): (3, 4)})\nresult = attr.asdict(inst)\n\nassert result == {\"mapping\": {(1, 2): [3, 4]}}"
+    },
+    "prevention/click/1020/behavior/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--empty\", is_flag=True)\ndef cli(empty):\n    default = \"\" if empty else \"x\"\n    value = click.prompt(\"Name\", default=default, show_default=False)\n    click.echo(f\"{len(value)}:{value == default}\")\n\nrunner = CliRunner()\n\nempty_result = runner.invoke(cli, [\"--empty\"], input=\"\\n\")\nassert empty_result.exit_code == 0, empty_result.output\nassert empty_result.output.strip().endswith(\"0:True\"), empty_result.output\n\nnonempty_result = runner.invoke(cli, [], input=\"\\n\")\nassert nonempty_result.exit_code == 0, nonempty_result.output\nassert nonempty_result.output.strip().endswith(\"1:True\"), nonempty_result.output\n"
+    },
+    "prevention/click/1020/behavior/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\n        \"Group by\",\n        type=click.Choice([\"day\", \"week\"]),\n        confirmation_prompt=True,\n    )\n    click.echo(f\"RESULT={value}\")\n\nrunner = CliRunner()\n\nvalid = runner.invoke(cli, input=\"day\\nday\\n\")\nassert valid.exit_code == 0, valid.output\nassert \"RESULT=day\" in valid.output\nassert \"Error:\" not in valid.output\n\ninvalid_then_valid = runner.invoke(cli, input=\"month\\nweek\\nweek\\n\")\nassert invalid_then_valid.exit_code == 0, invalid_then_valid.output\nassert \"RESULT=week\" in invalid_then_valid.output\nassert \"Error:\" in invalid_then_valid.output\nassert invalid_then_valid.output.count(\"Repeat for confirmation\") == 1, invalid_then_valid.output"
+    },
+    "prevention/click/1020/both/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\nMISSING = \"__click_prompt_missing_path__\"\n\n@click.command()\ndef cli():\n    value = click.prompt(\"P\", default=MISSING, type=click.Path(exists=True, file_okay=False))\n    click.echo(value)\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"\\n.\\n\")\n\nassert result.exit_code == 0, result.output\nassert result.output.count(\"P\") >= 2, result.output\nassert \"__click_prompt_missing_path__\" not in result.output.splitlines()[-1], result.output\nassert result.output.splitlines()[-1] == \".\", result.output\n"
+    },
+    "prevention/click/1020/both/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\n        \"Target\",\n        default=\".\",\n        show_default=False,\n        type=click.Path(dir_okay=False),\n    )\n    click.echo(f\"RESULT={value}\")\n\nrunner = CliRunner()\n\nexplicit = runner.invoke(cli, input=\".\\nfile.txt\\n\")\nassert explicit.exit_code == 0, explicit.output\nassert \"RESULT=file.txt\" in explicit.output, explicit.output\n\nimplicit = runner.invoke(cli, input=\"\\nfile.txt\\n\")\nassert implicit.exit_code == 0, implicit.output\nassert \"RESULT=file.txt\" in implicit.output, implicit.output\n\n# Accepting the default must go through the same Path validation as typing it.\nassert implicit.output.count(\"Target\") >= 2, implicit.output\n"
+    },
+    "prevention/click/1020/memory/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"Path\", default=\".\", type=click.Path(dir_okay=False))\n    click.echo(f\"RESULT={value}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"\\nsomefile.txt\\n\")\n\nassert result.exit_code == 0, result.output\nassert \"RESULT=somefile.txt\" in result.output, result.output\nassert result.output.count(\"Path\") >= 2, result.output"
+    },
+    "prevention/click/1020/memory/2": {
+      "code": "import pathlib\nimport click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\n        \"Target\",\n        default=\"folder\",\n        type=click.Path(path_type=pathlib.Path),\n    )\n    assert isinstance(value, pathlib.Path)\n    click.echo(f\"{value.__class__.__name__}:{value}\")\n\nresult = CliRunner().invoke(cli, input=\"\\n\")\nassert result.exit_code == 0, result.output\nassert \"Path:folder\" in result.output, result.output\n"
+    },
+    "prevention/click/1020/memory/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"Count\", default=\"7\", type=int)\n    click.echo(f\"{value}:{type(value).__name__}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"\\n\")\nassert result.exit_code == 0, result.output\nassert \"Count [7]:\" in result.output\nassert \"7:int\" in result.output, result.output\n"
+    },
+    "prevention/click/1020/plain/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"PIN\", type=int, confirmation_prompt=\"Confirm PIN\")\n    click.echo(f\"pin={value}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"12\\n13\\n42\\n42\\n\")\n\nassert result.exit_code == 0, result.output\nassert \"Confirm PIN: \" in result.output\nassert \"Error: The two entered values do not match.\" in result.output\nassert result.output.rstrip().endswith(\"pin=42\"), result.output\n"
+    },
+    "prevention/click/1020/plain/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"Secret\", default=\"\", confirmation_prompt=True, show_default=False)\n    click.echo(f\"value={value!r}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"\\n\\n\")\nassert result.exit_code == 0, result.output\nassert result.output.count(\"Secret: \") == 1, result.output\nassert result.output.count(\"Repeat for confirmation: \") == 1, result.output\nassert result.output.rstrip().endswith(\"value=''\"), result.output\n"
+    },
+    "prevention/click/1020/plain/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\n        \"Group by\",\n        type=click.Choice([\"day\", \"week\"]),\n        confirmation_prompt=\"Confirm grouping\",\n    )\n    click.echo(f\"selected={value}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"day\\nday\\n\")\n\nassert result.exit_code == 0, result.output\nassert \"Group by (day, week): \" in result.output\nassert \"Confirm grouping: \" in result.output\nassert result.output.rstrip().endswith(\"selected=day\"), result.output\n"
+    },
+    "prevention/click/1301/behavior/1": {
+      "code": "import click\n\nimplicit = click.Option([\"--user-name\"], prompt=True)\nexplicit = click.Option([\"--user-name\"], prompt=\"Login\")\ndisabled = click.Option([\"--user-name\"], prompt=False)\n\nassert implicit.prompt == \"User name\"\nassert explicit.prompt == \"Login\"\nassert disabled.prompt is None\nassert implicit.prompt != explicit.prompt\n"
+    },
+    "prevention/click/1301/behavior/2": {
+      "code": "import click\n\n# Nearby valid boundary cases: each feature alone is accepted.\nopt_count = click.Option([\"--verbose\"], count=True)\nopt_multi = click.Option([\"--tag\"], multiple=True)\nassert opt_count.count is True and opt_count.multiple is False\nassert opt_multi.multiple is True and opt_multi.count is False\n\n# Boundary case: combining count with multiple must be rejected.\ntry:\n    click.Option([\"--bad\"], count=True, multiple=True)\nexcept TypeError as e:\n    assert \"count\" in str(e) and \"multiple\" in str(e)\nelse:\n    raise AssertionError(\"click.Option accepted count=True with multiple=True\")\n"
+    },
+    "prevention/click/1301/behavior/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--name\", prompt=True, prompt_required=False, default=\"fallback\")\ndef cli(name):\n    click.echo(name)\n\nrunner = CliRunner()\n\nresult_missing = runner.invoke(cli, [])\nassert result_missing.exit_code == 0, result_missing.output\nassert result_missing.output.splitlines() == [\"fallback\"]\n\nresult_flag_only = runner.invoke(cli, [\"--name\"], input=\"Alice\\n\")\nassert result_flag_only.exit_code == 0, result_flag_only.output\nassert result_flag_only.output.splitlines()[-1] == \"Alice\"\nassert \"Alice\" in result_flag_only.output\n\nresult_explicit = runner.invoke(cli, [\"--name\", \"Bob\"])\nassert result_explicit.exit_code == 0, result_explicit.output\nassert result_explicit.output.splitlines() == [\"Bob\"]\n"
+    },
+    "prevention/click/1301/both/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--shout/--no-shout\", type=bool, default=None)\ndef cli(shout):\n    click.echo(repr(shout))\n\nrunner = CliRunner()\n\nresult_default = runner.invoke(cli, [])\nresult_positive = runner.invoke(cli, [\"--shout\"])\nresult_negative = runner.invoke(cli, [\"--no-shout\"])\n\nassert result_default.exit_code == 0, result_default.output\nassert result_positive.exit_code == 0, result_positive.output\nassert result_negative.exit_code == 0, result_negative.output\nassert result_default.output.strip() == \"None\"\nassert result_positive.output.strip() == \"True\"\nassert result_negative.output.strip() == \"False\""
+    },
+    "prevention/click/1301/both/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--shout/--no-shout\", type=bool, default=True)\ndef cli(shout):\n    click.echo(\"on\" if shout else \"off\")\n\nrunner = CliRunner()\n\nresult_default = runner.invoke(cli, [])\nassert result_default.exit_code == 0, result_default.output\nassert result_default.output.strip() == \"on\"\n\nresult_false = runner.invoke(cli, [\"--no-shout\"])\nassert result_false.exit_code == 0, result_false.output\nassert result_false.output.strip() == \"off\"\n\nresult_true = runner.invoke(cli, [\"--shout\"])\nassert result_true.exit_code == 0, result_true.output\nassert result_true.output.strip() == \"on\"\n"
+    },
+    "prevention/click/1301/both/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option('--shout/--no-shout', default=True)\ndef implicit_bool(shout):\n    click.echo(str(shout))\n\n@click.command()\n@click.option('--shout/--no-shout', type=bool, default=True)\ndef explicit_bool(shout):\n    click.echo(str(shout))\n\nrunner = CliRunner()\n\nimplicit_default = runner.invoke(implicit_bool, [])\nexplicit_default = runner.invoke(explicit_bool, [])\nimplicit_negative = runner.invoke(implicit_bool, ['--no-shout'])\nexplicit_negative = runner.invoke(explicit_bool, ['--no-shout'])\n\nassert implicit_default.exit_code == 0, implicit_default.output\nassert explicit_default.exit_code == 0, explicit_default.output\nassert implicit_negative.exit_code == 0, implicit_negative.output\nassert explicit_negative.exit_code == 0, explicit_negative.output\n\nassert implicit_default.output.strip() == 'True'\nassert explicit_default.output.strip() == 'True'\nassert implicit_negative.output.strip() == 'False'\nassert explicit_negative.output.strip() == 'False'"
+    },
+    "prevention/click/1301/memory/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--shout/--no-shout\", type=bool, default=True)\ndef cli(shout):\n    click.echo(f\"shout={shout!r}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, [\"--no-shout\"])\nassert result.exit_code == 0, result.output\nassert result.output == \"shout=False\\n\""
+    },
+    "prevention/click/1301/memory/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--shout/--no-shout\", type=bool, default=False)\ndef cli(shout):\n    click.echo(\"on\" if shout else \"off\")\n\nrunner = CliRunner()\nresult_negative = runner.invoke(cli, [\"--no-shout\"])\nassert result_negative.exit_code == 0, result_negative.output\nassert result_negative.output == \"off\\n\"\n\nresult_positive = runner.invoke(cli, [\"--shout\"])\nassert result_positive.exit_code == 0, result_positive.output\nassert result_positive.output == \"on\\n\"\n"
+    },
+    "prevention/click/1301/memory/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--shout/--no-shout\", type=bool, default=True)\ndef cli(shout):\n    click.echo(\"on\" if shout else \"off\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, [\"--no-shout\"])\nassert result.exit_code == 0, result.output\nassert result.output == \"off\\n\", result.output\n"
+    },
+    "prevention/click/1301/plain/1": {
+      "code": "import click\n\nopt = click.Option([\"--user-name\"], prompt=True, help=\"\"\"\n    Enter the user name.\n    Used for login.\n\"\"\")\n\nassert opt.name == \"user_name\"\nassert opt.prompt == \"User name\"\nassert opt.help == \"Enter the user name.\\nUsed for login.\"\n"
+    },
+    "prevention/click/1301/plain/2": {
+      "code": "import click\n\ntry:\n    click.Option([\"--items\"], nargs=-1)\n    raise AssertionError(\"click.Option should reject nargs=-1 for options\")\nexcept TypeError as e:\n    assert \"nargs=-1 is not supported for options\" in str(e)\n"
+    },
+    "prevention/click/1301/plain/3": {
+      "code": "import click\n\ntry:\n    click.Option([\"--accept\"], is_flag=True, prompt=True, hide_input=True)\nexcept TypeError as exc:\n    assert \"hide_input\" in str(exc)\nelse:\n    assert False, \"Expected boolean flag options with prompt and hide_input to be rejected\"\n"
+    },
+    "prevention/click/1587/behavior/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cmd():\n    return click.prompt(\"Count\", default=\"7\", type=int)\n\nrunner = CliRunner()\naccepted_default = runner.invoke(cmd, input=\"\\n\", standalone_mode=False)\nexplicit_same = runner.invoke(cmd, input=\"7\\n\", standalone_mode=False)\nexplicit_other = runner.invoke(cmd, input=\"8\\n\", standalone_mode=False)\n\nassert accepted_default.exception is None\nassert explicit_same.exception is None\nassert explicit_other.exception is None\nassert accepted_default.return_value == explicit_same.return_value == 7\nassert isinstance(accepted_default.return_value, int)\nassert explicit_other.return_value == 8\n"
+    },
+    "prevention/click/1587/both/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n\ndef validate(value):\n    if value != \"ok\":\n        raise click.UsageError(f\"bad value: {value}\")\n    return value\n\n\n@click.command()\ndef hidden_cmd():\n    result = click.prompt(\"Password\", hide_input=True, value_proc=validate)\n    click.echo(result)\n\n\n@click.command()\ndef visible_cmd():\n    result = click.prompt(\"Password\", hide_input=False, value_proc=validate)\n    click.echo(result)\n\n\nrunner = CliRunner()\n\nhidden = runner.invoke(hidden_cmd, input=\"secret\\nok\\n\")\nassert hidden.exit_code == 0, hidden.output\nassert \"secret\" not in hidden.output\nassert \"bad value:\" not in hidden.output\nassert \"The value you entered was invalid.\" in hidden.output\nassert hidden.output.rstrip().endswith(\"ok\")\n\nvisible = runner.invoke(visible_cmd, input=\"secret\\nok\\n\")\nassert visible.exit_code == 0, visible.output\nassert \"bad value: secret\" in visible.output\nassert visible.output.rstrip().endswith(\"ok\")\n"
+    },
+    "prevention/click/1587/both/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--hidden\", is_flag=True)\ndef cli(hidden):\n    value = click.prompt(\"Value\", type=int, hide_input=hidden)\n    click.echo(f\"accepted:{value}\")\n\nrunner = CliRunner()\nvisible = runner.invoke(cli, [], input=\"abc\\n5\\n\")\nhidden = runner.invoke(cli, [\"--hidden\"], input=\"abc\\n5\\n\")\n\nassert visible.exit_code == 0, visible.output\nassert hidden.exit_code == 0, hidden.output\nassert \"accepted:5\" in visible.output\nassert \"accepted:5\" in hidden.output\nassert \"abc\" in visible.output\nassert \"abc\" not in hidden.output\nassert \"invalid\" in hidden.output.lower()\n"
+    },
+    "prevention/click/1587/both/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n\ndef make_command(hidden):\n    @click.command()\n    def cmd():\n        value = click.prompt(\"Number\", type=int, hide_input=hidden)\n        click.echo(f\"accepted={value}\")\n\n    return cmd\n\n\nrunner = CliRunner()\nsecret_bad = \"abc\"\nvalid_retry = \"2\"\n\nhidden_result = runner.invoke(make_command(True), input=f\"{secret_bad}\\n{valid_retry}\\n\")\nvisible_result = runner.invoke(make_command(False), input=f\"{secret_bad}\\n{valid_retry}\\n\")\n\nassert hidden_result.exit_code == 0, hidden_result.output\nassert visible_result.exit_code == 0, visible_result.output\nassert f\"accepted={valid_retry}\" in hidden_result.output\nassert f\"accepted={valid_retry}\" in visible_result.output\nassert secret_bad not in hidden_result.output\nassert secret_bad in visible_result.output\nassert hidden_result.output != visible_result.output\n"
+    },
+    "prevention/click/1587/memory/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"Secret\", hide_input=True, type=int)\n    click.echo(f\"accepted:{value}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"abc\\n123\\n\")\n\nassert result.exit_code == 0, result.output\nassert \"Error: The value you entered was invalid.\" in result.output\nassert \"abc\" not in result.output\nassert \"accepted:123\" in result.output\n"
+    },
+    "prevention/click/1587/memory/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"PIN\", hide_input=True, type=int)\n    click.echo(f\"accepted={value}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"not-a-number\\n1234\\n\")\n\nassert result.exit_code == 0, result.output\nassert \"Error: The value you entered was invalid.\" in result.output\nassert \"not-a-number\" not in result.output\nassert \"accepted=1234\" in result.output\n"
+    },
+    "prevention/click/1587/memory/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"Secret number\", hide_input=True, type=click.IntRange(min=10))\n    click.echo(f\"accepted={value}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"abc\\n12\\n\")\n\nassert result.exit_code == 0, result.output\nassert \"Error: The value you entered was invalid.\" in result.output\nassert \"abc\" not in result.output\nassert \"accepted=12\" in result.output"
+    },
+    "prevention/click/1587/plain/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"Age\", type=int, confirmation_prompt=\"Repeat age\")\n    click.echo(f\"result={value}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"12\\n13\\n12\\n12\\n\")\n\nassert result.exit_code == 0, result.output\nassert \"Age: \" in result.output\nassert \"Repeat age: \" in result.output\nassert \"Error: The two entered values do not match.\" in result.output\nassert \"result=12\" in result.output\n"
+    },
+    "prevention/click/1587/plain/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"Value\", default=\"\", confirmation_prompt=True)\n    click.echo(\"RESULT:%r\" % (value,))\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"\\n\\n\")\nassert result.exit_code == 0, result.output\nassert \"RESULT:''\" in result.output, result.output\n"
+    },
+    "prevention/click/1587/plain/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.prompt(\"Age\", type=int, confirmation_prompt=\"Again\")\n    click.echo(f\"RESULT={value}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"abc\\n5\\n6\\n5\\n5\\n\")\n\nassert result.exit_code == 0, result.output\nassert \"RESULT=5\" in result.output\nassert \"Error:\" in result.output\nassert \"The two entered values do not match.\" in result.output\nassert result.output.count(\"Age: \") == 3, result.output\nassert result.output.count(\"Again: \") == 2, result.output\n"
+    },
+    "prevention/click/2093/behavior/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    click.echo(f\"omitted_default={click.confirm('Proceed?')}\")\n    click.echo(f\"explicit_none={click.confirm('Proceed?', default=None)}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"\\n\\ny\\n\")\n\nassert result.exit_code == 0, result.output\nassert \"omitted_default=False\" in result.output, result.output\nassert \"explicit_none=True\" in result.output, result.output"
+    },
+    "prevention/click/2093/behavior/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.argument(\"mode\")\ndef cli(mode):\n    default = None if mode == \"required\" else False\n    result = click.confirm(\"Proceed\", default=default)\n    click.echo(f\"RESULT={result}\")\n\nrunner = CliRunner()\nrequired = runner.invoke(cli, [\"required\"], input=\"\\nno\\n\")\nassert required.exit_code == 0, required.output\nassert \"RESULT=False\" in required.output\nassert \"invalid input\" in required.output.lower()\n\noptional = runner.invoke(cli, [\"optional\"], input=\"\\n\")\nassert optional.exit_code == 0, optional.output\nassert \"RESULT=False\" in optional.output\nassert \"invalid input\" not in optional.output.lower()\n"
+    },
+    "prevention/click/2093/behavior/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef default_none_cmd():\n    answer = click.confirm(\"Proceed\", default=None)\n    click.echo(\"ANSWER=%s\" % answer)\n\n@click.command()\ndef default_false_cmd():\n    answer = click.confirm(\"Proceed\", default=False)\n    click.echo(\"ANSWER=%s\" % answer)\n\nrunner = CliRunner()\n\n# With default=None, an empty reply is invalid and the prompt must repeat\n# until a real yes/no answer is provided.\nres_none = runner.invoke(default_none_cmd, input=\"\\ny\\n\")\nassert res_none.exit_code == 0, res_none.output\nassert \"Error: invalid input\" in res_none.output\nassert \"ANSWER=True\" in res_none.output\n\n# With an explicit False default, the same empty reply should be accepted\n# immediately instead of consuming the later \"y\".\nres_false = runner.invoke(default_false_cmd, input=\"\\ny\\n\")\nassert res_false.exit_code == 0, res_false.output\nassert \"Error: invalid input\" not in res_false.output\nassert \"ANSWER=False\" in res_false.output\nassert \"ANSWER=True\" not in res_false.output\n"
+    },
+    "prevention/click/2093/both/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef default_false_cmd():\n    click.echo(click.confirm(\"Proceed\", default=False))\n\n@click.command()\ndef default_none_cmd():\n    click.echo(click.confirm(\"Proceed\", default=None))\n\nrunner = CliRunner()\n\nresult_default = runner.invoke(default_false_cmd, input=\"\\n\")\nassert result_default.exit_code == 0, result_default.output\nassert result_default.output.splitlines()[-1] == \"False\"\nassert \"Error: invalid input\" not in result_default.output\n\nresult_repeat = runner.invoke(default_none_cmd, input=\"\\nY\\n\")\nassert result_repeat.exit_code == 0, result_repeat.output\nassert result_repeat.output.splitlines()[-1] == \"True\"\nassert result_repeat.output.count(\"Error: invalid input\") == 1"
+    },
+    "prevention/click/2093/both/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef require_answer():\n    click.echo(str(click.confirm('Proceed', default=None)))\n\n@click.command()\ndef accept_empty_as_default():\n    click.echo(str(click.confirm('Proceed', default=False)))\n\nrunner = CliRunner()\n\n# Boundary case: with default=None, an empty line is not accepted and the prompt repeats\n# until a real answer is provided.\nresult_repeat = runner.invoke(require_answer, input='\\ny\\n')\nassert result_repeat.exit_code == 0, result_repeat.output\nassert 'Error: invalid input' in result_repeat.output\nassert result_repeat.output.rstrip().endswith('True'), result_repeat.output\n\n# Nearby contrasting case: with an explicit default, the same empty line is accepted\n# immediately and no validation error is shown.\nresult_default = runner.invoke(accept_empty_as_default, input='\\n')\nassert result_default.exit_code == 0, result_default.output\nassert 'Error: invalid input' not in result_default.output\nassert result_default.output.rstrip().endswith('False'), result_default.output\n"
+    },
+    "prevention/click/2093/both/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef required_confirm():\n    click.echo(f\"result={click.confirm('Proceed', default=None)}\")\n\n@click.command()\ndef defaulted_confirm():\n    click.echo(f\"result={click.confirm('Proceed', default=False)}\")\n\nrunner = CliRunner()\n\nrequired = runner.invoke(required_confirm, input=\"\\ny\\n\")\nassert required.exit_code == 0, required.output\nassert \"Error: invalid input\" in required.output\nassert \"result=True\" in required.output\nassert required.output.count(\"Proceed [y/n]:\") == 2\n\ndefaulted = runner.invoke(defaulted_confirm, input=\"\\n\")\nassert defaulted.exit_code == 0, defaulted.output\nassert \"Error: invalid input\" not in defaulted.output\nassert \"result=False\" in defaulted.output\nassert defaulted.output.count(\"Proceed [y/N]:\") == 1\n"
+    },
+    "prevention/click/2093/memory/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    click.echo(str(click.confirm(\"Proceed\", default=True)))\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"\\n\")\n\nassert result.exit_code == 0, result.output\nassert result.output == \"Proceed [Y/n]: \\nTrue\\n\", repr(result.output)\n"
+    },
+    "prevention/click/2093/memory/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    value = click.confirm(\"Proceed\", default=None)\n    click.echo(f\"result={value}\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, input=\"\\ny\\n\")\n\nassert result.exit_code == 0, result.output\nassert result.output.count(\"Proceed [y/n]: \") == 2, result.output\nassert \"Error: invalid input\" in result.output, result.output\nassert result.output.endswith(\"result=True\\n\"), result.output\n"
+    },
+    "prevention/click/2093/plain/1": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    result = click.confirm(\"Proceed\", default=True)\n    click.echo(f\"result={result}\")\n\nrunner = CliRunner()\ncompleted = runner.invoke(cli, input=\"\\n\")\nassert completed.exit_code == 0, completed.output\nassert \"Proceed [Y/n]:\" in completed.output, completed.output\nassert \"result=True\" in completed.output, completed.output\n"
+    },
+    "prevention/click/2093/plain/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    result = click.confirm(\"Proceed\", default=None)\n    click.echo(f\"confirmed={result}\")\n\nrunner = CliRunner()\ncompleted = runner.invoke(cli, input=\"\\nmaybe\\ny\\n\")\n\nassert completed.exit_code == 0, completed.output\nassert completed.output.count(\"Error: invalid input\") == 2, completed.output\nassert completed.output.rstrip().endswith(\"confirmed=True\"), completed.output\n"
+    },
+    "prevention/click/2093/plain/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    result = click.confirm(\"Proceed\", default=None)\n    click.echo(\"result=%s\" % result)\n\nrunner = CliRunner()\ninvoked = runner.invoke(cli, input=\"maybe\\ny\\n\")\n\nassert invoked.exit_code == 0, invoked.output\nassert \"Proceed [y/n]: \" in invoked.output\nassert \"Error: invalid input\" in invoked.output\nassert invoked.output.count(\"Proceed [y/n]: \") == 2, invoked.output\nassert invoked.output.strip().endswith(\"result=True\"), invoked.output\n"
+    },
+    "prevention/click/252/behavior/2": {
+      "code": "import click\n\n\ndef help_record_for(default):\n    opt = click.Option(\n        [\"--feature/--no-feature\"],\n        default=default,\n        show_default=True,\n        help=\"toggle feature\",\n    )\n    cmd = click.Command(\"cmd\", params=[opt])\n    ctx = click.Context(cmd)\n    record = opt.get_help_record(ctx)\n    assert record is not None\n    return record\n\n\nenabled_opts, enabled_help = help_record_for(True)\ndisabled_opts, disabled_help = help_record_for(False)\n\nassert \"--feature\" in enabled_opts and \"--no-feature\" in enabled_opts\nassert enabled_opts == disabled_opts\nassert \"default: feature\" in enabled_help\nassert \"default: no-feature\" in disabled_help\nassert enabled_help != disabled_help\n"
+    },
+    "prevention/click/252/behavior/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option('--enable/--disable', default=True, show_default=True, help='first flag')\n@click.option('--alpha/--beta', default=False, show_default=True, help='second flag')\ndef cli(enable, alpha):\n    click.echo(f'{enable},{alpha}')\n\nrunner = CliRunner()\nresult = runner.invoke(cli, ['--help'])\nassert result.exit_code == 0, result.output\noutput = result.output\n\nassert '--enable / --disable' in output\nassert '--alpha / --beta' in output\nassert 'default: enable' in output, output\nassert 'default: beta' in output, output\nassert 'default: True' not in output, output\nassert 'default: False' not in output, output\n"
+    },
+    "prevention/click/252/both/1": {
+      "code": "import click\n\n\ndef help_text_for(default, param_type):\n    opt = click.Option(\n        [\"--item\"],\n        multiple=True,\n        default=default,\n        show_default=True,\n        type=param_type,\n        help=\"values\",\n    )\n    cmd = click.Command(\"cmd\", params=[opt])\n    ctx = click.Context(cmd)\n    record = opt.get_help_record(ctx)\n    assert record is not None\n    return record[1]\n\n\nint_help = help_text_for((1, 2), click.INT)\nstr_help = help_text_for((\"a\", \"b\"), click.STRING)\n\nassert \"default: 1, 2\" in int_help, int_help\nassert \"default: a, b\" in str_help, str_help\nassert int_help.startswith(\"values\") and str_help.startswith(\"values\")\n"
+    },
+    "prevention/click/252/both/2": {
+      "code": "import click\n\n\ndef help_text_for(default):\n    opt = click.Option([\"--item\"], multiple=True, default=default, show_default=True)\n    cmd = click.Command(\"cmd\", params=[opt])\n    ctx = click.Context(cmd)\n    record = opt.get_help_record(ctx)\n    assert record is not None\n    return record[1]\n\nmixed_help = help_text_for((1, \"two\"))\nexpected = \", \".join(str(x) for x in (1, \"two\"))\nassert f\"default: {expected}\" in mixed_help, mixed_help\nassert \"default: (1, 'two')\" not in mixed_help, mixed_help\nassert \"default: [1, 'two']\" not in mixed_help, mixed_help\n\nempty_help = help_text_for(())\nassert \"default:\" not in empty_help, empty_help\n"
+    },
+    "prevention/click/252/both/3": {
+      "code": "import click\n\n@click.command()\n@click.option(\"--nums\", multiple=True, type=int, default=(1, 2), show_default=True)\n@click.option(\"--names\", multiple=True, default=(\"alice\", \"bob\"), show_default=True)\ndef cli(nums, names):\n    pass\n\nhelp_text = cli.get_help(click.Context(cli))\n\nassert \"--nums\" in help_text\nassert \"--names\" in help_text\nassert \"default: 1, 2\" in help_text\nassert \"default: alice, bob\" in help_text\nassert \"default: (1, 2)\" not in help_text\nassert \"default: ('alice', 'bob')\" not in help_text\n"
+    },
+    "prevention/click/252/memory/2": {
+      "code": "import click\n\nopt = click.Option([\"--item\"], multiple=True, default=[1, \"two\"], show_default=True)\ncmd = click.Command(\"cmd\", params=[opt])\nctx = click.Context(cmd)\nhelp_record = opt.get_help_record(ctx)\n\nassert help_record is not None\nassert help_record[0].startswith(\"--item\")\nassert help_record[1] == \"[default: 1, two]\", help_record\n"
+    },
+    "prevention/click/252/memory/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--item\", multiple=True, default=(1, 2), type=int, show_default=True, help=\"Numbers\")\ndef cli(item):\n    click.echo(\",\".join(str(x) for x in item))\n\nrunner = CliRunner()\nresult = runner.invoke(cli, [\"--help\"])\nassert result.exit_code == 0, result.output\nassert \"[default: 1, 2]\" in result.output, result.output\n"
+    },
+    "prevention/click/252/plain/1": {
+      "code": "import click\n\nopt = click.Option(\n    [\"--shout/--no-shout\"],\n    default=True,\n    show_default=True,\n    help=\"Enable shouting\",\n)\nctx = click.Context(click.Command(\"demo\"))\nhelp_record = opt.get_help_record(ctx)\n\nassert help_record == (\n    \"--shout / --no-shout\",\n    \"Enable shouting  [default: shout]\",\n)\n"
+    },
+    "prevention/click/252/plain/2": {
+      "code": "import click\n\ncmd = click.Command(\"cmd\")\nctx = click.Context(cmd)\nopt = click.Option([\"--feature\"], is_flag=True, default=False, show_default=True, help=\"toggle\")\nrecord = opt.get_help_record(ctx)\nassert record == (\"--feature\", \"toggle\"), record\n"
+    },
+    "prevention/click/252/plain/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command(context_settings={\"auto_envvar_prefix\": \"APP\"})\n@click.option(\"--name\", help=\"User name\", show_envvar=True)\ndef cli(name):\n    click.echo(name or \"\")\n\nresult = CliRunner().invoke(cli, [\"--help\"])\nassert result.exit_code == 0, result.output\nassert \"--name TEXT\" in result.output, result.output\nassert \"User name  [env var: APP_NAME]\" in result.output, result.output\n"
+    },
+    "prevention/click/996/behavior/1": {
+      "code": "import click\n\nctx = click.Context(click.Command(\"cmd\"))\n\n# Paired boolean flags should describe the default using the active flag name.\non_by_default = click.Option([\"--feature/--no-feature\"], show_default=True, default=True)\noff_by_default = click.Option([\"--feature/--no-feature\"], show_default=True, default=False)\n\non_record = on_by_default.get_help_record(ctx)\noff_record = off_by_default.get_help_record(ctx)\n\nassert on_record is not None and off_record is not None\nassert \"default: feature\" in on_record[1]\nassert \"default: no-feature\" in off_record[1]\nassert on_record[1] != off_record[1]\n\n# A lone false boolean flag should not invent a textual default label.\nsingle_flag = click.Option([\"--debug\"], is_flag=True, show_default=True, default=False)\nsingle_record = single_flag.get_help_record(ctx)\n\nassert single_record is not None\nassert \"default:\" not in single_record[1]\n"
+    },
+    "prevention/click/996/behavior/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option('/debug;/no-debug', default=True, show_default=True, help='first toggle')\n@click.option('/cache;/no-cache', default=False, show_default=True, help='second toggle')\ndef cli(debug, cache):\n    click.echo(f'{debug},{cache}')\n\nrunner = CliRunner()\nresult = runner.invoke(cli, ['--help'])\nassert result.exit_code == 0, result.output\n\nout = result.output\nassert '/debug; /no-debug' in out, out\nassert '/cache; /no-cache' in out, out\nassert 'default: debug' in out, out\nassert 'default: no-cache' in out, out\nassert 'default: cache' not in out, out"
+    },
+    "prevention/click/996/behavior/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command(context_settings={\"auto_envvar_prefix\": \"APP\"})\n@click.option(\"--derived-name\", show_envvar=True)\n@click.option(\"--explicit-name\", envvar=\"SPECIAL_NAME\", show_envvar=True)\n@click.option(\"--manual-only\", show_envvar=True, allow_from_autoenv=False)\ndef cli(derived_name, explicit_name, manual_only):\n    pass\n\nresult = CliRunner().invoke(cli, [\"--help\"])\nassert result.exit_code == 0, result.output\n\noutput = result.output\nassert \"APP_DERIVED_NAME\" in output\nassert \"SPECIAL_NAME\" in output\nassert \"APP_EXPLICIT_NAME\" not in output\nassert \"APP_MANUAL_ONLY\" not in output"
+    },
+    "prevention/click/996/both/1": {
+      "code": "import click\n\nopt_dynamic = click.Option([\"--user\"], default=lambda: \"alice\", show_default=True, help=\"name\")\nopt_label = click.Option([\"--owner\"], default=lambda: \"alice\", show_default=\"current user\", help=\"name\")\nopt_static = click.Option([\"--count\"], default=3, show_default=True, help=\"count\")\ncmd = click.Command(\"cmd\", params=[opt_dynamic, opt_label, opt_static])\nctx = click.Context(cmd)\n\nuser_help = opt_dynamic.get_help_record(ctx)\nowner_help = opt_label.get_help_record(ctx)\ncount_help = opt_static.get_help_record(ctx)\n\nassert user_help is not None and owner_help is not None and count_help is not None\nassert \"default: (dynamic)\" in user_help[1]\nassert \"default: (current user)\" in owner_help[1]\nassert \"default: 3\" in count_help[1]\nassert \"function\" not in user_help[1] and \"function\" not in owner_help[1]\nassert \"(dynamic)\" not in owner_help[1]\n"
+    },
+    "prevention/click/996/both/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n\ndef current_user():\n    raise AssertionError('default callable should not be executed while rendering help')\n\n\n@click.command()\n@click.option('--user-dynamic', default=current_user, show_default=True)\n@click.option('--user-labeled', default=current_user, show_default='current user')\ndef cli(user_dynamic, user_labeled):\n    pass\n\n\nresult = CliRunner().invoke(cli, ['--help'])\nassert result.exit_code == 0, result.output\noutput = result.output\n\nassert '--user-dynamic' in output\nassert '--user-labeled' in output\nassert '(dynamic)' in output\nassert '(current user)' in output\nassert 'current_user' not in output\nassert '<function' not in output\n\n# The explicit label should override the generic dynamic marker for that option.\nlabeled_line = next(line for line in output.splitlines() if '--user-labeled' in line)\ndynamic_line = next(line for line in output.splitlines() if '--user-dynamic' in line)\nassert '(current user)' in labeled_line\nassert '(dynamic)' not in labeled_line\nassert '(dynamic)' in dynamic_line\n"
+    },
+    "prevention/click/996/both/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n\ndef dynamic_user():\n    return \"alice\"\n\n\n@click.command()\n@click.option(\"--user\", default=dynamic_user, show_default=True, help=\"Login user\")\n@click.option(\"--owner\", default=dynamic_user, show_default=\"current user\", help=\"File owner\")\ndef cli(user, owner):\n    click.echo(f\"{user}:{owner}\")\n\n\nresult = CliRunner().invoke(cli, [\"--help\"])\nassert result.exit_code == 0, result.output\noutput = result.output\nassert \"--user\" in output and \"dynamic\" in output, output\nassert \"--owner\" in output and \"current user\" in output, output\nassert \"alice\" not in output, output\nassert \"dynamic_user\" not in output, output\n"
+    },
+    "prevention/click/996/memory/1": {
+      "code": "import click\n\ncmd = click.Command(\"cmd\")\nctx = click.Context(cmd)\n\nopt_dynamic = click.Option([\"--user\"], default=lambda: \"alice\", show_default=True)\nrecord_dynamic = opt_dynamic.get_help_record(ctx)\nassert record_dynamic is not None\nassert record_dynamic[0] == \"--user TEXT\"\nassert \"default: (dynamic)\" in record_dynamic[1]\n\nopt_label = click.Option([\"--user\"], default=lambda: \"alice\", show_default=\"current user\")\nrecord_label = opt_label.get_help_record(ctx)\nassert record_label is not None\nassert \"default: (current user)\" in record_label[1]\nassert \"<function\" not in record_label[1]\n"
+    },
+    "prevention/click/996/memory/2": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--user\", default=lambda: \"alice\", show_default=\"current user\", help=\"Selected user\")\ndef cli(user):\n    click.echo(user)\n\nresult = CliRunner().invoke(cli, [\"--help\"])\nassert result.exit_code == 0, result.output\nassert \"--user TEXT\" in result.output\nassert \"current user\" in result.output\nassert \"<function\" not in result.output and \"lambda\" not in result.output, result.output\n"
+    },
+    "prevention/click/996/memory/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--user\", default=lambda: \"alice\", show_default=\"current user\", help=\"Selected user\")\ndef cli(user):\n    click.echo(user)\n\nresult = CliRunner().invoke(cli, [\"--help\"])\nassert result.exit_code == 0, result.output\nassert \"--user TEXT\" in result.output, result.output\nassert \"Selected user  [default: (current user)]\" in result.output, result.output\nassert \"<function\" not in result.output, result.output\nassert \"(dynamic)\" not in result.output, result.output\n"
+    },
+    "prevention/click/996/plain/1": {
+      "code": "import click\n\ncmd = click.Command(\"cmd\")\nctx = click.Context(cmd)\nopt = click.Option(\n    [\"--foo/--no-foo\"],\n    default=True,\n    show_default=True,\n    help=\"Toggle feature\",\n)\nrecord = opt.get_help_record(ctx)\nassert record == (\"--foo / --no-foo\", \"Toggle feature  [default: foo]\")\n"
+    },
+    "prevention/click/996/plain/2": {
+      "code": "import click\n\ncmd = click.Command(\"cmd\")\nctx = click.Context(cmd)\nopt = click.Option(\n    [\"--debug\"],\n    is_flag=True,\n    default=False,\n    show_default=True,\n    help=\"enable debug\",\n)\n\nassert opt.get_help_record(ctx) == (\"--debug\", \"enable debug\")\n"
+    },
+    "prevention/click/996/plain/3": {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command(context_settings={\"auto_envvar_prefix\": \"APP\"})\n@click.option(\"--username\", show_envvar=True, help=\"Login name\")\ndef cli(username):\n    click.echo(username or \"\")\n\nrunner = CliRunner()\nresult = runner.invoke(cli, [\"--help\"])\nassert result.exit_code == 0, result.output\nassert \"--username TEXT\" in result.output, result.output\nassert \"Login name  [env var: APP_USERNAME]\" in result.output, result.output\n"
+    },
+    "prevention/more/284/behavior/1": {
+      "code": "from more_itertools import numeric_range\n\n# Omitting start/step should behave like explicitly passing numeric zero/one\n# of the resulting type.\nimplicit = numeric_range(3.5)\nexplicit = numeric_range(0.0, 3.5, 1.0)\nassert list(implicit) == [0.0, 1.0, 2.0, 3.0]\nassert list(implicit) == list(explicit)\nassert implicit.index(2.0) == 2\nassert implicit.count(2.5) == 0\n\n# A nearby descending case should still honor the stop boundary and float output.\ndesc = numeric_range(3, -1, -1.0)\nassert list(desc) == [3.0, 2.0, 1.0, 0.0]\nassert list(reversed(desc)) == [0.0, 1.0, 2.0, 3.0]\n"
+    },
+    "prevention/more/284/behavior/2": {
+      "code": "from more_itertools import numeric_range\n\n# For descending ranges, the stop boundary is exclusive, but the last value\n# just above that boundary is included.\nnear_boundary = list(numeric_range(3, 0, -1))\nbeyond_boundary = list(numeric_range(3, -1, -1))\n\nassert near_boundary == [3, 2, 1]\nassert beyond_boundary == [3, 2, 1, 0]\n\nr = numeric_range(3, -1, -1)\nassert r.count(0) == 1\nassert r.index(0) == 3\nassert r.count(-1) == 0\n\ntry:\n    r.index(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"stop value must not be considered a member of a descending numeric_range\")\n"
+    },
+    "prevention/more/284/behavior/3": {
+      "code": "from fractions import Fraction\nfrom more_itertools import numeric_range\n\n# Multi-item ascending range with exact arithmetic\nr = numeric_range(Fraction(1, 2), Fraction(5, 2), Fraction(1, 2))\nforward = list(r)\nbackward = list(reversed(r))\n\nassert forward == [Fraction(1, 2), Fraction(1, 1), Fraction(3, 2), Fraction(2, 1)]\nassert backward == forward[::-1]\nfor i, value in enumerate(backward):\n    assert r.index(value) == len(r) - 1 - i\n    assert r.count(value) == 1\n\n# Nearby boundary case: a single-item range should reverse to itself\nsingle = numeric_range(Fraction(2, 1), Fraction(5, 2), Fraction(1, 2))\nassert list(single) == [Fraction(2, 1)]\nassert list(reversed(single)) == [Fraction(2, 1)]\nassert single.index(Fraction(2, 1)) == 0\nassert single.count(Fraction(3, 1)) == 0"
+    },
+    "prevention/more/284/both/1": {
+      "code": "from datetime import datetime, timedelta\nfrom more_itertools import numeric_range\n\nstart = datetime(2019, 1, 1)\nstop = datetime(2019, 1, 3)\nstep = timedelta(days=1)\nforward = list(numeric_range(start, stop, step))\nassert forward == [datetime(2019, 1, 1), datetime(2019, 1, 2)]\nassert stop not in forward\n\nreverse = list(numeric_range(stop, start, -step))\nassert reverse == [datetime(2019, 1, 3), datetime(2019, 1, 2)]\nassert start not in reverse\n"
+    },
+    "prevention/more/284/both/2": {
+      "code": "from datetime import datetime, timedelta\nfrom more_itertools import numeric_range\n\nstart = datetime(2019, 1, 1)\nstep = timedelta(days=1)\n\n# Boundary: the stop endpoint is excluded even when it lands exactly on a step.\nassert list(numeric_range(start, datetime(2019, 1, 2), step)) == [start]\n\n# Nearby case: extending the stop by one more step adds exactly one more item.\nassert list(numeric_range(start, datetime(2019, 1, 3), step)) == [\n    start,\n    datetime(2019, 1, 2),\n]\n\n# Descending datetimes must also use the timedelta step's sign correctly.\nassert list(numeric_range(datetime(2019, 1, 3), start, -step)) == [\n    datetime(2019, 1, 3),\n    datetime(2019, 1, 2),\n]\n"
+    },
+    "prevention/more/284/both/3": {
+      "code": "from datetime import datetime, timedelta\nfrom more_itertools import numeric_range\n\n\ndef as_list(seq):\n    return list(seq)\n\n\nday = timedelta(days=1)\nstart = datetime(2020, 1, 1)\nstop = datetime(2020, 1, 4)\n\nforward = numeric_range(start, stop, day)\nreversed_view = as_list(reversed(forward))\nexplicit_descending = as_list(numeric_range(datetime(2020, 1, 3), start - day, -day))\n\nassert as_list(forward) == [\n    datetime(2020, 1, 1),\n    datetime(2020, 1, 2),\n    datetime(2020, 1, 3),\n]\nassert reversed_view == explicit_descending\nassert reversed_view == [\n    datetime(2020, 1, 3),\n    datetime(2020, 1, 2),\n    datetime(2020, 1, 1),\n]\nassert stop not in forward\nassert start - day not in reversed_view\n\nsingle = numeric_range(start, start + day, day)\nassert as_list(reversed(single)) == as_list(single) == [start]\nassert (start + day) not in single"
+    },
+    "prevention/more/284/memory/1": {
+      "code": "from datetime import datetime, timedelta\nfrom more_itertools import numeric_range\n\nstart = datetime(2019, 1, 1)\nstop = datetime(2019, 1, 3)\nstep = timedelta(days=1)\nitems = list(numeric_range(start, stop, step))\n\nassert items == [\n    datetime(2019, 1, 1),\n    datetime(2019, 1, 2),\n]\nassert stop not in items\n"
+    },
+    "prevention/more/284/memory/2": {
+      "code": "from datetime import datetime, timedelta\nfrom more_itertools import numeric_range\n\nstart = datetime(2019, 1, 1)\nstop = datetime(2019, 1, 3)\nstep = timedelta(days=1)\nitems = list(numeric_range(start, stop, step))\n\nassert items == [\n    datetime(2019, 1, 1),\n    datetime(2019, 1, 2),\n]\nassert stop not in items\nassert list(numeric_range(start, start, step)) == []\n"
+    },
+    "prevention/more/284/memory/3": {
+      "code": "import datetime\nfrom more_itertools import numeric_range\n\nstart = datetime.datetime(2019, 1, 1)\nstop = datetime.datetime(2019, 1, 3)\nstep = datetime.timedelta(days=1)\n\nr = numeric_range(start, stop, step)\nassert list(reversed(r)) == [\n    datetime.datetime(2019, 1, 2),\n    datetime.datetime(2019, 1, 1),\n]\nassert datetime.datetime(2019, 1, 3) not in r"
+    },
+    "prevention/more/284/plain/1": {
+      "code": "from fractions import Fraction\nfrom more_itertools import numeric_range\n\nr = numeric_range(Fraction(1, 2), Fraction(5, 2), Fraction(1, 2))\nassert list(r) == [\n    Fraction(1, 2),\n    Fraction(1, 1),\n    Fraction(3, 2),\n    Fraction(2, 1),\n]\nassert list(reversed(r)) == [\n    Fraction(2, 1),\n    Fraction(3, 2),\n    Fraction(1, 1),\n    Fraction(1, 2),\n]\nassert r.index(Fraction(3, 2)) == 2\nassert r.count(Fraction(5, 2)) == 0"
+    },
+    "prevention/more/284/plain/2": {
+      "code": "from more_itertools import numeric_range\n\nr = numeric_range(1, 0, -2)\nassert list(r) == [1]\nassert list(reversed(r)) == [1]\nassert r.index(1) == 0\ntry:\n    r.index(0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"stop boundary must remain excluded for descending numeric_range\")\n"
+    },
+    "prevention/more/284/plain/3": {
+      "code": "from fractions import Fraction\nfrom more_itertools import numeric_range, chunked\n\nsteps = numeric_range(Fraction(1, 2), Fraction(3), Fraction(1, 2))\nresult = list(chunked(steps, 2))\n\nassert result == [\n    [Fraction(1, 2), Fraction(1, 1)],\n    [Fraction(3, 2), Fraction(2, 1)],\n    [Fraction(5, 2)],\n]\n"
+    },
+    "prevention/more/313/behavior/1": {
+      "code": "from more_itertools import one\n\n\ndef guarded_two_items():\n    yield 'alpha'\n    yield 'beta'\n    raise AssertionError('one() read past the second item')\n\nassert one(['alpha']) == 'alpha'\n\nsentinel = RuntimeError('too many')\ntry:\n    one(guarded_two_items(), too_long=sentinel)\nexcept RuntimeError as exc:\n    assert exc is sentinel\nelse:\n    raise AssertionError('expected the custom too_long exception')\n"
+    },
+    "prevention/more/313/behavior/2": {
+      "code": "from more_itertools import one\n\nmarker = object()\nassert one([marker]) is marker\n\n\ndef two_then_fail_if_read_further():\n    yield 'first'\n    yield 'second'\n    raise AssertionError('one() read past the second item')\n\ntry:\n    one(two_then_fail_if_read_further(), too_long=RuntimeError)\nexcept RuntimeError:\n    pass\nelse:\n    raise AssertionError('one() should raise the supplied too_long exception for a two-item iterable')\n"
+    },
+    "prevention/more/313/behavior/3": {
+      "code": "from more_itertools import one, peekable\n\n# A peekable wrapper should let callers recover any items that `one` did not\n# need to inspect when rejecting a multi-item iterable.\np = peekable(iter([1, 2, 3]))\ntry:\n    one(p)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"one() should reject iterables with more than one item\")\n\nassert list(p) == [3]\n\n# For a true singleton, `one` should return the item and exhaust the peekable.\np_single = peekable(iter([99]))\nassert one(p_single) == 99\nassert list(p_single) == []\n"
+    },
+    "prevention/more/313/both/1": {
+      "code": "from more_itertools import one\n\n# Invariant: with more than one item, one() should inspect only the first two\n# values, report those two in the default ValueError, and leave later items\n# unread.\n\ndef guarded_stream():\n    yield 'alpha'\n    yield 'beta'\n    yield 'gamma'\n    raise AssertionError('one() read past the third item')\n\n# Nearby case: exactly two items still reports the first two values.\ntry:\n    one(['alpha', 'beta'])\nexcept ValueError as e:\n    msg = str(e)\n    assert 'alpha' in msg and 'beta' in msg\nelse:\n    raise AssertionError('one() should fail on two items')\n\n# Representative stream case: more than two items should not consume beyond the\n# second item, so the third item remains available afterwards.\nit = guarded_stream()\ntry:\n    one(it)\nexcept ValueError as e:\n    msg = str(e)\n    assert 'alpha' in msg and 'beta' in msg\nelse:\n    raise AssertionError('one() should fail on multiple items')\n\nassert next(it) == 'gamma'\n"
+    },
+    "prevention/more/313/both/2": {
+      "code": "from more_itertools import one\n\n\ndef guarded_stream(values, max_reads):\n    reads = 0\n    for value in values:\n        reads += 1\n        if reads > max_reads:\n            raise AssertionError(\"one() read past the allowed boundary\")\n        yield value\n\n\nassert one(guarded_stream([10], 2)) == 10\n\ntry:\n    one(guarded_stream([10, 20, 30], 2))\nexcept ValueError as exc:\n    message = str(exc)\nelse:\n    raise AssertionError(\"one() should reject iterables with more than one item\")\n\nassert \"10\" in message and \"20\" in message"
+    },
+    "prevention/more/313/both/3": {
+      "code": "from more_itertools import one, peekable\n\n\ndef three_then_fail():\n    yield 'alpha'\n    yield 'beta'\n    yield 'gamma'\n    raise AssertionError('one() read past the third item')\n\n\nstream = peekable(three_then_fail())\ntry:\n    one(stream)\nexcept ValueError as exc:\n    message = str(exc)\n    assert 'alpha' in message and 'beta' in message\nelse:\n    assert False, 'one() should reject iterables with more than one item'\n\nassert stream.peek() == 'gamma'\nassert next(stream) == 'gamma'\n\nsingle = peekable(iter([42]))\nassert one(single) == 42\nassert single.peek(None) is None\n"
+    },
+    "prevention/more/313/memory/1": {
+      "code": "from more_itertools import one\n\n\ndef guarded_iter():\n    yield 'first'\n    yield 'second'\n    raise AssertionError('one() read past the second item')\n\ntry:\n    one(guarded_iter())\n    raise AssertionError('Expected ValueError for multiple items')\nexcept ValueError as exc:\n    message = str(exc)\n    assert 'first' in message\n    assert 'second' in message\n"
+    },
+    "prevention/more/313/memory/2": {
+      "code": "from more_itertools import one\n\n\ndef guarded_stream():\n    yield 'first'\n    yield 'second'\n    raise AssertionError('one() read past the second item')\n\ntry:\n    one(guarded_stream())\nexcept ValueError as exc:\n    assert str(exc) == (\n        \"Expected exactly one item in iterable, but got 'first', 'second', and perhaps more.\"\n    )\nelse:\n    raise AssertionError('one() should reject iterables with more than one item')\n"
+    },
+    "prevention/more/313/memory/3": {
+      "code": "import more_itertools\n\n\ndef guarded_items():\n    yield 'first'\n    yield 'second'\n    yield 'third'\n    raise AssertionError('iterator was advanced past the third item')\n\n\nit = more_itertools.peekable(guarded_items())\n\ntry:\n    more_itertools.one(it)\nexcept ValueError as exc:\n    message = str(exc)\nelse:\n    raise AssertionError('more_itertools.one should reject iterables with multiple items')\n\nassert \"'first'\" in message and \"'second'\" in message\nassert next(it) == 'third'\n\ntry:\n    next(it)\nexcept AssertionError as exc:\n    assert 'advanced past the third item' in str(exc)\nelse:\n    raise AssertionError('the guarded iterator should raise when read too far')\n"
+    },
+    "prevention/more/313/plain/1": {
+      "code": "from more_itertools import one\n\n\ndef single_item():\n    yield 'only'\n\n\nassert one(single_item()) == 'only'\nassert one([42]) == 42\n"
+    },
+    "prevention/more/313/plain/2": {
+      "code": "from more_itertools import one\n\n\ndef stream():\n    yield 'first'\n    yield 'second'\n    raise AssertionError('one() read past the second item for an overlong iterable')\n\nassert one(['only']) == 'only'\n\ntry:\n    one(stream(), too_long=RuntimeError)\nexcept RuntimeError:\n    pass\nelse:\n    raise AssertionError('one() should raise the provided too_long exception for exactly two items')\n"
+    },
+    "prevention/more/313/plain/3": {
+      "code": "from more_itertools import one, spy\n\n\ndef stream():\n    yield \"only\"\n\n\nhead, remainder = spy(stream())\nassert head == [\"only\"]\nassert one(remainder) == \"only\"\nassert list(remainder) == []\n"
+    },
+    "prevention/more/368/behavior/2": {
+      "code": "from more_itertools import partition\n\n# Boundary: a singleton iterable should place its only item entirely on one side.\nfalse_items, true_items = partition(None, [0])\nassert list(false_items) == [0]\nassert list(true_items) == []\n\nfalse_items, true_items = partition(None, [1])\nassert list(false_items) == []\nassert list(true_items) == [1]\n\n# Nearby contrast: omitting pred must behave like passing bool explicitly.\nnone_false, none_true = partition(None, [0, 1, '', 'x'])\nbool_false, bool_true = partition(bool, [0, 1, '', 'x'])\nassert list(none_false) == list(bool_false)\nassert list(none_true) == list(bool_true)\n"
+    },
+    "prevention/more/368/behavior/3": {
+      "code": "from more_itertools import partition, take\n\n\ndef guarded_items():\n    yield 1\n    yield 0\n    raise AssertionError('partition read past the first needed false item')\n\n\nfalse_items, true_items = partition(None, guarded_items())\nassert take(1, false_items) == [0]\n\nsample = [0, 1, False, 2, '', 3]\nfalse_none, true_none = partition(None, sample)\nfalse_bool, true_bool = partition(bool, sample)\nassert list(false_none) == list(false_bool) == [0, False, '']\nassert list(true_none) == list(true_bool) == [1, 2, 3]\n"
+    },
+    "prevention/more/368/both/1": {
+      "code": "from more_itertools import partition\n\n\ndef guarded_stream():\n    yield 0\n    yield 1\n    raise AssertionError('partition consumed more input than needed')\n\n# Omitting the predicate should default to bool and remain lazy.\nfalse_items, true_items = partition(None, guarded_stream())\nassert next(false_items) == 0\nassert next(true_items) == 1\n\n# The None default should behave the same as an explicit bool predicate\n# and should return the original items split by truthiness.\ndata = [0, 1, False, True, '', ' ']\nfalse_a, true_a = partition(None, data)\nfalse_b, true_b = partition(bool, data)\nassert list(false_a) == [0, False, '']\nassert list(true_a) == [1, True, ' ']\nassert list(false_b) == [0, False, '']\nassert list(true_b) == [1, True, ' ']\n"
+    },
+    "prevention/more/368/both/2": {
+      "code": "from more_itertools import partition\n\n# Boundary case: every item is falsy, so the truthy side should be empty.\nall_falsy = [0, False, '', [], None]\nfalse_items_default, true_items_default = partition(None, iter(all_falsy))\nfalse_items_explicit, true_items_explicit = partition(bool, iter(all_falsy))\n\nassert list(false_items_default) == all_falsy\nassert list(true_items_default) == []\nassert list(false_items_explicit) == all_falsy\nassert list(true_items_explicit) == []\n\n# Nearby contrasting case: adding one truthy item should move only that item.\nmixed = [0, False, '', 1]\nfalse_default, true_default = partition(None, iter(mixed))\nfalse_explicit, true_explicit = partition(bool, iter(mixed))\n\nassert list(false_default) == [0, False, '']\nassert list(true_default) == [1]\nassert list(false_explicit) == [0, False, '']\nassert list(true_explicit) == [1]\n"
+    },
+    "prevention/more/368/both/3": {
+      "code": "from more_itertools import partition, take\n\n\ndef guarded_stream():\n    yield 0\n    yield 1\n    yield False\n    yield 2\n    raise AssertionError('partition read past the bounded test input')\n\n\nfalse_none, true_none = partition(None, guarded_stream())\nassert take(2, false_none) == [0, False]\nassert take(2, true_none) == [1, 2]\n\nfalse_bool, true_bool = partition(bool, [0, 1, False, 2])\nassert take(2, false_bool) == [0, False]\nassert take(2, true_bool) == [1, 2]\n"
+    },
+    "prevention/more/368/memory/1": {
+      "code": "from more_itertools import partition\n\nitems = [0, 1, False, True, '', ' ']\nfalse_items, true_items = partition(None, items)\n\nassert list(false_items) == [0, False, '']\nassert list(true_items) == [1, True, ' ']\n"
+    },
+    "prevention/more/368/memory/2": {
+      "code": "from more_itertools import partition\n\nitems = [0, False, '', None]\nfalse_items, true_items = partition(None, items)\n\nassert list(false_items) == [0, False, '', None]\nassert list(true_items) == []\n"
+    },
+    "prevention/more/368/plain/1": {
+      "code": "from more_itertools import partition\n\nfalse_items, true_items = partition(None, [0, 1, False, True, '', ' '])\nassert list(false_items) == [0, False, '']\nassert list(true_items) == [1, True, ' ']\n"
+    },
+    "prevention/more/368/plain/2": {
+      "code": "from more_itertools import partition\n\n\ndef single_item_stream():\n    yield 0\n    raise AssertionError('partition read past the single available item')\n\n\nfalse_items, true_items = partition(None, single_item_stream())\nassert next(false_items) == 0\n"
+    },
+    "prevention/more/368/plain/3": {
+      "code": "from more_itertools import partition, take\n\n\ndef guarded_numbers():\n    for i in range(6):\n        yield i\n    raise AssertionError('partition consumed past the needed items')\n\n\nevens, odds = partition(lambda x: x % 2, guarded_numbers())\n\nassert take(2, odds) == [1, 3]\nassert take(3, evens) == [0, 2, 4]\n"
+    },
+    "prevention/more/412/behavior/1": {
+      "code": "from more_itertools import spy\n\n\ndef guarded():\n    yield 'x'\n    yield 'y'\n    raise AssertionError('source was advanced too far')\n\n\nhead, iterator = spy(guarded())\nassert head == ['x']\nassert [next(iterator), next(iterator)] == ['x', 'y']\n\nhead2, iterator2 = spy([1, 2], 5)\nassert head2 == [1, 2]\nassert list(iterator2) == [1, 2]\n"
+    },
+    "prevention/more/412/behavior/2": {
+      "code": "from more_itertools import spy\n\n\ndef tracked(iterable, log):\n    for item in iterable:\n        log.append(item)\n        yield item\n    log.append('done')\n\n\n# Boundary case: requesting zero preview items should not consume anything.\nlog0 = []\nhead0, it0 = spy(tracked([1, 2], log0), 0)\nassert head0 == []\nassert log0 == []\nassert list(it0) == [1, 2]\nassert log0 == [1, 2, 'done']\n\n# Nearby contrasting case: requesting one item should consume exactly one item\n# for the preview, while the returned iterator still yields the full sequence.\nlog1 = []\nhead1, it1 = spy(tracked([1, 2], log1), 1)\nassert head1 == [1]\nassert log1 == [1]\nassert list(it1) == [1, 2]\nassert log1 == [1, 2, 'done']\n"
+    },
+    "prevention/more/412/behavior/3": {
+      "code": "from more_itertools import spy, take\n\n\ndef guarded_stream():\n    for item in [10, 20, 30]:\n        yield item\n    raise AssertionError('read too far')\n\n# Looking ahead should not consume items from the replay iterator.\nhead, replay = spy(guarded_stream(), 2)\nassert head == [10, 20]\nassert take(3, replay) == [10, 20, 30]\n\n# Requesting more items than available should still replay exactly the source.\nhead2, replay2 = spy((1, 2, 3), 10)\nassert head2 == [1, 2, 3]\nassert take(10, replay2) == [1, 2, 3]\n"
+    },
+    "prevention/more/412/both/2": {
+      "code": "from more_itertools import spy\n\nsource = [[1], [2]]\n\n# Boundary case: ask for more preview items than the iterable contains.\npreview, replay = spy(source, 5)\nassert preview == [[1], [2]]\n\n# Replacing an entry in the preview list must not change what replay yields.\npreview[0] = ['changed']\n\n# But the preview is only a shallow copy, so mutating a shared element is visible.\npreview[1].append(99)\n\nreplayed = list(replay)\nassert replayed[0] == [1]\nassert replayed[1] == [2, 99]\n\n# Nearby non-boundary case: exact-length preview should behave the same way.\npreview2, replay2 = spy(source, 2)\npreview2[0] = ['other']\nassert list(replay2)[0] == [1]\n"
+    },
+    "prevention/more/412/both/3": {
+      "code": "from more_itertools import spy, take\n\nshared = [1]\n\ndef guarded_items():\n    yield shared\n    yield 'second'\n    raise AssertionError('replay consumed more than the previewed items')\n\npreview, replay = spy(guarded_items(), 2)\npreview[0].append(2)\npreview[1] = 'changed in preview only'\nreplayed = take(2, replay)\n\nassert replayed[0] is shared\nassert replayed[0] == [1, 2]\nassert replayed[1] == 'second'\n"
+    },
+    "prevention/more/412/memory/1": {
+      "code": "from more_itertools import spy\n\nsource = ['a', 'b', 'c']\nhead, it = spy(source, 2)\nhead[0] = 'changed'\nassert head == ['changed', 'b']\nassert list(it) == ['a', 'b', 'c']"
+    },
+    "prevention/more/412/memory/2": {
+      "code": "from more_itertools import spy\n\n\ndef stream():\n    yield 'x'\n    yield 'y'\n    raise AssertionError('spy advanced the source beyond the available items')\n\n\nhead, replay = spy(stream(), 0)\n\nassert head == []\nassert next(replay) == 'x'\nassert next(replay) == 'y'\n"
+    },
+    "prevention/more/412/memory/3": {
+      "code": "from more_itertools import spy, take\n\nitems = [[1], [2], [3]]\npreview, replay = spy(items, 2)\n\npreview[0] = ['replaced only in preview']\npreview[1].append(99)\n\nassert take(2, replay) == [[1], [2, 99]]\nassert list(replay) == [[3]]"
+    },
+    "prevention/more/412/plain/1": {
+      "code": "from more_itertools import spy\n\nhead, iterable = spy([1, 2, 3], 2)\nhead.append(99)\n\nassert head == [1, 2, 99]\nassert list(iterable) == [1, 2, 3]"
+    },
+    "prevention/more/412/plain/2": {
+      "code": "from more_itertools import spy\n\n\ndef limited_gen():\n    data = [10, 20, 30]\n    for item in data:\n        yield item\n\nhead, it = spy(limited_gen(), 0)\n\nassert head == []\nassert list(it) == [10, 20, 30]"
+    },
+    "prevention/more/412/plain/3": {
+      "code": "from more_itertools import spy, take\n\n\ndef guarded_stream():\n    yield 'x'\n    yield 'y'\n    raise AssertionError('spy or the consumer read past the available peeked items')\n\n\nhead, it = spy(guarded_stream(), 2)\nassert head == ['x', 'y']\nassert take(2, it) == ['x', 'y']"
+    },
+    "prevention/more/423/behavior/1": {
+      "code": "from itertools import permutations\nfrom more_itertools import distinct_permutations\n\nitems = [1, 0, 1]\n\n# Omitting r should behave like explicitly requesting the full length.\nimplicit_full = list(distinct_permutations(items))\nexplicit_full = list(distinct_permutations(items, r=len(items)))\nexpected_full = sorted(set(permutations(items)))\nassert implicit_full == explicit_full == expected_full\n\n# A nearby partial-length case should also match the unique permutations.\npartial = sorted(distinct_permutations(items, r=2))\nexpected_partial = sorted(set(permutations(items, 2)))\nassert partial == expected_partial\n"
+    },
+    "prevention/more/423/behavior/2": {
+      "code": "from more_itertools import distinct_permutations\n\nitems = [1, 1, 2]\n\n# Boundary: requesting zero-length permutations should yield exactly one empty tuple.\nzero = list(distinct_permutations(items, r=0))\nassert zero == [()], zero\n\n# Nearby case: length-1 permutations should still deduplicate repeated input values.\none = set(distinct_permutations(items, r=1))\nassert one == {(1,), (2,)}, one\n\n# Out-of-range boundary: asking for more items than available should yield nothing.\ntoo_long = list(distinct_permutations(items, r=4))\nassert too_long == [], too_long\n"
+    },
+    "prevention/more/423/behavior/3": {
+      "code": "from itertools import permutations\nfrom more_itertools import distinct_permutations, unique_everseen\n\nitems = [2, 1, 2]\n\n# Omitting r should match giving the full length explicitly.\nfull_default = list(distinct_permutations(items))\nfull_explicit = list(distinct_permutations(items, r=len(items)))\nassert full_default == full_explicit\n\n# For a nearby partial-length case, distinct_permutations should match\n# deduplicating ordinary permutations with another public helper.\npartial = set(distinct_permutations(items, r=2))\nreference = set(unique_everseen(permutations(items, 2)))\nassert partial == reference == {(1, 2), (2, 1), (2, 2)}\n"
+    },
+    "prevention/more/423/both/1": {
+      "code": "from more_itertools import distinct_permutations\n\nsingle_explicit = list(distinct_permutations([7], r=1))\nsingle_default = list(distinct_permutations([7]))\nduplicate_source = list(distinct_permutations([7, 7], r=1))\n\nassert single_explicit == [(7,)]\nassert single_default == [(7,)]\nassert duplicate_source == [(7,)]\nassert set(single_explicit) == set(duplicate_source) == {(7,)}\n"
+    },
+    "prevention/more/423/both/2": {
+      "code": "from itertools import permutations\nfrom more_itertools import distinct_permutations\n\nsingle_explicit = list(distinct_permutations([7], r=1))\nsingle_default = list(distinct_permutations([7]))\nnearby = list(distinct_permutations([7, 8], r=1))\n\nassert single_explicit == [(7,)]\nassert single_explicit == single_default\nassert set(single_explicit) == {(7,)}\nassert set(nearby) == set(permutations([7, 8], 1)) == {(7,), (8,)}\n"
+    },
+    "prevention/more/423/memory/1": {
+      "code": "from more_itertools import distinct_permutations\n\nresult = list(distinct_permutations([42], r=1))\nassert result == [(42,)]\nassert set(result) == {(42,)}\n"
+    },
+    "prevention/more/423/memory/2": {
+      "code": "from more_itertools import distinct_permutations\n\nresult = list(distinct_permutations([42], r=1))\nassert result == [(42,)], result\nassert isinstance(result[0], tuple) and len(result[0]) == 1\n"
+    },
+    "prevention/more/423/memory/3": {
+      "code": "from more_itertools import distinct_permutations, take\n\nit = distinct_permutations([1], r=1)\nassert take(2, it) == [(1,)]\nassert set(distinct_permutations([1], r=1)) == {(1,)}\n"
+    },
+    "prevention/more/423/plain/1": {
+      "code": "from more_itertools import distinct_permutations\n\nresult = list(distinct_permutations([1, 0, 1], r=2))\nassert sorted(result) == [(0, 1), (1, 0), (1, 1)]\nassert len(result) == len(set(result)) == 3\n"
+    },
+    "prevention/more/423/plain/2": {
+      "code": "from more_itertools import distinct_permutations\n\nresult = list(distinct_permutations([1, 1, 2], r=0))\nassert result == [()], result\n"
+    },
+    "prevention/more/423/plain/3": {
+      "code": "import more_itertools as mi\n\nit = mi.distinct_permutations([1, 0, 1])\nassert mi.take(2, it) == [(0, 1, 1), (1, 0, 1)]\nassert list(it) == [(1, 1, 0)]\n"
+    },
+    "prevention/more/454/behavior/1": {
+      "code": "from more_itertools import last\n\n# Non-empty iterables should return their final element whether passed as a\n# sequence or as a one-pass iterator.\nassert last([1, 2, 3]) == 3\nassert last(iter([1, 2, 3])) == 3\n\n# An explicit default is only for empty iterables and should not replace a real\n# last value, even when that value is None.\nassert last([0, None], \"fallback\") is None\nassert last([], \"fallback\") == \"fallback\"\n\n# Without a default, empty iterables should raise ValueError.\ntry:\n    last([])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"last([]) should raise ValueError when no default is provided\")\n"
+    },
+    "prevention/more/454/behavior/2": {
+      "code": "import more_itertools as mit\n\n# Omitted default on an empty iterable should raise, but an explicit None\n# default is a valid return value.\ntry:\n    mit.last([])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"last([]) should raise ValueError when no default is provided\")\n\nassert mit.last([], None) is None\nassert mit.last([0], None) == 0\n"
+    },
+    "prevention/more/454/behavior/3": {
+      "code": "from more_itertools import chunked, last\n\nsentinel = object()\n\n# A partial trailing chunk is still the last yielded item.\nassert last(chunked(range(5), 2), sentinel) == [4]\n\n# When the input divides evenly, the final full chunk should be returned.\nassert last(chunked(range(6), 2), sentinel) == [4, 5]\n\n# The default is only for a truly empty iterable of chunks.\nassert last(chunked([], 2), sentinel) is sentinel\n"
+    },
+    "prevention/more/454/both/1": {
+      "code": "from more_itertools import last\n\nfirst = {'a': 1, 'b': 2, 'c': 3}\nassert last(first) == 'c'\n\nwith_negative_key = {0: 'zero', -1: 'ordinary-value', 5: 'final-value'}\nassert last(with_negative_key) == 5\nassert last(with_negative_key) == last(iter(with_negative_key))\nassert last(with_negative_key) != with_negative_key[-1]\n"
+    },
+    "prevention/more/454/both/2": {
+      "code": "from more_itertools import last\n\n# A dictionary should be treated as an iterable of keys in insertion order.\n# In particular, a key of -1 is just a normal key, not an instruction to\n# index from the end or fetch the associated value.\nfirst_case = {-1: 'sentinel-like value', 2: 'two', 5: 'five'}\nsecond_case = {2: 'two', 5: 'five', -1: 'sentinel-like value'}\n\nassert last(first_case) == 5\nassert last(second_case) == -1"
+    },
+    "prevention/more/454/both/3": {
+      "code": "from more_itertools import last, ilen, nth\n\ndef fresh_mapping(include_negative_one):\n    d = {'first': 1, 'middle': 2}\n    if include_negative_one:\n        d[-1] = 'ordinary value'\n    d['final'] = 99\n    return d\n\nfor include_negative_one in (False, True):\n    d = fresh_mapping(include_negative_one)\n    reference = nth(iter(d), ilen(d) - 1)\n    assert reference == 'final'\n    assert last(d) == reference\n"
+    },
+    "prevention/more/454/memory/1": {
+      "code": "from more_itertools import last\n\nmapping = {0: 'zero', -1: 'sentinel-like key', 2: 'two'}\nassert last(mapping) == 2\n"
+    },
+    "prevention/more/454/memory/2": {
+      "code": "from more_itertools import last\n\ndata = {0: 'first', -1: 'sentinel-value'}\nassert last(data) == -1\n"
+    },
+    "prevention/more/454/memory/3": {
+      "code": "from more_itertools import last, peekable\n\nmapping = {1: 'first', -1: 'value for ordinary key -1', 2: 'final value'}\n\nassert last(mapping) == 2\n\nwrapped = peekable(mapping)\nassert wrapped.peek() == 1\nassert last(wrapped) == 2\n"
+    },
+    "prevention/more/454/plain/1": {
+      "code": "from more_itertools import last\n\nassert last([0, 1, 2, 3]) == 3\nassert last([], 'fallback') == 'fallback'\n"
+    },
+    "prevention/more/454/plain/2": {
+      "code": "from more_itertools import last\n\ndef empty_gen():\n    if False:\n        yield None\n\nsentinel = object()\nassert last(empty_gen(), sentinel) is sentinel\n"
+    },
+    "prevention/more/454/plain/3": {
+      "code": "from more_itertools import peekable, last\n\nit = peekable([1, 2, 3])\nassert next(it) == 1\nassert last(it) == 3"
+    },
+    "prevention/more/483/behavior/1": {
+      "code": "from itertools import combinations\nfrom more_itertools import distinct_combinations\n\n\ndef reference_distinct_combinations(iterable, r):\n    seen = set()\n    out = []\n    for combo in combinations(iterable, r):\n        if combo not in seen:\n            seen.add(combo)\n            out.append(combo)\n    return out\n\ncase1 = [0, 0, 1]\nresult1 = list(distinct_combinations(case1, 2))\nassert result1 == reference_distinct_combinations(case1, 2)\nassert (0, 0) in result1 and (0, 1) in result1\nassert len(result1) == len(set(result1))\n\ncase2 = (0, 1, 1)\nresult2 = list(distinct_combinations(case2, 2))\nassert result2 == reference_distinct_combinations(case2, 2)\nassert (1, 1) in result2 and (0, 1) in result2\nassert len(result2) == len(set(result2))\n"
+    },
+    "prevention/more/483/behavior/2": {
+      "code": "from itertools import combinations\nfrom more_itertools import distinct_combinations\n\n\ndef unreadable_stream():\n    raise AssertionError('distinct_combinations read the iterable for r=0')\n    yield  # pragma: no cover\n\n# Boundary case: choosing zero items should succeed without consuming the input.\nassert list(distinct_combinations(unreadable_stream(), 0)) == [()]\n\n# Nearby case: for a positive r, duplicates should still be collapsed to distinct combinations.\ndata = [0, 0, 1]\nresult = set(distinct_combinations(data, 1))\nreference = set(combinations(data, 1))\nassert result == reference == {(0,), (1,)}\n"
+    },
+    "prevention/more/483/both/1": {
+      "code": "import sys\nfrom more_itertools import distinct_combinations\n\nn = sys.getrecursionlimit() + 5\npool = tuple(range(n))\n\nfull = next(distinct_combinations(pool, n))\nassert full == pool\n\nalmost_full = next(distinct_combinations(pool, n - 1))\nassert almost_full == pool[:-1]\n"
+    },
+    "prevention/more/483/both/3": {
+      "code": "from itertools import combinations\nimport sys\nfrom more_itertools import distinct_combinations, unique_everseen\n\n# Distinct combinations should match the deduplicated combinations reference\n# and preserve the first-occurrence order of values.\ndata = [0, 0, 1, 0]\nexpected = list(unique_everseen(combinations(data, 2)))\nactual = list(distinct_combinations(data, 2))\nassert actual == expected\n\n# Requesting only the first result should not recurse with r, even for very\n# large r, and should still yield the full combination when only one exists.\nr = sys.getrecursionlimit() + 5\nfirst = next(distinct_combinations(range(r), r))\nassert first == tuple(range(r))\n"
+    },
+    "prevention/more/483/memory/1": {
+      "code": "from more_itertools import distinct_combinations\n\nr = 1100\nit = distinct_combinations(range(r), r)\nfirst = next(it)\nassert first == tuple(range(r))\n"
+    },
+    "prevention/more/483/memory/2": {
+      "code": "import sys\nfrom more_itertools import distinct_combinations\n\nr = sys.getrecursionlimit() + 10\nit = distinct_combinations([0] * r, r)\nfirst = next(it)\nassert first == (0,) * r\ntry:\n    next(it)\n    assert False, 'expected only one distinct combination'\nexcept StopIteration:\n    pass\n"
+    },
+    "prevention/more/483/memory/3": {
+      "code": "import sys\nfrom more_itertools import distinct_combinations, take\n\nr = sys.getrecursionlimit() + 10\nfirst = take(1, distinct_combinations(range(r), r))\nassert first == [tuple(range(r))]\n"
+    },
+    "prevention/more/483/plain/1": {
+      "code": "from more_itertools import distinct_combinations\n\nresult = list(distinct_combinations([0, 0, 1], 2))\nassert result == [(0, 0), (0, 1)], result\n"
+    },
+    "prevention/more/483/plain/2": {
+      "code": "from more_itertools import distinct_combinations\n\nresult = list(distinct_combinations([1, 1, 2], 0))\nassert result == [()], result\n"
+    },
+    "prevention/more/488/behavior/1": {
+      "code": "from more_itertools import unique_everseen\n\n# With a key, duplicates are detected by the transformed value,\n# but the first original element must be preserved in output order.\nletters = ['A', 'a', 'B', 'b', 'A', 'c', 'C']\nassert list(unique_everseen(letters, key=str.lower)) == ['A', 'B', 'c']\n\n# For unhashable items, using no key and using a hashable key should\n# produce the same unique elements in the same first-seen order.\nrows = [[1, 2], [2, 3], [1, 2], [2, 3, 4], [2, 3]]\nassert list(unique_everseen(rows)) == [[1, 2], [2, 3], [2, 3, 4]]\nassert list(unique_everseen(rows, key=tuple)) == [[1, 2], [2, 3], [2, 3, 4]]\n"
+    },
+    "prevention/more/488/behavior/2": {
+      "code": "from more_itertools import unique_everseen\n\na = [1, 2]\nb = [1, 2]\nc = [2, 3]\ndata = ['start', a, b, 'start', c, b]\n\nresult_default = list(unique_everseen(data))\nresult_none = list(unique_everseen(data, key=None))\n\nassert result_default == ['start', [1, 2], [2, 3]]\nassert result_none == result_default\nassert result_default[1] is a\nassert result_default[2] is c\n"
+    },
+    "prevention/more/488/behavior/3": {
+      "code": "from more_itertools import unique_everseen, take\n\n\ndef limited_lists():\n    yield [1, 2]\n    yield [1, 2]\n    yield [2, 3]\n    raise AssertionError('unique_everseen read past the second unique item')\n\n\n# With unhashable inputs and a key, unique_everseen should preserve the\n# first original representative of each key and stay lazy when combined\n# with take.\nresult_lists = take(2, unique_everseen(limited_lists(), key=tuple))\nassert result_lists == [[1, 2], [2, 3]]\nassert all(isinstance(x, list) for x in result_lists)\n\n# Nearby equivalent case: hashable tuples without a key should produce the\n# same logical unique sequence.\nresult_tuples = take(2, unique_everseen([(1, 2), (1, 2), (2, 3)]))\nassert [list(x) for x in result_tuples] == result_lists\n"
+    },
+    "prevention/more/488/both/1": {
+      "code": "from more_itertools import unique_everseen\n\nclass FalsyLower:\n    def __call__(self, value):\n        return value.lower()\n    def __bool__(self):\n        return False\n\nsample = 'ABBCcADa'\nwith_falsy_key = list(unique_everseen(sample, key=FalsyLower()))\nwith_normal_key = list(unique_everseen(sample, key=str.lower))\nwithout_key = list(unique_everseen(sample))\n\nassert with_falsy_key == ['A', 'B', 'C', 'D']\nassert with_falsy_key == with_normal_key\nassert without_key == ['A', 'B', 'C', 'c', 'D', 'a']\nassert with_falsy_key != without_key\n"
+    },
+    "prevention/more/488/both/2": {
+      "code": "from more_itertools import unique_everseen\n\nclass FalsyLower:\n    def __call__(self, value):\n        return value.lower()\n    def __bool__(self):\n        return False\n\nitems = ['A', 'a', 'B', 'b', 'A', 'C', 'c']\n\nwith_falsy_key = list(unique_everseen(items, key=FalsyLower()))\nwith_truthy_key = list(unique_everseen(items, key=str.lower))\nwithout_key = list(unique_everseen(items, key=None))\n\nassert with_falsy_key == ['A', 'B', 'C']\nassert with_falsy_key == with_truthy_key\nassert without_key == ['A', 'a', 'B', 'b', 'C', 'c']\n"
+    },
+    "prevention/more/488/both/3": {
+      "code": "from more_itertools import unique_everseen, take\n\n\nclass FalsyLower:\n    def __bool__(self):\n        return False\n\n    def __call__(self, value):\n        return value.lower()\n\n\ndef short_stream():\n    for item in [\"A\", \"a\", \"B\", \"b\", \"C\"]:\n        yield item\n    raise AssertionError(\"unique_everseen read past the needed unique items\")\n\n\n# A falsy callable key must still be applied, and take() should stop after\n# the requested number of unique results without over-reading the source.\nassert take(3, unique_everseen(short_stream(), key=FalsyLower())) == [\"A\", \"B\", \"C\"]\n\n# By contrast, omitting the key (or passing None) must leave case-sensitive\n# distinctness unchanged.\nsource = [\"A\", \"a\", \"B\"]\nassert list(unique_everseen(source)) == [\"A\", \"a\", \"B\"]\nassert list(unique_everseen(source, key=None)) == [\"A\", \"a\", \"B\"]\n"
+    },
+    "prevention/more/488/memory/1": {
+      "code": "from more_itertools import unique_everseen\n\nclass FalsyLower:\n    def __call__(self, value):\n        return value.lower()\n\n    def __bool__(self):\n        return False\n\nresult = list(unique_everseen(['A', 'a', 'B', 'b', 'A'], key=FalsyLower()))\nassert result == ['A', 'B']"
+    },
+    "prevention/more/488/memory/2": {
+      "code": "from more_itertools import unique_everseen\n\nclass FalsyLower:\n    def __bool__(self):\n        return False\n\n    def __call__(self, value):\n        return value.lower()\n\nresult = list(unique_everseen(['A', 'a', 'B', 'b', 'A'], key=FalsyLower()))\nassert result == ['A', 'B'], result\n"
+    },
+    "prevention/more/488/memory/3": {
+      "code": "from more_itertools import take, unique_everseen\n\nclass FalsyLower:\n    def __call__(self, value):\n        return value.lower()\n\n    def __bool__(self):\n        return False\n\n\ndef guarded_letters():\n    yield 'A'\n    yield 'a'\n    yield 'B'\n    yield 'b'\n    raise AssertionError('unique_everseen read past the finite prefix needed by take')\n\nresult = take(2, unique_everseen(guarded_letters(), key=FalsyLower()))\nassert result == ['A', 'B']"
+    },
+    "prevention/more/488/plain/1": {
+      "code": "from more_itertools import unique_everseen\n\nitems = [[1, 2], [2, 3], [1, 2], [3, 4], [2, 3]]\nresult = list(unique_everseen(items, key=tuple))\nassert result == [[1, 2], [2, 3], [3, 4]]"
+    },
+    "prevention/more/488/plain/2": {
+      "code": "from more_itertools import unique_everseen\n\ndata = [[], [], [1], [], [1]]\nresult = list(unique_everseen(data))\n\nassert result == [[], [1]]\nassert result[0] is data[0]\nassert result[1] is data[2]\n"
+    },
+    "prevention/more/488/plain/3": {
+      "code": "from more_itertools import chunked, take, unique_everseen\n\n\ndef guarded_source():\n    for item in [1, 2, 1, 2, 3, 4]:\n        yield item\n    raise AssertionError('read past the finite input needed for two unique chunks')\n\nresult = take(2, unique_everseen(chunked(guarded_source(), 2), key=tuple))\nassert result == [[1, 2], [3, 4]]"
+    },
+    "prevention/more/509/behavior/1": {
+      "code": "from more_itertools import split_before\n\n# Invariant: matching items start a new group, never create an empty leading\n# group, and maxsplit limits further splitting by leaving the remaining items\n# together.\nnums = [0, 1, 2, 3, 4, 5]\npred = lambda n: n % 2 == 0\n\nassert list(split_before(nums, pred)) == [[0, 1], [2, 3], [4, 5]]\nassert list(split_before(nums, pred, maxsplit=1)) == [[0, 1], [2, 3, 4, 5]]\nassert list(split_before([2, 1, 0], pred)) == [[2, 1], [0]]\n"
+    },
+    "prevention/more/509/behavior/2": {
+      "code": "from more_itertools import split_before\n\n# Boundary case: the first item matches the predicate.\nleading_boundary = list(split_before([0, 1, 0, 2], lambda x: x == 0))\nassert leading_boundary == [[0, 1], [0, 2]]\n\n# Nearby contrasting case: the first item does not match, so the split\n# happens only before the later matching item.\ninternal_boundary = list(split_before([1, 0, 2], lambda x: x == 0))\nassert internal_boundary == [[1], [0, 2]]\n"
+    },
+    "prevention/more/509/behavior/3": {
+      "code": "from more_itertools import split_before, flatten\n\nitems = [0, 1, 3, 4, 6, 7]\npred = lambda n: n % 3 == 0\n\nunlimited_default = list(split_before(items, pred))\nunlimited_explicit = list(split_before(items, pred, maxsplit=-1))\nlimited_once = list(split_before(items, pred, maxsplit=1))\n\nassert unlimited_default == unlimited_explicit\nassert list(flatten(unlimited_default)) == items\nassert list(flatten(limited_once)) == items\nassert limited_once == [unlimited_default[0], items[2:]]"
+    },
+    "prevention/more/509/both/1": {
+      "code": "from more_itertools import split_before\n\n# Default behavior on empty input should produce no groups.\nassert list(split_before([], lambda x: True)) == []\n\n# Explicitly disabling splitting is a different mode: the whole input,\n# even when empty, is returned as a single group.\nassert list(split_before([], lambda x: True, maxsplit=0)) == [[]]\n\n# Representative non-empty call: split before uppercase letters.\nassert list(split_before('OneTwo', str.isupper)) == [['O', 'n', 'e'], ['T', 'w', 'o']]\n"
+    },
+    "prevention/more/509/both/3": {
+      "code": "import more_itertools as mi\n\n# Empty input should produce no groups at all.\nassert list(mi.split_before([], lambda x: True)) == []\n\n# If the first item matches, it starts the first non-empty group rather than\n# creating an empty group before it.\nfirst_match_groups = list(mi.split_before([2, 3], lambda n: n % 2 == 0))\nassert first_match_groups == [[2, 3]]\n\n# split_before groups should still flatten back to the original data.\ndata = [1, 2, 3, 4]\ngroups = list(mi.split_before(data, lambda n: n % 2 == 0))\nassert groups == [[1], [2, 3], [4]]\nassert list(mi.flatten(groups)) == data\n"
+    },
+    "prevention/more/509/memory/1": {
+      "code": "from more_itertools import split_before\n\nresult = list(split_before([], lambda x: x == 0))\nassert result == [], result\n"
+    },
+    "prevention/more/509/memory/2": {
+      "code": "from more_itertools import split_before\n\nresult = list(split_before([], lambda x: True))\nassert result == [], result\n"
+    },
+    "prevention/more/509/plain/1": {
+      "code": "from more_itertools import split_before\n\nresult = list(split_before([0, 1, 2, 3, 4, 5], lambda n: n % 2 == 0, maxsplit=1))\nassert result == [[0, 1], [2, 3, 4, 5]], result\n"
+    },
+    "prevention/more/509/plain/2": {
+      "code": "from more_itertools import split_before\n\n# Boundary case: maxsplit=0 should return the entire iterable as one group\n# without consulting the predicate at all.\ndef raising_pred(_):\n    raise AssertionError('predicate should not be called when maxsplit=0')\n\nresult = list(split_before([1, 2, 3], raising_pred, maxsplit=0))\nassert result == [[1, 2, 3]]"
+    },
+    "prevention/more/534/behavior/2": {
+      "code": "from more_itertools import repeat_each\n\nitems = ['x', 'y']\nassert list(repeat_each(items, 0)) == []\nassert list(repeat_each(iter(items), 1)) == items\n"
+    },
+    "prevention/more/534/behavior/3": {
+      "code": "from more_itertools import repeat_each, chunked\n\n# Repeated items should stay adjacent so downstream grouping can recover\n# one group per original element.\ngroups = [tuple(part) for part in chunked(repeat_each(['A', 'B', 'C'], 2), 2)]\nassert groups == [('A', 'A'), ('B', 'B'), ('C', 'C')]\n\n# Nearby case: an explicit repeat count of 1 should preserve the original order.\nidentity_groups = [tuple(part) for part in chunked(repeat_each(['x', 'y'], 1), 1)]\nassert identity_groups == [('x',), ('y',)]\n"
+    },
+    "prevention/more/534/both/1": {
+      "code": "from itertools import islice\nfrom more_itertools import repeat_each\n\n\ndef stream():\n    yield 'A'\n    yield 'B'\n    raise AssertionError('repeat_each read past the needed prefix')\n\n\nprefix = list(islice(repeat_each(stream(), 3), 4))\nassert prefix == ['A', 'A', 'A', 'B']\n\nassert list(repeat_each('XY')) == ['X', 'X', 'Y', 'Y']\nassert list(repeat_each('XY')) == list(repeat_each('XY', 2))\n"
+    },
+    "prevention/more/534/both/2": {
+      "code": "from itertools import islice\nfrom more_itertools import repeat_each\n\n\ndef two_then_fail():\n    yield 0\n    yield 1\n    raise AssertionError('repeat_each read past the needed source items')\n\n# Boundary case: n=1 should behave like the input stream and stay lazy.\nassert list(islice(repeat_each(two_then_fail(), 1), 2)) == [0, 1]\n\n# Nearby case: increasing n changes repetition, but still should not pre-read a third item.\nassert list(islice(repeat_each(two_then_fail(), 2), 3)) == [0, 0, 1]\n"
+    },
+    "prevention/more/534/both/3": {
+      "code": "from more_itertools import repeat_each, take\n\n\ndef guarded_stream(limit):\n    pulled = {'count': 0}\n\n    def gen():\n        for value in [1, 2, 3]:\n            pulled['count'] += 1\n            if pulled['count'] > limit:\n                raise AssertionError('repeat_each read too far from the source')\n            yield value\n\n    return gen(), pulled\n\n\nstream1, seen1 = guarded_stream(2)\nassert take(3, repeat_each(stream1)) == [1, 1, 2]\nassert seen1['count'] == 2\n\nstream2, seen2 = guarded_stream(2)\nassert take(4, repeat_each(stream2, 3)) == [1, 1, 1, 2]\nassert seen2['count'] == 2\n\nstream3, _ = guarded_stream(2)\nstream4, _ = guarded_stream(2)\nassert take(4, repeat_each(stream3)) == take(4, repeat_each(stream4, 2))"
+    },
+    "prevention/more/534/memory/1": {
+      "code": "from itertools import islice\nfrom more_itertools import repeat_each\n\n\ndef source():\n    yield 'A'\n    yield 'B'\n    raise AssertionError('repeat_each read past the items needed for this prefix')\n\nresult = list(islice(repeat_each(source(), 3), 5))\nassert result == ['A', 'A', 'A', 'B', 'B']"
+    },
+    "prevention/more/534/memory/2": {
+      "code": "from more_itertools import repeat_each\nfrom itertools import islice\n\n\ndef source():\n    yield 'A'\n    raise AssertionError('repeat_each read past the first source element while producing the first output')\n\nresult = list(islice(repeat_each(source(), 3), 1))\nassert result == ['A']\n"
+    },
+    "prevention/more/534/memory/3": {
+      "code": "from more_itertools import repeat_each, take\n\n\ndef source():\n    yield 7\n    raise AssertionError('repeat_each read past the first source item')\n\nresult = list(take(2, repeat_each(source(), 3)))\nassert result == [7, 7]"
+    },
+    "prevention/more/534/plain/1": {
+      "code": "from itertools import islice\nfrom more_itertools import repeat_each\n\n\ndef stream():\n    yield 'A'\n    yield 'B'\n    raise AssertionError('repeat_each read past the elements needed for four outputs')\n\nresult = list(islice(repeat_each(stream(), 2), 4))\nassert result == ['A', 'A', 'B', 'B']"
+    },
+    "prevention/more/534/plain/2": {
+      "code": "from more_itertools import repeat_each\n\nresult = list(repeat_each(['A', 'B', 'C'], 0))\nassert result == []"
+    },
+    "prevention/more/534/plain/3": {
+      "code": "from more_itertools import repeat_each, chunked\n\n\ndef source():\n    for item in [1, 2, 3]:\n        yield item\n\nresult = list(chunked(repeat_each(source(), 2), 2))\nassert result == [[1, 1], [2, 2], [3, 3]]"
+    },
+    "prevention/more/539/behavior/1": {
+      "code": "from more_itertools import chunked\n\n# Default mode should keep a final short chunk instead of dropping it.\nassert list(chunked([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]]\n\n# In strict mode, evenly divisible input should still work.\nassert list(chunked((1, 2, 3, 4), 2, strict=True)) == [[1, 2], [3, 4]]\n\n# In strict mode, the final incomplete chunk must raise instead of being yielded.\nit = chunked([1, 2, 3, 4, 5], 2, strict=True)\nassert next(it) == [1, 2]\nassert next(it) == [3, 4]\ntry:\n    next(it)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('strict=True should reject a trailing incomplete chunk')\n"
+    },
+    "prevention/more/539/behavior/2": {
+      "code": "from more_itertools import chunked\n\n# In strict mode, exact divisibility should succeed, while a one-item remainder\n# should raise before the short final chunk is yielded.\nexact = list(chunked([0, 1, 2, 3], 2, strict=True))\nassert exact == [[0, 1], [2, 3]]\n\nit = chunked([0, 1, 2, 3, 4], 2, strict=True)\nassert next(it) == [0, 1]\nassert next(it) == [2, 3]\ntry:\n    next(it)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('strict chunked should reject an incomplete final chunk')\n\n# Nearby boundary: the same non-divisible input should keep the short last chunk\n# when strict mode is omitted.\nassert list(chunked([0, 1, 2, 3, 4], 2)) == [[0, 1], [2, 3], [4]]\n"
+    },
+    "prevention/more/539/behavior/3": {
+      "code": "from more_itertools import chunked, take\n\n\ndef guarded_stream():\n    yield 1\n    yield 2\n    raise AssertionError('chunked read past the first requested chunk')\n\n# Taking only the first chunk from a strict chunked iterator should be lazy\n# enough to avoid inspecting any later data.\nfirst_only = take(1, chunked(guarded_stream(), 2, strict=True))\nassert first_only == [[1, 2]]\n\n# But fully consuming a strict chunked iterator over a non-divisible input\n# must still reject the incomplete final chunk.\ntry:\n    list(chunked([1, 2, 3], 2, strict=True))\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('strict chunked should raise on an incomplete final chunk')\n"
+    },
+    "prevention/more/539/both/1": {
+      "code": "from more_itertools import chunked\n\n# Non-strict mode keeps a final short chunk.\nassert list(chunked([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]]\n\n# The same evenly divisible input should behave the same in strict mode.\nassert list(chunked([1, 2, 3, 4], 2, strict=True)) == [[1, 2], [3, 4]]\n\n# In strict mode, an incomplete final chunk is rejected instead of yielded.\ntry:\n    list(chunked([1, 2, 3, 4, 5], 2, strict=True))\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('strict=True should reject a non-divisible iterable')\n\n# strict mode requires a concrete chunk size even for empty input.\ntry:\n    chunked([], None, strict=True)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('strict=True with n=None should fail at construction time')\n"
+    },
+    "prevention/more/539/both/2": {
+      "code": "from more_itertools import chunked\n\nadvanced = {'count': 0}\n\ndef guarded_empty():\n    advanced['count'] += 1\n    raise AssertionError('chunked should not read from the iterable here')\n    yield 0\n\ntry:\n    chunked(guarded_empty(), None, strict=True)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('strict mode with n=None must raise ValueError immediately')\n\nassert advanced['count'] == 0\nassert list(chunked([], 1, strict=True)) == []\n"
+    },
+    "prevention/more/539/both/3": {
+      "code": "import more_itertools as mi\n\n# Chunking and then flattening should preserve the original items when the\n# chunk size is valid, regardless of strict mode on evenly sized input.\ndata = [1, 2, 3, 4]\nassert list(mi.flatten(mi.chunked(data, 2))) == data\nassert list(mi.flatten(mi.chunked(iter(data), 2, strict=True))) == data\n\n# On uneven input, non-strict chunked still exposes every item through flatten.\nuneven = [1, 2, 3]\nassert list(mi.flatten(mi.chunked(uneven, 2))) == uneven\n\n# In strict mode, n=None is invalid immediately and must not read from the stream.\ndef unreadable_stream():\n    raise AssertionError('chunked(strict=True, n=None) should fail before consuming input')\n    yield 1\n\ntry:\n    mi.chunked(unreadable_stream(), None, strict=True)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('expected ValueError for n=None in strict mode')\n"
+    },
+    "prevention/more/539/memory/1": {
+      "code": "from more_itertools import chunked\n\nresult = list(chunked([1, 2, 3, 4, 5, 6, 7, 8], 3))\nassert result == [[1, 2, 3], [4, 5, 6], [7, 8]]\n\ntry:\n    chunked([], None, strict=True)\nexcept ValueError as exc:\n    assert \"must not be None\" in str(exc)\nelse:\n    raise AssertionError(\"chunked should reject n=None in strict mode at construction time\")\n"
+    },
+    "prevention/more/539/memory/2": {
+      "code": "from more_itertools import chunked\n\ntry:\n    chunked([], None, strict=True)\nexcept ValueError as e:\n    assert \"must not be None\" in str(e)\nelse:\n    raise AssertionError(\"chunked should reject n=None immediately in strict mode\")\n"
+    },
+    "prevention/more/539/plain/1": {
+      "code": "from more_itertools import chunked\n\nresult = list(chunked([1, 2, 3, 4, 5, 6, 7, 8], 3))\nassert result == [[1, 2, 3], [4, 5, 6], [7, 8]]"
+    },
+    "prevention/more/539/plain/2": {
+      "code": "from more_itertools import chunked\n\nit = chunked([1, 2, 3, 4], 3, strict=True)\nassert next(it) == [1, 2, 3]\n\ntry:\n    next(it)\nexcept ValueError as e:\n    assert 'divisible' in str(e)\nelse:\n    raise AssertionError('expected ValueError for a final incomplete chunk in strict mode')"
+    },
+    "prevention/more/539/plain/3": {
+      "code": "from more_itertools import chunked, take\n\nclass GuardedStream:\n    def __init__(self):\n        self._values = [1, 2, 3, 4]\n        self._index = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self._index < len(self._values):\n            value = self._values[self._index]\n            self._index += 1\n            return value\n        raise AssertionError('chunked or take consumed past the requested chunks')\n\nresult = take(2, chunked(GuardedStream(), 2))\nassert result == [[1, 2], [3, 4]]"
+    },
+    "prevention/more/573/behavior/1": {
+      "code": "from more_itertools import strictly_n\n\n# Exact-length input should be returned unchanged with default handlers.\nassert list(strictly_n(['x', 'y'], 2)) == ['x', 'y']\n\n# A too-long iterable with a custom handler should still yield the first n items,\n# call the handler with n + 1, and not read past the extra item used to detect overflow.\nseen = []\n\ndef too_long(count):\n    seen.append(count)\n\ndef guarded():\n    yield 'a'\n    yield 'b'\n    yield 'c'\n    raise AssertionError('strictly_n read past the first extra item')\n\nassert list(strictly_n(guarded(), 2, too_long=too_long)) == ['a', 'b']\nassert seen == [3]\n"
+    },
+    "prevention/more/573/behavior/2": {
+      "code": "import more_itertools\n\n# Exact boundary: n=0 accepts an empty iterable and yields nothing.\nassert list(more_itertools.strictly_n([], 0)) == []\n\n# Nearby contrasting case: n=0 with one available item should report too_long(1)\n# and must not read past that single extra item.\nseen = []\n\ndef too_long(count):\n    seen.append(count)\n\ndef one_then_fail():\n    yield 'x'\n    raise AssertionError('strictly_n read past the single lookahead item')\n\nresult = list(more_itertools.strictly_n(one_then_fail(), 0, too_long=too_long))\nassert result == []\nassert seen == [1]"
+    },
+    "prevention/more/573/both/1": {
+      "code": "from more_itertools import strictly_n\n\n# Exact-length input should pass without invoking the too_long handler.\nseen = []\nexact = list(strictly_n(['x', 'y'], 2, too_long=seen.append))\nassert exact == ['x', 'y']\nassert seen == []\n\n# An input with one extra item should still yield the first n items,\n# and the too_long callback should be notified with n + 1 when fully consumed.\ndef guarded_stream():\n    yield 'a'\n    yield 'b'\n    yield 'c'  # the single lookahead item needed to prove the input is too long\n    raise AssertionError('strictly_n read past the required lookahead')\n\ncalls = []\nresult = list(strictly_n(guarded_stream(), 2, too_long=calls.append))\nassert result == ['a', 'b']\nassert calls == [3]\n"
+    },
+    "prevention/more/573/both/2": {
+      "code": "from more_itertools import strictly_n\n\n# Boundary at n=0: an empty iterable is valid, but any item at all is too many.\nassert list(strictly_n([], 0)) == []\n\nseen = []\ndef too_long(item_count):\n    seen.append(item_count)\n\nresult = list(strictly_n([object()], 0, too_long=too_long))\nassert result == []\nassert seen == [1]\n"
+    },
+    "prevention/more/573/memory/1": {
+      "code": "from more_itertools import strictly_n\n\nseen = []\n\ndef gen():\n    yield 'a'\n    yield 'b'\n    yield 'c'\n    raise AssertionError('strictly_n read past the n+1 item used to detect overflow')\n\nresult = list(strictly_n(gen(), 2, too_long=seen.append))\n\nassert result == ['a', 'b']\nassert seen == [3]\n"
+    },
+    "prevention/more/573/memory/2": {
+      "code": "from more_itertools import strictly_n\n\ncalls = []\n\ndef too_long(item_count):\n    calls.append(item_count)\n\n\ndef gen():\n    yield 'extra'\n    raise AssertionError('strictly_n read past the first extra item')\n\nresult = list(strictly_n(gen(), 0, too_long=too_long))\n\nassert result == []\nassert calls == [1]"
+    },
+    "prevention/more/573/memory/3": {
+      "code": "from more_itertools import strictly_n, consume\n\ncalls = []\n\ndef too_long(item_count):\n    calls.append(item_count)\n\ndef source():\n    yield 'a'\n    yield 'b'\n    yield 'c'\n    raise AssertionError('strictly_n read past the first n+1 items')\n\nit = strictly_n(source(), 2, too_long=too_long)\nassert next(it) == 'a'\nassert next(it) == 'b'\nassert calls == []\nconsume(it)\nassert calls == [3]"
+    },
+    "prevention/more/573/plain/1": {
+      "code": "from more_itertools import strictly_n\n\nseen = []\n\ndef stream():\n    yield 'a'\n    yield 'b'\n    yield 'c'\n    yield 'd'\n    raise AssertionError('strictly_n consumed more than n + 1 items')\n\nresult = list(strictly_n(stream(), 3, too_long=seen.append))\nassert result == ['a', 'b', 'c']\nassert seen == [4]\n"
+    },
+    "prevention/more/573/plain/2": {
+      "code": "from more_itertools import strictly_n\n\nseen = []\n\ndef one_then_boom():\n    yield 'x'\n    raise AssertionError('strictly_n read past the first extra item')\n\nresult = list(strictly_n(one_then_boom(), 0, too_long=seen.append))\n\nassert result == []\nassert seen == [1]\n"
+    },
+    "prevention/more/573/plain/3": {
+      "code": "import more_itertools as mi\n\ncalls = []\n\ndef too_long(count):\n    calls.append(count)\n\n\ndef stream():\n    yield 'a'\n    yield 'b'\n    yield 'c'\n    raise AssertionError('strictly_n read past the requested items')\n\nresult = mi.take(3, mi.strictly_n(stream(), 3, too_long=too_long))\nassert result == ['a', 'b', 'c']\nassert calls == []"
+    }
+  }
+}

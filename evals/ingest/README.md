@@ -1,6 +1,14 @@
 # Engineering memory evaluation
 
-Start with the [final findings](FINDINGS.md) for the conclusions across studies, the limits of the evidence and the difference between supplied notes and automatic retrieval.
+Start with the [final findings](FINDINGS.md). The [120-PR comparison](pull-requests/README.md) tests whether checks written from historical code and decisions catch regressions in later pull requests. The [offline runner](pull-requests/check.py) can replay the original checks or four specific failures identified afterward.
+
+The [test coverage comparison](gaps/README.md) checks whether earlier decisions help generate tests that catch mistakes missed by the project's own suite. The [stream example](gaps/partition_stream.py) and [offline runner](gaps/protect.py) demonstrate one extra catch.
+
+The [regression prevention study](prevention/README.md) tests whether an earlier decision gives a test writer enough knowledge to catch the original mistake, then replays those tests against later releases. The [Click flag example](prevention/examples/click_paired_flag.py) caught both the original failure and a later shipped regression.
+
+The [first chronological replay](chronology/README.md) freezes a standing suite before seeing future issues and checks whether past engineering decisions help catch bugs that later shipped.
+
+The [Click and Jinja patch review study](review/README.md) asks whether a reviewer can spot a faulty patch while accepting the maintainer fix, and whether automatically supplied history helps.
 
 The [paired Click experiment](replay/CONTRAST.md) separates writing a compatible repair from recognizing one during review. It also checks whether earlier decisions expose regressions that pass the upstream tests.
 

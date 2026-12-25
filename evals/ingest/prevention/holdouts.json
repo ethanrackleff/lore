@@ -1,0 +1,53 @@
+{
+  "attrs": [
+    {
+      "issue": 1085,
+      "source": "https://github.com/python-attrs/attrs/pull/1085",
+      "before": "22.1.0",
+      "bad": "22.2.0",
+      "fixed": "23.1.0",
+      "problem": "Slotted classes lose field values when restoring legacy tuple state.",
+      "code": "import attr\n\n@attr.s(slots=True)\nclass Point:\n    x = attr.ib()\n    y = attr.ib()\n\npoint = Point.__new__(Point)\npoint.__setstate__((4, 9))\nassert (point.x, point.y) == (4, 9)\n"
+    },
+    {
+      "issue": 1328,
+      "source": "https://github.com/python-attrs/attrs/pull/1328",
+      "before": "23.2.0",
+      "bad": "24.1.0",
+      "fixed": "24.2.0",
+      "problem": "Reassigning a field with a list of converters fails under attr.define.",
+      "code": "import attr\n\n@attr.define\nclass Record:\n    count: int = attr.field(converter=[str.strip, int])\n\nrecord = Record(\" 3 \")\nrecord.count = \" 17 \"\nassert record.count == 17\n"
+    },
+    {
+      "issue": 1372,
+      "source": "https://github.com/python-attrs/attrs/pull/1372",
+      "before": "23.2.0",
+      "bad": "24.2.0",
+      "fixed": "24.3.0",
+      "problem": "An optional converter cannot wrap a pipeline when constructing a nonempty field.",
+      "code": "import attr\n\n@attr.s\nclass Record:\n    label = attr.ib(converter=attr.converters.optional(attr.converters.pipe(str.strip, str.upper)))\n\nassert Record(None).label is None\nassert Record(\" red \").label == \"RED\"\n"
+    }
+  ],
+  "more": [
+    {
+      "issue": 1142,
+      "source": "https://github.com/more-itertools/more-itertools/pull/1142",
+      "before": "v10.8.0",
+      "bad": "v11.0.0",
+      "fixed": "v11.0.1",
+      "problem": "Related iterator recipe: the public pairwise export was mistakenly removed",
+      "code": "from more_itertools import pairwise\nassert list(pairwise([1, 2, 3])) == [(1, 2), (2, 3)]\n"
+    }
+  ],
+  "more-observed": [
+    {
+      "issue": 1133,
+      "source": "https://github.com/more-itertools/more-itertools/pull/1133",
+      "before": "v9.1.1",
+      "bad": "v10.0.0",
+      "fixed": "v11.0.0",
+      "problem": "partition silently truncates output on predicate exhaustion (observed restoration in a memory optimization)",
+      "code": "from more_itertools import partition\nrows = [iter([0]), iter([]), iter([1])]\nrejected, accepted = partition(next, rows)\ntry:\n    list(accepted)\nexcept RuntimeError as exc:\n    assert isinstance(exc.__cause__, StopIteration)\nelse:\n    raise AssertionError(\"predicate exhaustion silently discarded the rest of the rows\")\n"
+    }
+  ]
+}

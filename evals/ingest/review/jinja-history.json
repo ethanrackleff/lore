@@ -1,0 +1,277 @@
+[
+  {
+    "pr": 708,
+    "sha": "d17c7dbbf003c2561d2599383a77027089fe15fb",
+    "date": "2017-10-31T12:16:10-07:00",
+    "title": "Return native values from native templates",
+    "synopsis": "NativeEnvironment can return a Python list from a single expression. Preserve the type so code consuming the result can use the list directly.",
+    "evidence": {
+      "file": "tests/test_nativetypes.py",
+      "quote": "assert result == ['a', 'b', 'c', 'd']"
+    }
+  },
+  {
+    "pr": 799,
+    "sha": "96cd53d8fffb20863246357d54865f8b87ec625c",
+    "date": "2018-01-23T08:31:30-08:00",
+    "title": "Concatenate native template fragments once",
+    "synopsis": "Joining native template fragments must give the same string for a list or generator. A template containing a literal bracketed word renders as [all] without repeated fragments.",
+    "evidence": {
+      "file": "tests/test_nativetypes.py",
+      "quote": "assert result == \"[all]\""
+    }
+  },
+  {
+    "pr": 1086,
+    "sha": "6e50bbd9f741d71f32f511192577687b0000d95d",
+    "date": "2019-10-22T13:33:24-07:00",
+    "title": "Preserve quotes around native expressions",
+    "synopsis": "When separate quoted expressions form a tuple in a native template, preserve the quotes so numeric-looking text remains a string and bytes keep their type.",
+    "evidence": {
+      "file": "tests/test_nativetypes.py",
+      "quote": "assert result == (\"1\", \"data\", \"2\", b\"bytes\")"
+    }
+  },
+  {
+    "pr": 1095,
+    "sha": "848809089cae513f66678802e5f12ef8b0693523",
+    "date": "2019-10-28T09:06:00-07:00",
+    "title": "Use a native environment for direct template construction",
+    "synopsis": "A directly constructed NativeTemplate must create a NativeEnvironment to retain native rendering semantics without an explicitly supplied environment.",
+    "evidence": {
+      "file": "tests/test_nativetypes.py",
+      "quote": "assert isinstance(t.environment, NativeEnvironment)"
+    }
+  },
+  {
+    "pr": 735,
+    "sha": "532171d3d21b6be596a0383f979a67a9541b80c5",
+    "date": "2017-07-05T14:27:45-07:00",
+    "title": "Keep the first occurrence when filtering unique values",
+    "synopsis": "The unique filter must preserve first-occurrence order. It compares strings case-insensitively by default and preserves the original spelling of the first value.",
+    "evidence": {
+      "file": "jinja2/filters.py",
+      "quote": "as their first occurrence in the iterable passed to the filter."
+    }
+  },
+  {
+    "pr": 913,
+    "sha": "2b23cca8cf5fc72c8b5ad68bf0e48031e680dadf",
+    "date": "2019-02-18T08:14:47+01:00",
+    "title": "Await asynchronous filters applied by map",
+    "synopsis": "In an async environment, applying map to an asynchronous filter must await each result so a following list filter sees concrete values. Mapping sum over [[1,2],[3],[4,5,6]] yields [3,3,15].",
+    "evidence": {
+      "file": "tests/test_asyncfilters.py",
+      "quote": "assert tmpl.render() == '[3, 3, 15]'"
+    }
+  },
+  {
+    "pr": 985,
+    "sha": "c5f1fd328bc01bbddab5a6c37625738533f9b1ed",
+    "date": "2019-07-22T10:39:23-07:00",
+    "title": "Supply a fallback for missing mapped attributes",
+    "synopsis": "When map looks up an absent attribute, a supplied nonempty default can fill that position so callers can join the results without dropping users who lack the field.",
+    "evidence": {
+      "file": "jinja2/filters.py",
+      "quote": "{{ users|map(attribute=\"username\", default=\"Anonymous\")|join(\", \") }}"
+    }
+  },
+  {
+    "pr": 447,
+    "sha": "3bb8a1f826352250a312ec1a0d7f7d422b5a4d7b",
+    "date": "2015-06-01T17:08:01+02:00",
+    "title": "Honor the integer filter base for prefixed strings",
+    "synopsis": "The int filter accepts a base argument to parse prefixed strings such as 0x10 in base 16, and lets the caller select a fallback for failed conversions.",
+    "evidence": {
+      "file": "jinja2/filters.py",
+      "quote": "0b, 0o and 0x for bases 2, 8 and 16 respectively."
+    }
+  },
+  {
+    "pr": 1079,
+    "sha": "8146e45b30f3b555533000be9207a8e48385dfde",
+    "date": "2019-10-13T10:00:36-07:00",
+    "title": "Keep an omitted else branch printable under strict undefined handling",
+    "synopsis": "An inline if expression without an else yields standard Undefined when the condition is false. It should render as empty text even with StrictUndefined because the omission is intentional.",
+    "evidence": {
+      "file": "tests/test_api.py",
+      "quote": "assert env.from_string('{{ \"foo\" if false }}').render() == ''"
+    }
+  },
+  {
+    "pr": 997,
+    "sha": "19133d40593ced72eb28e230588abcc70d8b9f82",
+    "date": "2019-05-08T10:47:33-04:00",
+    "title": "Allow nested access through ChainableUndefined",
+    "synopsis": "When an environment uses ChainableUndefined, missing attributes and items can be chained so the default filter can supply a fallback at the end.",
+    "evidence": {
+      "file": "tests/test_api.py",
+      "quote": "assert env.from_string('{{ missing.bar[\"baz\"] }}').render() == u''"
+    }
+  },
+  {
+    "pr": 1114,
+    "sha": "f81c74437e555d43529fd7746307d0dfd577f6c5",
+    "date": "2019-12-05T13:50:42-08:00",
+    "title": "Report undefined template names consistently",
+    "synopsis": "Passing an Undefined template name to get_template raises UndefinedError. When template selection exhausts its alternatives, include each missing name in the error so the caller can diagnose the lookup.",
+    "evidence": {
+      "file": "tests/test_api.py",
+      "quote": "assert \"'no_name_1' is undefined\" in exc_message"
+    }
+  },
+  {
+    "pr": 1113,
+    "sha": "9176fbd8183ac491bfa9a69eb6d42b485c2749c6",
+    "date": "2019-12-05T07:25:11-08:00",
+    "title": "Keep namespace package loading limited to one contributor",
+    "synopsis": "PackageLoader supports a namespace package when one contributor supplies the template directory. It does not support zip files contributing to that namespace.",
+    "evidence": {
+      "file": "jinja2/loaders.py",
+      "quote": "template directory is assumed to only be in one namespace"
+    }
+  },
+  {
+    "pr": 1082,
+    "sha": "1949a5cf6cbe41b6b288e24100251ef5f53e32ee",
+    "date": "2019-10-17T11:17:24-07:00",
+    "title": "Load package templates from directories and zip archives",
+    "synopsis": "PackageLoader can read templates from either a directory or a zip package. An archive should expose nested template names with forward slashes and supply no freshness callback.",
+    "evidence": {
+      "file": "tests/test_loader.py",
+      "quote": "assert package_zip_loader.list_templates() == [\"foo/test.html\", \"test.html\"]"
+    }
+  },
+  {
+    "pr": 676,
+    "sha": "b73cb489c57cfe0c713699c6f7c153406cb28269",
+    "date": "2017-06-24T10:55:37+02:00",
+    "title": "Expose undefined loop neighbors at the boundaries",
+    "synopsis": "In a loop, previtem is undefined on the first iteration and nextitem is undefined on the last. This lets a template use a default for absent neighbors while preserving real neighboring values.",
+    "evidence": {
+      "file": "tests/test_core_tags.py",
+      "quote": "assert output == 'x-0-1|0-1-2|1-2-3|2-3-x|'"
+    }
+  },
+  {
+    "pr": 684,
+    "sha": "c7dfa21a2b05ffbe440196880fe6a097b95c89da",
+    "date": "2017-06-24T11:00:47+02:00",
+    "title": "Use namespace objects for assignment across scopes",
+    "synopsis": "Assigning an attribute with set is allowed on a namespace object, letting a loop pass a result to the outer scope. An ordinary dictionary must still raise a template runtime error on attribute assignment.",
+    "evidence": {
+      "file": "CHANGES",
+      "quote": "attribute assignment using the `set` tag.  This can be used to carry data"
+    }
+  },
+  {
+    "pr": 1101,
+    "sha": "540b260198285f0ed41fbe80c0b1b6f13be579c1",
+    "date": "2019-11-08T07:13:53-08:00",
+    "title": "Keep loop index access lazy",
+    "synopsis": "Reading loop.index must not advance a generator ahead of the current item. For itertools.groupby, an early advance could consume the group before the template renders it.",
+    "evidence": {
+      "file": "tests/test_runtime.py",
+      "quote": "it was advanced early, the lists would appear empty."
+    }
+  },
+  {
+    "pr": 861,
+    "sha": "06238a9dba2f80c17c94b487972aeaa111027de4",
+    "date": "2019-12-02T14:07:08-08:00",
+    "title": "Expose loop locals through a derived context",
+    "synopsis": "An extension that requests DerivedContextReference must see the current loop variables as well as the outer context. A plain ContextReference can omit these locals.",
+    "evidence": {
+      "file": "jinja2/nodes.py",
+      "quote": "Return the current template context including locals."
+    }
+  },
+  {
+    "pr": 1013,
+    "sha": "321b499778e6ec0739b8ddae3c472a9b26556e97",
+    "date": "2019-06-24T20:19:36-04:00",
+    "title": "Sort by multiple nested attributes",
+    "synopsis": "The sort filter accepts comma-separated attribute names. Each part can follow dotted paths and numeric indexes to order items by multiple nested keys.",
+    "evidence": {
+      "file": "jinja2/filters.py",
+      "quote": "Examples of attribute: \"attr1,attr2\", \"attr1.inner1.0,attr2.inner2.0\", etc."
+    }
+  },
+  {
+    "pr": 1360,
+    "sha": "c752dc81834ecfdc5635e4b5b24b9a74ed474def",
+    "date": "2021-04-05T14:44:37-07:00",
+    "title": "Group missing attributes under a default key",
+    "synopsis": "When groupby receives a default value, an item missing the specified attribute joins the group for that default. Explicit values still form their own groups.",
+    "evidence": {
+      "file": "tests/test_filters.py",
+      "quote": "assert out == \"NY: emma, john\\nWA: smith\\n\""
+    }
+  },
+  {
+    "pr": 1389,
+    "sha": "39846a887b105497bd5aabc02f40a1e89f422c1f",
+    "date": "2021-04-10T10:19:30-07:00",
+    "title": "Pass the active rendering context to decorated callables",
+    "synopsis": "The pass_context decorator supplies the current rendering Context as the first argument of a function, filter or test so it can read template variables.",
+    "evidence": {
+      "file": "src/jinja2/utils.py",
+      "quote": "Pass the :class:`~jinja2.runtime.Context` as the first argument"
+    }
+  },
+  {
+    "pr": 1242,
+    "sha": "f71f5ebab2e76c5ee6f5f705a2703f3891e762bc",
+    "date": "2021-03-26T18:44:19-04:00",
+    "title": "Keep loop and block variables local to the active context",
+    "synopsis": "Context-aware functions must see variables set inside a loop or block while that scope is active. After leaving the scope, the outer value must remain unchanged.",
+    "evidence": {
+      "file": "tests/test_regression.py",
+      "quote": "assert tmpl.render() == \"42\\n0\\n24\\n0\\n42\\n1\\n24\\n1\\n42\""
+    }
+  },
+  {
+    "pr": 1241,
+    "sha": "9b718ed3d26fc2f80ab58f3249b517a65db9cc7b",
+    "date": "2020-06-22T10:12:46-07:00",
+    "title": "Keep imported macro globals scoped to the caller",
+    "synopsis": "An imported macro can read the current template’s globals. A second template that imports the same macro without those globals must not inherit values from the first caller.",
+    "evidence": {
+      "file": "src/jinja2/environment.py",
+      "quote": "and it should have access to only the current template's globals."
+    }
+  },
+  {
+    "pr": 1303,
+    "sha": "1eca37ba6d55c57f837a2126a5e240fd596f2e6d",
+    "date": "2020-10-31T19:09:22-07:00",
+    "title": "Run asynchronous filters on both constants and runtime values",
+    "synopsis": "Custom async filters must produce concrete results for constant input as well as variables. Avoid evaluating coroutine filters through the synchronous constant-folding path.",
+    "evidence": {
+      "file": "tests/test_asyncfilters.py",
+      "quote": "assert out == \"static dynamic\""
+    }
+  },
+  {
+    "pr": 1064,
+    "sha": "afd6c48308afb95d7fbab22ef49dd070f056f174",
+    "date": "2019-10-21T07:41:01-07:00",
+    "title": "Preserve path objects and mixed loader search paths",
+    "synopsis": "FileSystemLoader and ModuleLoader accept pathlib paths, including lists combining strings and path objects. A file lookup should work regardless of how each directory path was expressed.",
+    "evidence": {
+      "file": "tests/test_loader.py",
+      "quote": "def test_searchpath_as_list_including_pathlib(self):"
+    }
+  },
+  {
+    "pr": 1117,
+    "sha": "8342180f3913daea28fcd6644a0ba4c69391b189",
+    "date": "2020-01-08T12:09:37-08:00",
+    "title": "Retain template syntax diagnostics across a pickle round trip",
+    "synopsis": "TemplateSyntaxError must survive pickling so the restored exception preserves its message, template name and line number for diagnostics.",
+    "evidence": {
+      "file": "jinja2/exceptions.py",
+      "quote": "return self.__class__, (self.message, self.lineno, self.name, self.filename)"
+    }
+  }
+]

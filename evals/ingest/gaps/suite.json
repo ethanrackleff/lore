@@ -1,0 +1,828 @@
+{
+  "audit": {
+    "answers": "e0c741735d024ab9e1a312f87d16775c70f161138b7182b05bea1262785b7582",
+    "before": {
+      "charged": 14945196,
+      "held": 536036,
+      "pending": 12,
+      "remaining": 9518768
+    },
+    "combined": {
+      "charged": 16839846,
+      "held": 536036,
+      "pending": 12,
+      "remaining": 7624118
+    },
+    "plan": "bbde2ccab2bec155f99b3265e0e28f0a0c239c720a9dd9cf7dbdd4f69e8165e5",
+    "usage": {
+      "attrs-history": {
+        "input": 36756,
+        "ms": 290945,
+        "output": 24569,
+        "requests": 36,
+        "usdMicros": 460434
+      },
+      "attrs-tests": {
+        "input": 35346,
+        "ms": 316486,
+        "output": 27357,
+        "requests": 36,
+        "usdMicros": 498726
+      },
+      "more-history": {
+        "input": 33171,
+        "ms": 327542,
+        "output": 25046,
+        "requests": 36,
+        "usdMicros": 458625
+      },
+      "more-tests": {
+        "input": 31749,
+        "ms": 327587,
+        "output": 26499,
+        "requests": 36,
+        "usdMicros": 476865
+      }
+    }
+  },
+  "decisions": "b035021f067f0044d35a6b4bf35cc2280cd24f5e7b7fb4b8450d8f895c7f50a0",
+  "map": "ea41b11e196f86a3962d54f41d0f0ad9c18cced666d1344139ac1c1ce9a25b4b",
+  "outcomes": {
+    "gaps/attrs/563/history/1": "pass",
+    "gaps/attrs/563/history/2": "pass",
+    "gaps/attrs/563/history/3": "pass",
+    "gaps/attrs/563/tests/1": "pass",
+    "gaps/attrs/563/tests/2": "pass",
+    "gaps/attrs/563/tests/3": "pass",
+    "gaps/attrs/586/history/1": "pass",
+    "gaps/attrs/586/history/2": "pass",
+    "gaps/attrs/586/history/3": "incomplete",
+    "gaps/attrs/586/tests/1": "pass",
+    "gaps/attrs/586/tests/2": "pass",
+    "gaps/attrs/586/tests/3": "exception",
+    "gaps/attrs/675/history/1": "pass",
+    "gaps/attrs/675/history/2": "pass",
+    "gaps/attrs/675/history/3": "pass",
+    "gaps/attrs/675/tests/1": "pass",
+    "gaps/attrs/675/tests/2": "pass",
+    "gaps/attrs/675/tests/3": "pass",
+    "gaps/attrs/684/history/1": "pass",
+    "gaps/attrs/684/history/2": "pass",
+    "gaps/attrs/684/history/3": "pass",
+    "gaps/attrs/684/tests/1": "pass",
+    "gaps/attrs/684/tests/2": "pass",
+    "gaps/attrs/684/tests/3": "pass",
+    "gaps/attrs/704/history/1": "pass",
+    "gaps/attrs/704/history/2": "pass",
+    "gaps/attrs/704/history/3": "pass",
+    "gaps/attrs/704/tests/1": "pass",
+    "gaps/attrs/704/tests/2": "exception",
+    "gaps/attrs/704/tests/3": "pass",
+    "gaps/attrs/718/history/1": "exception",
+    "gaps/attrs/718/history/2": "pass",
+    "gaps/attrs/718/history/3": "exception",
+    "gaps/attrs/718/tests/1": "exception",
+    "gaps/attrs/718/tests/2": "pass",
+    "gaps/attrs/718/tests/3": "exception",
+    "gaps/attrs/760/history/1": "pass",
+    "gaps/attrs/760/history/2": "pass",
+    "gaps/attrs/760/history/3": "pass",
+    "gaps/attrs/760/tests/1": "pass",
+    "gaps/attrs/760/tests/2": "pass",
+    "gaps/attrs/760/tests/3": "pass",
+    "gaps/attrs/770/history/1": "pass",
+    "gaps/attrs/770/history/2": "pass",
+    "gaps/attrs/770/history/3": "pass",
+    "gaps/attrs/770/tests/1": "pass",
+    "gaps/attrs/770/tests/2": "pass",
+    "gaps/attrs/770/tests/3": "pass",
+    "gaps/attrs/782/history/1": "pass",
+    "gaps/attrs/782/history/2": "pass",
+    "gaps/attrs/782/history/3": "pass",
+    "gaps/attrs/782/tests/1": "pass",
+    "gaps/attrs/782/tests/2": "pass",
+    "gaps/attrs/782/tests/3": "pass",
+    "gaps/attrs/806/history/1": "pass",
+    "gaps/attrs/806/history/2": "pass",
+    "gaps/attrs/806/history/3": "pass",
+    "gaps/attrs/806/tests/1": "pass",
+    "gaps/attrs/806/tests/2": "pass",
+    "gaps/attrs/806/tests/3": "pass",
+    "gaps/attrs/843/history/1": "pass",
+    "gaps/attrs/843/history/2": "pass",
+    "gaps/attrs/843/history/3": "pass",
+    "gaps/attrs/843/tests/1": "pass",
+    "gaps/attrs/843/tests/2": "pass",
+    "gaps/attrs/843/tests/3": "pass",
+    "gaps/attrs/888/history/1": "pass",
+    "gaps/attrs/888/history/2": "pass",
+    "gaps/attrs/888/history/3": "exception",
+    "gaps/attrs/888/tests/1": "pass",
+    "gaps/attrs/888/tests/2": "exception",
+    "gaps/attrs/888/tests/3": "pass",
+    "gaps/more/284/history/1": "pass",
+    "gaps/more/284/history/2": "pass",
+    "gaps/more/284/history/3": "pass",
+    "gaps/more/284/tests/1": "pass",
+    "gaps/more/284/tests/2": "pass",
+    "gaps/more/284/tests/3": "pass",
+    "gaps/more/313/history/1": "pass",
+    "gaps/more/313/history/2": "pass",
+    "gaps/more/313/history/3": "pass",
+    "gaps/more/313/tests/1": "pass",
+    "gaps/more/313/tests/2": "pass",
+    "gaps/more/313/tests/3": "incomplete",
+    "gaps/more/368/history/1": "pass",
+    "gaps/more/368/history/2": "pass",
+    "gaps/more/368/history/3": "pass",
+    "gaps/more/368/tests/1": "pass",
+    "gaps/more/368/tests/2": "pass",
+    "gaps/more/368/tests/3": "assertion",
+    "gaps/more/412/history/1": "pass",
+    "gaps/more/412/history/2": "pass",
+    "gaps/more/412/history/3": "pass",
+    "gaps/more/412/tests/1": "pass",
+    "gaps/more/412/tests/2": "pass",
+    "gaps/more/412/tests/3": "pass",
+    "gaps/more/423/history/1": "pass",
+    "gaps/more/423/history/2": "exception",
+    "gaps/more/423/history/3": "incomplete",
+    "gaps/more/423/tests/1": "pass",
+    "gaps/more/423/tests/2": "pass",
+    "gaps/more/423/tests/3": "pass",
+    "gaps/more/454/history/1": "pass",
+    "gaps/more/454/history/2": "pass",
+    "gaps/more/454/history/3": "pass",
+    "gaps/more/454/tests/1": "pass",
+    "gaps/more/454/tests/2": "pass",
+    "gaps/more/454/tests/3": "incomplete",
+    "gaps/more/483/history/1": "pass",
+    "gaps/more/483/history/2": "pass",
+    "gaps/more/483/history/3": "incomplete",
+    "gaps/more/483/tests/1": "pass",
+    "gaps/more/483/tests/2": "pass",
+    "gaps/more/483/tests/3": "incomplete",
+    "gaps/more/488/history/1": "pass",
+    "gaps/more/488/history/2": "pass",
+    "gaps/more/488/history/3": "pass",
+    "gaps/more/488/tests/1": "pass",
+    "gaps/more/488/tests/2": "pass",
+    "gaps/more/488/tests/3": "pass",
+    "gaps/more/509/history/1": "pass",
+    "gaps/more/509/history/2": "pass",
+    "gaps/more/509/history/3": "pass",
+    "gaps/more/509/tests/1": "pass",
+    "gaps/more/509/tests/2": "pass",
+    "gaps/more/509/tests/3": "pass",
+    "gaps/more/534/history/1": "pass",
+    "gaps/more/534/history/2": "pass",
+    "gaps/more/534/history/3": "pass",
+    "gaps/more/534/tests/1": "pass",
+    "gaps/more/534/tests/2": "pass",
+    "gaps/more/534/tests/3": "pass",
+    "gaps/more/539/history/1": "pass",
+    "gaps/more/539/history/2": "pass",
+    "gaps/more/539/history/3": "pass",
+    "gaps/more/539/tests/1": "pass",
+    "gaps/more/539/tests/2": "pass",
+    "gaps/more/539/tests/3": "pass",
+    "gaps/more/573/history/1": "pass",
+    "gaps/more/573/history/2": "pass",
+    "gaps/more/573/history/3": "incomplete",
+    "gaps/more/573/tests/1": "pass",
+    "gaps/more/573/tests/2": "pass",
+    "gaps/more/573/tests/3": "incomplete"
+  },
+  "tests": {
+    "gaps/attrs/563/history/1": {
+      "code": "import attr\n\n@attr.s(auto_exc=True)\nclass Problem(Exception):\n    x = attr.ib()\n    y = attr.ib()\n\nfirst = Problem(1, \"foo\")\nsecond = Problem(1, \"foo\")\n\nseen = {first: \"first\", second: \"second\"}\n\nassert first is not second\nassert first != second\nassert len(seen) == 2\nassert seen[first] == \"first\"\nassert seen[second] == \"second\"\n",
+      "risk": "A refactor could accidentally derive __hash__ from the exception fields or args while leaving __eq__ identity-based, causing same-argument auto_exc exceptions to collide in dictionaries even though the current test suite still passes.",
+      "rule": "The existing test checks that auto_exc=True makes same-argument exception instances compare unequal and keeps Exception-style args/str, but it misses the user-visible consequence that those instances must also remain distinct usable dictionary keys."
+    },
+    "gaps/attrs/563/history/2": {
+      "code": "import attr\n\n@attr.s(auto_exc=True)\nclass Problem(Exception):\n    x = attr.ib()\n    y = attr.ib()\n\nfirst = Problem(1, \"same\")\nsecond = Problem(1, \"same\")\n\nmapping = {first: \"first\", second: \"second\"}\n\nassert first is not second\nassert first != second\nassert len(mapping) == 2\nassert mapping[first] == \"first\"\nassert mapping[second] == \"second\"\n",
+      "risk": "A refactor could accidentally derive __hash__ from the exception arguments or generated fields instead of object identity, causing same-argument auto_exc instances to collide in dicts even though the original inequality assertions still pass.",
+      "rule": "The existing test checks that auto_exc=True makes same-argument exception instances compare unequal and stringify like Exception, but it misses the user-visible consequence that they must also remain usable as distinct dictionary keys at the same time."
+    },
+    "gaps/attrs/563/history/3": {
+      "code": "import attr\n\n@attr.s(auto_exc=True)\nclass Problem(Exception):\n    code = attr.ib()\n    message = attr.ib()\n\nfirst = Problem(404, \"missing\")\nsecond = Problem(404, \"missing\")\n\nassert first != second\nassert hash(first) == object.__hash__(first)\nassert hash(second) == object.__hash__(second)\nseen = {first: \"a\", second: \"b\"}\nassert len(seen) == 2\nassert seen[first] == \"a\"\nassert seen[second] == \"b\"\n",
+      "risk": "A refactor could keep exceptions unequal while replacing the inherited object hash with a field-based or constant hash, leaving the old assertions green but breaking the documented identity-style hashing guarantee for exception subclasses.",
+      "rule": "The existing test checks that auto_exc=True makes same-argument exception instances unequal and self-hashable, but it misses that attr.s should preserve the default identity-based hash behavior strongly enough for same-argument instances to remain separate mapping keys."
+    },
+    "gaps/attrs/563/tests/1": {
+      "code": "import attr\n\nsentinel = attr.ib(default=99)\n\n@attr.s(these={\"x\": attr.ib(), \"y\": attr.ib(default=2)})\nclass Example:\n    z = sentinel\n    marker = \"kept-on-class\"\n\nobj = Example(1)\n\nassert [a.name for a in attr.fields(Example)] == [\"x\", \"y\"]\nassert attr.asdict(obj) == {\"x\": 1, \"y\": 2}\nassert Example.z is sentinel\nassert Example.marker == \"kept-on-class\"",
+      "risk": "A refactor could accidentally keep scanning or stripping class-body attributes even when these is supplied, causing extra generated fields or deleting class attributes while the auto_exc test still passes.",
+      "rule": "The existing test checks auto_exc behavior for attr.s-generated exception classes, but it misses the documented case that passing these=... makes attr.s ignore attr.ib declarations in the class body and leave existing class attributes untouched."
+    },
+    "gaps/attrs/563/tests/2": {
+      "code": "import attr\n\n@attr.s\nclass Bare:\n    x = attr.ib()\n    y = attr.ib(default=3)\n\n@attr.s()\nclass WithParens:\n    x = attr.ib()\n    y = attr.ib(default=3)\n\nbare = Bare(5)\nwith_parens = WithParens(5)\n\nassert attr.asdict(bare) == {\"x\": 5, \"y\": 3}\nassert attr.asdict(with_parens) == {\"x\": 5, \"y\": 3}\nassert type(bare).__name__ == \"Bare\"\nassert type(with_parens).__name__ == \"WithParens\"",
+      "risk": "A refactor could accidentally always return the decorator wrapper when attr.s is called, breaking bare @attr.s usage while leaving all parenthesized-decorator tests green.",
+      "rule": "The existing test checks configured @attr.s(...) classes with auto_exc=True, but it misses the no-arguments decorator form where attr.s is applied directly as @attr.s instead of returning a wrapper from @attr.s()."
+    },
+    "gaps/attrs/563/tests/3": {
+      "code": "import attr\n\n@attr.s(auto_exc=True)\nclass AutoExcWithMatch(Exception):\n    x = attr.ib()\n    hidden = attr.ib(init=False, default=42)\n    a = attr.ib()\n\n@attr.s(auto_exc=True, match_args=False)\nclass AutoExcWithoutMatch(Exception):\n    x = attr.ib()\n    hidden = attr.ib(init=False, default=42)\n    a = attr.ib()\n\nassert AutoExcWithMatch.__match_args__ == (\"x\", \"a\")\nassert getattr(AutoExcWithoutMatch, \"__match_args__\", None) is None\n",
+      "risk": "A refactor that special-cases auto_exc Exception subclasses could accidentally skip __match_args__ generation entirely or include non-init fields such as hidden, breaking structural pattern matching while leaving the old auto_exc assertions green.",
+      "rule": "The existing test verifies auto_exc exception semantics like identity-based equality, stringification, and args storage, but it misses that attr.s should still cooperate with the public match_args feature and only expose init=True fields unless match_args is disabled."
+    },
+    "gaps/attrs/586/history/1": {
+      "code": "import attr\n\nclass Base:\n    x = 10\n\n@attr.s(auto_attribs=True)\nclass Child(Base):\n    x: int\n    y: int = 5\n\ninstance = Child(3)\nassert instance.x == 3\nassert instance.y == 5\n\ntry:\n    Child()\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"Annotated subclass field incorrectly used inherited class variable as a default\")\n",
+      "risk": "A refactor in attr.s could stop handling inherited class variables correctly during attribute cleanup, either crashing while decorating the subclass or silently treating the base class value as the field default so Child() succeeds when x should be required.",
+      "rule": "The existing test checks that auto_attribs class creation does not call a default value's failing equality operator, but it misses the case where an annotation-only field shadows an inherited class variable and must still remain a required attrs field."
+    },
+    "gaps/attrs/586/history/2": {
+      "code": "import attr\n\nclass Base:\n    x = 10\n\n@attr.s(auto_attribs=True)\nclass Child(Base):\n    x: int\n    y: int = 2\n\nitem = Child(3)\nassert item.x == 3\nassert item.y == 2\n\ntry:\n    Child()\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"annotated field shadowing a base class variable must stay required\")\n",
+      "risk": "A refactor that naively treats an inherited class variable as the field's default, or that drops the AttributeError-safe cleanup path for shadowed names, could make Child() succeed with Base.x or fail during class creation while the existing non-comparable-default test still passes.",
+      "rule": "The old test checks that auto_attribs class creation does not call a default value's failing __eq__, but it misses the boundary where an annotation-only field shadows an inherited class variable and still must be treated as a required attrs field."
+    },
+    "gaps/attrs/586/tests/1": {
+      "code": "import attr\n\nclass Base:\n    x = 42\n\n@attr.s(auto_attribs=True)\nclass Child(Base):\n    x: int\n\ninstance = Child(5)\nassert instance.x == 5\n\ntry:\n    Child()\nexcept TypeError:\n    pass\nelse:\n    assert False, \"annotation-only field must stay required even if a base class has a class variable of the same name\"\n",
+      "risk": "A refactor could accidentally treat the inherited class variable as the field's default, or fail while trying to delete the inherited attribute, so the subclass would either stop being instantiable or incorrectly allow construction without the required argument.",
+      "rule": "The existing test only checks that creating an auto_attribs class does not crash when a default value is non-comparable, but it misses the case where an annotation-only field shadows an inherited class variable and therefore must remain a required attrs field."
+    },
+    "gaps/attrs/586/tests/2": {
+      "code": "import attr\n\nclass Base:\n    x = 10\n\n@attr.s(auto_attribs=True)\nclass Child(Base):\n    x: int\n    y: int = 2\n\nc = Child(1)\nassert c.x == 1\nassert c.y == 2\nassert Base.x == 10\n",
+      "risk": "A refactor that unconditionally deletes inherited names during @attr.s processing could let delattr() raise AttributeError for annotation-only fields shadowing base-class variables, breaking subclass decoration even though the non-comparable-default regression test would still pass.",
+      "rule": "The existing test checks that auto_attribs tolerates a non-comparable default value, but it misses the boundary case where an annotation-only attr field shadows an inherited class variable and class creation must still succeed."
+    },
+    "gaps/attrs/675/history/1": {
+      "code": "import attr\n\n@attr.define()\nclass MixedDeclarations:\n    annotated: int = 5\n    x = attr.field()\n\ninstance = MixedDeclarations(1)\nassert instance.x == 1\nassert instance.annotated == 5\n\ntry:\n    MixedDeclarations(x=1, annotated=2)\nexcept TypeError:\n    pass\nelse:\n    assert False, \"annotated class variable must not become an __init__ parameter when explicit attr.field() is present\"\n",
+      "risk": "A refactor could decide auto_attribs=True whenever any annotation exists, causing annotated class variables to be treated as attrs fields and unexpectedly accepted by __init__ even when an explicit unannotated attr.field() should keep annotation inference disabled.",
+      "rule": "The existing test checks that @attr.define and @attr.define() fall back to explicit unannotated attr.field() declarations when there are no annotations, but it misses the mixed case where annotations are present and explicit fields should still force the fallback path."
+    },
+    "gaps/attrs/675/history/2": {
+      "code": "import attr\n\n@attr.define()\nclass MixedExplicitFields:\n    x: int = attr.field()\n    y = attr.field(default=2)\n\ninstance = MixedExplicitFields(1)\nassert (instance.x, instance.y) == (1, 2)\nassert instance == MixedExplicitFields(1, 2)\n",
+      "risk": "A refactor could make the decorator-factory form decide auto_attribs too early from the presence of any annotation, so mixed explicit fields would be treated as auto_attribs=True and either reject the unannotated field or generate the wrong initializer while the old all-unannotated test still passes.",
+      "rule": "The existing test checks that @attr.define and @attr.define() fall back to explicit unannotated attr.field declarations when there are no annotations, but it misses the boundary case where @attr.define() must still fall back correctly when annotated and unannotated explicit fields are mixed in one class."
+    },
+    "gaps/attrs/675/history/3": {
+      "code": "import attr\n\n@attr.define\nclass Direct:\n    x = attr.field(converter=int)\n\n@attr.define()\nclass Wrapped:\n    x = attr.field(converter=int)\n\nd = Direct(\"1\")\nw = Wrapped(\"1\")\n\nassert d.x == 1\nassert w.x == 1\nassert d == Direct(1)\nassert w == Wrapped(1)\n\nd.x = \"2\"\nw.x = \"2\"\n\nassert d.x == 2\nassert w.x == 2\nassert d.x == w.x\n",
+      "risk": "A refactor could keep unannotated fields discoverable for equality while wiring the attr.define() fallback path incorrectly, so converter logic is skipped on init or on_setattr for explicit fields even though the maintainer's simple equality test still passes.",
+      "rule": "The old test verifies that attr.define and attr.define() both fall back to collecting unannotated attr.field() attributes, but it misses that this fallback must still preserve field behavior such as converters during initialization and later attribute assignment."
+    },
+    "gaps/attrs/675/tests/1": {
+      "code": "import attr\n\n@attr.define\nclass Point:\n    x: int\n    y: int = attr.field()\n\np = Point(1, 2)\nassert (p.x, p.y) == (1, 2)\nassert p == Point(1, 2)\n",
+      "risk": "A refactor could accidentally make attr.define always use the non-annotated collection mode, causing annotated attributes like x to be ignored or omitted from __init__ while the old unannotated-field test still passes.",
+      "rule": "The existing test only checks that attr.define falls back to collecting explicit attr.field attributes when a class has no usable annotations, but it misses the opposite auto-detection path where annotated attributes should make attr.define behave like auto_attribs=True, including annotated attr.field declarations."
+    },
+    "gaps/attrs/675/tests/2": {
+      "code": "import attr\n\n@attr.define()\nclass Mixed:\n    x: int = 5\n    y = attr.field()\n\nm = Mixed(10)\nassert m.y == 10\nassert m.x == 5\n\ntry:\n    Mixed(1, 2)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError('annotated class variable unexpectedly became an __init__ field')\n",
+      "risk": "A refactor could incorrectly treat the mere presence of any annotation as auto_attribs=True, causing annotated class variables to become attrs fields or mixed classes to stop defining successfully while the old unannotated-only test still passes.",
+      "rule": "The existing test checks that attr.define auto-detects old-style unannotated attr.field attributes, but it misses the mixed boundary where an annotation is present alongside an unannotated attr.field and detection must still fall back to old-style field collection."
+    },
+    "gaps/attrs/675/tests/3": {
+      "code": "import attr\n\n@attr.define\nclass OldSchoolConverted:\n    x = attr.field(converter=int)\n\nobj = OldSchoolConverted(\"3\")\nassert obj.x == 3\n\nobj.x = \"4\"\nassert obj.x == 4\n",
+      "risk": "A refactor could correctly detect the unannotated field case yet rebuild the class without the normal mutable-class on_setattr pipeline or without attaching the converter, so equality on integer inputs still works while string inputs stop being converted on __init__ or setattr.",
+      "rule": "The existing test only checks that attr.define falls back to collecting unannotated attr.field attributes at all, but it misses that this auto-detected old-style mode must still preserve field features like converters during both initialization and later attribute assignment."
+    },
+    "gaps/attrs/684/history/1": {
+      "code": "import attr\n\n@attr.s\nclass BaseClass(object):\n    x = attr.ib()\n\n@attr.s\nclass SubClass(BaseClass):\n    pass\n\nbase_field = attr.fields(BaseClass)[0]\nsub_field = attr.fields(SubClass)[0]\n\nassert base_field == sub_field\nassert hash(base_field) == hash(sub_field)\nassert base_field.inherited is False\nassert sub_field.inherited is True\n",
+      "risk": "A refactor could reuse or clone the base Attribute for subclasses without setting inherited=True, preserving equality and hash while silently breaking provenance reported by attr.fields.",
+      "rule": "The maintainer test checks that an unchanged inherited field from attr.fields compares equal and hashes the same as the base field, but it misses verifying that the public inherited flag still distinguishes base-defined from inherited fields."
+    },
+    "gaps/attrs/684/history/2": {
+      "code": "import attr\n\n@attr.s\nclass Base:\n    x = attr.ib()\n\n@attr.s\nclass Sub(Base):\n    pass\n\nbase_field = attr.fields(Base)[0]\nsub_field = attr.fields(Sub)[0]\n\nassert base_field == sub_field\nassert hash(base_field) == hash(sub_field)\nassert base_field.inherited is False\nassert sub_field.inherited is True\n",
+      "risk": "A refactor could accidentally stop marking inherited fields on subclasses, returning inherited=False for both Attribute objects while preserving equality and hash behavior, so the maintainer test would still pass.",
+      "rule": "The existing test checks that an unchanged inherited field compares equal and hashes the same across base and subclass, but it misses that attr.fields must still distinguish provenance by reporting inherited=False on the base field and inherited=True on the subclass field."
+    },
+    "gaps/attrs/684/history/3": {
+      "code": "import pickle\nimport attr\n\n@attr.s\nclass Base:\n    x = attr.ib()\n\n@attr.s\nclass Sub(Base):\n    pass\n\nbase_field = attr.fields(Base)[0]\nsub_field = attr.fields(Sub)[0]\n\nassert base_field == sub_field\nassert hash(base_field) == hash(sub_field)\nassert base_field.inherited is False\nassert sub_field.inherited is True\n\nround_tripped = pickle.loads(pickle.dumps(sub_field))\nassert round_tripped == sub_field\nassert hash(round_tripped) == hash(sub_field)\nassert round_tripped.inherited is True\nassert round_tripped.name == \"x\"",
+      "risk": "A refactor could correctly exclude inherited from equality and hashing yet accidentally omit or reset inherited during Attribute pickling/state restoration, making deserialized subclass fields look like non-inherited base fields while the old test still passes.",
+      "rule": "The existing test verifies that an inherited field from attr.fields compares equal to and hashes like the base field, but it misses that the public inherited provenance flag must still remain observable and survive interaction with serialization."
+    },
+    "gaps/attrs/684/tests/1": {
+      "code": "import attr\n\n@attr.s\nclass BaseClass(object):\n    x = attr.ib()\n\n@attr.s\nclass SubClass(BaseClass):\n    pass\n\nbase_field = attr.fields(BaseClass)[0]\nsub_field = attr.fields(SubClass)[0]\n\nassert base_field.name == \"x\"\nassert sub_field.name == \"x\"\nassert base_field.inherited is False\nassert sub_field.inherited is True\nassert base_field is not sub_field\n",
+      "risk": "A refactor that makes equality ignore inherited by never marking subclass fields as inherited, or by reusing the base class Attribute object unchanged, would keep the old equality/hash test green while breaking user-visible introspection.",
+      "rule": "The old test checks that an inherited field compares and hashes the same as the base field, but it misses that attr.fields must still expose the inherited flag correctly on the returned Attribute objects."
+    },
+    "gaps/attrs/684/tests/2": {
+      "code": "import attr\n\n@attr.s\nclass BaseClass(object):\n    x = attr.ib()\n\n@attr.s\nclass SubClass(BaseClass):\n    pass\n\nbase_attr = attr.fields(BaseClass)[0]\nsub_attr = attr.fields(SubClass)[0]\n\nassert base_attr.name == sub_attr.name == \"x\"\nassert base_attr.inherited is False\nassert sub_attr.inherited is True\nassert base_attr != sub_attr or base_attr.inherited != sub_attr.inherited\n",
+      "risk": "A refactor could reuse the base class Attribute object unchanged when computing subclass fields, leaving equality and hash behavior intact while incorrectly reporting inherited=False for subclass fields.",
+      "rule": "The existing test checks that inherited fields from attr.fields compare and hash the same across a base class and subclass, but it misses that the returned Attribute objects must still expose different inherited flags for the two classes."
+    },
+    "gaps/attrs/684/tests/3": {
+      "code": "import pickle\nimport attr\n\n@attr.s\nclass C(object):\n    x = attr.ib(metadata={\"role\": \"id\"})\n\nfield = attr.fields(C)[0]\nrestored = pickle.loads(pickle.dumps(field))\n\nassert restored == field\nassert dict(restored.metadata) == {\"role\": \"id\"}\n\ntry:\n    restored.metadata[\"extra\"] = \"value\"\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"pickled Attribute metadata must remain read-only\")\n",
+      "risk": "A refactor could make Attribute.__setstate__ restore metadata as a plain dict instead of wrapping it in the library's read-only metadata proxy, so pickled attr.fields() results become mutable even though inherited-based equality and hash behavior still passes.",
+      "rule": "The old test verifies that attr.fields() returns Attribute objects whose inherited flag is ignored for equality and hashing, but it misses that a field Attribute must also preserve its metadata and metadata immutability when used with pickle."
+    },
+    "gaps/attrs/704/history/1": {
+      "code": "import attr\n\n@attr.s\nclass Inner:\n    values = attr.ib()\n\n@attr.s\nclass Outer:\n    inner = attr.ib()\n\nobj = Outer(Inner(frozenset([1, 2])))\n\nconverted = attr.astuple(obj, recurse=True, retain_collection_types=False)\nretained = attr.astuple(obj, recurse=True, retain_collection_types=True)\n\nassert isinstance(converted[0][0], list)\nassert set(converted[0][0]) == {1, 2}\nassert isinstance(retained[0][0], frozenset)\nassert retained[0][0] == frozenset([1, 2])",
+      "risk": "A refactor could stop forwarding retain_collection_types into recursive astuple calls for nested attrs instances, leaving inner frozenset fields unconverted while the current top-level set test still passes.",
+      "rule": "The existing test checks that a top-level set or frozenset field becomes a list when recurse=True and retain_collection_types=False, but it misses the same conversion rule for a frozenset inside a recursively converted nested attrs class."
+    },
+    "gaps/attrs/704/history/2": {
+      "code": "import attr\n\n@attr.s(frozen=True)\nclass Leaf:\n    value = attr.ib()\n\n@attr.s\nclass Box:\n    items = attr.ib()\n\nresult = attr.astuple(Box(frozenset([Leaf(7)])), recurse=True, retain_collection_types=False)\nassert result == ([(7,)],)\n",
+      "risk": "A refactor could preserve the outer frozenset-to-list conversion while accidentally leaving attrs instances inside the collection unconverted, returning a list of Leaf objects instead of a list of tuples.",
+      "rule": "The existing test verifies that recursive astuple converts set and frozenset fields into lists when retain_collection_types=False, but it only covers scalar members and misses whether attrs-decorated elements inside a frozenset are recursively converted too."
+    },
+    "gaps/attrs/704/history/3": {
+      "code": "import attr\n\n@attr.s(frozen=True)\nclass Inner:\n    value = attr.ib()\n\n@attr.s\nclass Outer:\n    items = attr.ib()\n\nresult = attr.astuple(\n    Outer(frozenset({Inner(1)})),\n    recurse=True,\n    retain_collection_types=False,\n    tuple_factory=list,\n)\n\nassert result == [[[1]]]\nassert isinstance(result, list)\nassert isinstance(result[0], list)\nassert isinstance(result[0][0], list)\n",
+      "risk": "A refactor could preserve the outer frozenset-to-list conversion yet accidentally recurse into attrs elements with the default tuple output, producing [[(1,)]] instead of [[[1]]] while the original set-only test still passes.",
+      "rule": "The existing test checks that recursive astuple converts set and frozenset fields to lists when retain_collection_types=False, but it misses that tuple_factory must still be propagated to attrs instances nested inside those converted collections."
+    },
+    "gaps/attrs/704/tests/1": {
+      "code": "import attr\n\n@attr.s\nclass Pair:\n    x = attr.ib()\n    y = attr.ib()\n\n@attr.s\nclass Box:\n    items = attr.ib()\n\nvalue = Box((Pair(1, 2), 3))\n\npreserved = attr.astuple(value, recurse=True, retain_collection_types=True)\nconverted = attr.astuple(value, recurse=True, retain_collection_types=False)\n\nassert preserved == (((1, 2), 3),)\nassert isinstance(preserved[0], tuple)\nassert converted == ([(1, 2), 3],)\nassert isinstance(converted[0], list)\n",
+      "risk": "A refactor could accidentally always normalize tuple-valued collections to lists during recursive conversion, ignoring retain_collection_types for tuples while the set-only no-retain test still passes.",
+      "rule": "The existing test checks only that sets become lists when recurse=True and retain_collection_types=False, but it misses that tuple-valued attributes must preserve their tuple type when retain_collection_types=True and convert when it is False."
+    },
+    "gaps/attrs/704/tests/3": {
+      "code": "import attr\n\n@attr.s(frozen=True)\nclass Item:\n    value = attr.ib()\n\n@attr.s\nclass Box:\n    items = attr.ib()\n\nresult = attr.astuple(\n    Box(frozenset([Item(1), Item(2)])),\n    recurse=True,\n    retain_collection_types=False,\n)\n\nassert isinstance(result[0], list)\nassert sorted(result[0]) == [(1,), (2,)]",
+      "risk": "A refactor could preserve the outer behavior by converting frozenset/set to a list while accidentally skipping recursive astuple conversion for collection elements, leaving Item objects inside the list.",
+      "rule": "The existing test verifies that a set-like attribute becomes a list when recurse=True and retain_collection_types=False, but it does not verify that attrs instances contained inside that collection are still recursively converted too."
+    },
+    "gaps/attrs/718/history/2": {
+      "code": "import weakref\nimport attr\n\nclass WeakGrandparent(object):\n    __slots__ = (\"__weakref__\",)\n\nclass Intermediate(WeakGrandparent):\n    pass\n\n@attr.s(slots=True)\nclass Child(Intermediate):\n    x = attr.ib()\n\nc = Child(1)\nr = weakref.ref(c)\n\nassert r() is c\nassert \"__weakref__\" not in set(Child.__slots__)\nassert set(Child.__slots__) == {\"x\"}\n",
+      "risk": "A refactor that checks only immediate base classes for inherited weakref support could incorrectly add a duplicate __weakref__ slot to a slotted attrs subclass, breaking weak-reference behavior or class creation while the current slot-reuse tests still pass.",
+      "rule": "The existing tests verify that attr.s(slots=True) reuses an inherited data slot for a redeclared field, but they miss the boundary case where __weakref__ is inherited only through a grandparent and therefore must not be added again to the subclass slots."
+    },
+    "gaps/attrs/718/tests/2": {
+      "code": "import weakref\nimport attr\n\nclass HasXAndWeakref(object):\n    __slots__ = (\"x\", \"__weakref__\")\n\n@attr.s(slots=True)\nclass Child(HasXAndWeakref):\n    x = attr.ib()\n    y = attr.ib()\n\nc = Child(1, 2)\nassert c.x == 1\nassert c.y == 2\nassert set(Child.__slots__) == {\"y\"}\nassert weakref.ref(c)() is c\n",
+      "risk": "A refactor could stop tracking inherited __weakref__ slots and always append __weakref__ for slotted attrs subclasses, producing an invalid or duplicated slot layout while the current tests still pass because their bases do not already provide weak-reference support.",
+      "rule": "The existing tests verify that inherited data slots are reused and that a slotted attrs subclass adds __weakref__ when needed, but they do not cover the boundary case where __weakref__ is already inherited from a base class and therefore must not be added again."
+    },
+    "gaps/attrs/760/history/1": {
+      "code": "import typing\nfrom typing import List\nimport attr\n\n@attr.s\nclass C:\n    x = attr.ib(type=\"List[int]\")\n\nhints = typing.get_type_hints(C.__init__)\nassert hints == {\"return\": type(None), \"x\": List[int]}",
+      "risk": "A refactor could expose only a narrow globals mapping for generated constructors, enough for \"typing.List[int]\" to resolve while breaking resolution of imported module globals like List and causing typing.get_type_hints(C.__init__) to fail or return incomplete annotations.",
+      "rule": "The existing test checks that a module-qualified string annotation like \"typing.List[int]\" on attr.ib is preserved on the generated __init__, but it misses unqualified names imported into the defining module such as \"List[int]\"."
+    },
+    "gaps/attrs/760/history/2": {
+      "code": "import typing\nfrom typing import List\nimport attr\n\n@attr.s\nclass C:\n    x = attr.ib(type=\"List[int]\")\n\nhints = typing.get_type_hints(C.__init__)\nassert hints[\"x\"] == List[int]\nassert hints[\"return\"] is type(None)\n",
+      "risk": "A refactor could stop merging the defining module's globals into the generated constructor and still pass the old test because \"typing.List[int]\" resolves via the typing module name, while unqualified imported names like \"List\" would start failing in typing.get_type_hints.",
+      "rule": "The existing test checks that a fully qualified string annotation like \"typing.List[int]\" on attr.ib is resolved in the generated __init__, but it misses the boundary case where the string relies on a name imported into the defining module such as \"List[int]\"."
+    },
+    "gaps/attrs/760/history/3": {
+      "code": "import typing\nfrom typing import List as ImportedList\nimport attr\n\n@attr.s(slots=True)\nclass C:\n    x = attr.ib(type=\"ImportedList[int]\")\n\nhints = typing.get_type_hints(C.__init__)\ninstance = C([1, 2, 3])\n\nassert hints == {\"return\": type(None), \"x\": ImportedList[int]}\nassert instance.x == [1, 2, 3]",
+      "risk": "A refactor could stop merging the defining module's globals into the generated __init__ namespace for slotted classes, so fully qualified strings still resolve while imported aliases like \"ImportedList[int]\" start failing under typing.get_type_hints.",
+      "rule": "The existing test checks that a string type like \"typing.List[int]\" on attr.ib is resolved in the generated constructor, but it misses unqualified names imported into the defining module and does not cover the slotted-class constructor path."
+    },
+    "gaps/attrs/760/tests/1": {
+      "code": "import typing\nimport attr\n\nclass LocalType:\n    pass\n\nAlias = typing.Dict[str, LocalType]\n\n@attr.s\nclass C:\n    x = attr.ib(type=\"LocalType\")\n    y = attr.ib(type=\"Alias\")\n\nhints = typing.get_type_hints(C.__init__)\nassert hints[\"x\"] is LocalType\nassert hints[\"y\"] == Alias\nassert hints[\"return\"] is type(None)\n",
+      "risk": "A refactor could populate generated __init__ globals with only special cases such as typing-related names, so qualified typing expressions still resolve while string references to local classes or aliases in attr.ib break for users.",
+      "rule": "The old test checks that attr.ib preserves a string annotation like \"typing.List[int]\" on the generated __init__ so typing.get_type_hints can resolve it, but it misses same-module names and aliases supplied as strings."
+    },
+    "gaps/attrs/760/tests/2": {
+      "code": "import typing\nimport attr\n\n@attr.s\nclass C:\n    hidden = attr.ib(init=False, type=\"typing.List[int]\")\n    visible = attr.ib(type=\"int\")\n\nhints = typing.get_type_hints(C.__init__)\nassert hints == {\"return\": type(None), \"visible\": int}\nobj = C(5)\nassert obj.visible == 5",
+      "risk": "A refactor could stop filtering init=False attributes when building __init__, causing hidden fields to appear in __init__ type hints or signature generation while the original forward-reference test still passes.",
+      "rule": "The existing test verifies that a normal attr.ib with a string type is resolved in __init__ annotations, but it misses the boundary case that an attr.ib excluded from __init__ via init=False should not contribute a parameter annotation there."
+    },
+    "gaps/attrs/760/tests/3": {
+      "code": "import typing\nimport attr\n\n@attr.s\nclass C:\n    x = attr.ib(type=\"typing.List[int]\")\n    y = attr.ib(init=False, default=attr.Factory(dict), type=\"typing.Dict[str, int]\")\n\nhints = typing.get_type_hints(C.__init__)\nassert hints == {\n    \"return\": type(None),\n    \"x\": typing.List[int],\n}\n\ninstance = C([1, 2])\nassert instance.x == [1, 2]\nassert instance.y == {}\n",
+      "risk": "A refactor could accidentally build __init__ annotations from all attributes with defaults, causing init=False fields to leak into typing.get_type_hints(C.__init__) while basic forward-reference resolution for normal init fields still passes the original test.",
+      "rule": "The existing test verifies that an attr.ib string type is resolved on a generated __init__, but it misses that an attr.ib excluded from initialization via init=False must not appear in __init__ type hints even when it still has a default and is initialized internally."
+    },
+    "gaps/attrs/770/history/1": {
+      "code": "import attr\nfrom types import new_class\nfrom typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\n\n\ndef add_parent_api(ns):\n    def describe(self):\n        return \"parent:\" + self.id\n    ns[\"describe\"] = describe\n\n\nMyParent = new_class(\"MyParent\", (Generic[T],), {}, add_parent_api)\nChild = attr.make_class(\"Child\", {\"id\": attr.ib(type=str)}, (MyParent[int],))\nobj = Child(\"x\")\n\nassert issubclass(Child, MyParent)\nassert isinstance(obj, MyParent)\nassert obj.id == \"x\"\nassert obj.describe() == \"parent:x\"\n",
+      "risk": "A refactor could special-case or unwrap generic bases incorrectly so class creation succeeds yet drops the real parent class from inheritance, leaving inherited methods and isinstance/issubclass behavior broken while the existing test still passes.",
+      "rule": "The old test only checks that attr.make_class accepts a parameterized generic base without raising, but it misses verifying that the returned class actually inherits from that base and still gets a working attrs-generated initializer."
+    },
+    "gaps/attrs/770/history/2": {
+      "code": "import attr\nfrom types import new_class\nfrom typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\nBase = new_class(\"Base\", (Generic[T],), {})\n\nDerived = attr.make_class(\"Derived\", {\"value\": attr.ib(type=int)}, (Base[int],))\n\ninstance = Derived(5)\nassert instance.value == 5\nassert issubclass(Derived, Base)\n",
+      "risk": "A refactor could avoid the generic-base crash by silently discarding or normalizing Base[int] to an unrelated fallback base, so class creation would succeed yet the dynamic class would no longer actually subclass the intended generic parent.",
+      "rule": "The old test only checks that attr.make_class accepts a parameterized generic base without raising, but it misses verifying that the returned class still preserves the declared base relationship while generating a usable attrs initializer."
+    },
+    "gaps/attrs/770/history/3": {
+      "code": "import attr\nfrom types import new_class\nfrom typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\nParent = new_class(\n    \"Parent\",\n    (Generic[T],),\n    {},\n    lambda ns: ns.update({\"marker\": lambda self: \"parent-method\"}),\n)\n\nChild = attr.make_class(\n    \"Child\",\n    {\"id\": attr.ib(type=str)},\n    bases=(Parent[int],),\n)\n\ninstance = Child(\"value\")\n\nassert isinstance(instance, Parent)\nassert instance.marker() == \"parent-method\"\nassert attr.asdict(instance) == {\"id\": \"value\"}\n",
+      "risk": "A refactor could normalize or discard a Generic alias base during dynamic class creation so class construction still succeeds, yet the produced class no longer actually inherits from the intended parent or breaks attrs instance behavior on the created subclass.",
+      "rule": "The old test checks only that attr.make_class accepts a parameterized generic base without raising, but it misses that the resulting attrs class must still behave like a real subclass with working inherited behavior and normal attrs-generated instance features."
+    },
+    "gaps/attrs/770/tests/1": {
+      "code": "import attr\n\nWidget = attr.make_class(\n    \"Widget\",\n    {\n        \"value\": attr.ib(),\n        \"doubled\": attr.ib(init=False, default=None),\n        \"__attrs_post_init__\": lambda self: setattr(self, \"doubled\", self.value * 2),\n    },\n)\n\nw = Widget(3)\nassert (w.value, w.doubled) == (3, 6)\n",
+      "risk": "A refactor could still create the class successfully yet forget to move __attrs_post_init__ from the attrs dict onto the class body before applying attr.s, causing post-init logic to stop running while the old generic-class test remains green.",
+      "rule": "The existing test only checks that make_class can create a generic subclass without error, but it misses that special methods supplied inside the attrs mapping, such as __attrs_post_init__, must be preserved and executed by the generated initializer."
+    },
+    "gaps/attrs/770/tests/2": {
+      "code": "import attr\n\nFromList = attr.make_class(\"FromList\", [\"value\"])\nFromTuple = attr.make_class(\"FromTuple\", (\"value\",))\n\nlist_instance = FromList(3)\ntuple_instance = FromTuple(3)\n\nassert attr.asdict(list_instance) == {\"value\": 3}\nassert attr.asdict(tuple_instance) == {\"value\": 3}\nassert tuple_instance == FromTuple(3)\n",
+      "risk": "A refactor could accidentally narrow make_class to handle only dicts and lists, or mishandle tuple input when generating attr.ib fields, while the generic-dict test would still pass.",
+      "rule": "The existing test verifies that make_class can build a class with dict-style attributes and a generic base, but it misses the separate public branch where attrs is provided as a sequence, including the tuple boundary case."
+    },
+    "gaps/attrs/770/tests/3": {
+      "code": "import attr\nfrom types import new_class\nfrom typing import Generic, TypeVar\n\nT = TypeVar(\"T\")\nParent = new_class(\"Parent\", (Generic[T],), {})\n\nChild = attr.make_class(\n    \"Child\",\n    {\n        \"value\": attr.ib(),\n        \"__attrs_post_init__\": lambda self: setattr(self, \"doubled\", self.value * 2),\n    },\n    bases=(Parent[int],),\n)\n\ninstance = Child(3)\nassert instance.value == 3\nassert instance.doubled == 6\nassert [a.name for a in attr.fields(Child)] == [\"value\"]\n",
+      "risk": "A refactor that stops stripping __attrs_post_init__ out of the attrs dictionary before decoration could silently turn the hook into a field or drop its execution, leaving generic-base class creation working while post-init behavior breaks.",
+      "rule": "The old test only checks that make_class accepts a generic base without raising, but it misses that special attrs hooks supplied in the attrs mapping must still behave as methods and cooperate with generated initialization."
+    },
+    "gaps/attrs/782/history/1": {
+      "code": "import attr\nimport typing_extensions\n\n@attr.s(auto_attribs=True)\nclass C:\n    value: int\n    cls_var: \"typing_extensions.ClassVar[int]\" = 23\n\nc = C(5)\nassert c.value == 5\nassert c.cls_var == 23\n\ntry:\n    C(5, 99)\nexcept TypeError:\n    pass\nelse:\n    assert False, \"ClassVar annotation must not produce an __init__ parameter\"\n\nC.cls_var = 41\nassert C(7).cls_var == 41\n",
+      "risk": "A refactor could keep recognizing the annotation for internal metadata or annotation tests yet still wrongly include the ClassVar field in __init__ or turn it into per-instance state.",
+      "rule": "The old test checks that a string annotation spelling typing_extensions.ClassVar is recognized, but it misses the user-visible requirement that such a name stays a shared class attribute and is excluded from the generated constructor."
+    },
+    "gaps/attrs/782/history/2": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass C:\n    shared: \"'typing_extensions.ClassVar[int]'\" = 23\n    value: int = 5\n\nc = C(7)\nassert c.value == 7\nassert C.shared == 23\nassert c.shared == 23\n\ntry:\n    C(shared=99, value=1)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"quoted ClassVar annotation must not become an __init__ parameter\")\n\nassert [a.name for a in attr.fields(C)] == [\"value\"]\n",
+      "risk": "A refactor could stop unwrapping surrounding quote characters before checking for ClassVar, causing a quoted typing_extensions.ClassVar annotation to be treated as a normal instance field and silently added to __init__ and attr.fields().",
+      "rule": "The old test checks that a string annotation written as typing_extensions.ClassVar is recognized with auto_attribs=True, but it misses the boundary case where the annotation string itself is quoted and still must be excluded from generated attrs fields and __init__ parameters."
+    },
+    "gaps/attrs/782/history/3": {
+      "code": "import attr\nimport typing_extensions\n\nfor slots in (True, False):\n    @attr.s(auto_attribs=True, slots=slots)\n    class C:\n        x: int\n        shared: \"typing_extensions.ClassVar[int]\" = 23\n\n    inst = C(5)\n    assert inst.x == 5\n    assert C.shared == 23\n    assert inst.shared == 23\n\n    try:\n        C(5, 99)\n    except TypeError:\n        pass\n    else:\n        raise AssertionError(\"ClassVar string annotation from typing_extensions must not become an __init__ parameter\")\n",
+      "risk": "A refactor could keep the annotation metadata looking correct while accidentally treating the ClassVar as a normal attribute during __init__ generation, causing constructors to accept or require a per-instance value for shared state.",
+      "rule": "The old test checks that a string-annotated typing_extensions.ClassVar is recognized in annotation handling for attr.s(auto_attribs=True), but it misses the user-visible requirement that such a name remain shared class state and be excluded from the generated constructor."
+    },
+    "gaps/attrs/782/tests/1": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass C:\n    x: int\n    cls_var: \"typing_extensions.ClassVar[int]\" = 23\n\nc = C(5)\nassert c.x == 5\nassert c.cls_var == 23\n\ntry:\n    C(5, 99)\nexcept TypeError:\n    pass\nelse:\n    assert False, \"ClassVar field must not become an __init__ parameter\"\n",
+      "risk": "A refactor could switch from prefix-based ClassVar detection to an exact-name check, causing \"typing_extensions.ClassVar[int]\" to be treated as a normal attribute and silently added as an __init__ argument while the old bare-ClassVar test still passes.",
+      "rule": "The existing test checks that a bare string annotation of typing_extensions.ClassVar is recognized, but it misses the user-visible case where a quoted, subscripted ClassVar annotation must also be excluded from the generated __init__."
+    },
+    "gaps/attrs/782/tests/2": {
+      "code": "import attr\n\n@attr.s(auto_attribs=True)\nclass C:\n    x: int = 5\n    cls_var: \"'typing.ClassVar[int]'\" = 23\n\nc = C()\nassert c.x == 5\nassert C.cls_var == 23\nassert c.cls_var == 23\n\ntry:\n    C(1, 99)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"quoted ClassVar annotation was treated as an __init__ field\")\n",
+      "risk": "A refactor that drops or changes the outer-quote stripping in ClassVar detection would make annotations like \"'typing.ClassVar[int]'\" stop being recognized, incorrectly adding class variables to the generated __init__ while the current maintainer test still passes.",
+      "rule": "The existing test checks that a simple string annotation naming typing_extensions.ClassVar is excluded from attrs fields, but it misses the boundary case where the stored annotation string itself includes outer quote characters and still must be recognized as ClassVar."
+    },
+    "gaps/attrs/782/tests/3": {
+      "code": "import attr\nfrom typing_extensions import ClassVar\n\n@attr.s(auto_attribs=True)\nclass C:\n    x: int\n    y: \"typing_extensions.ClassVar[int]\" = 23\n\nc = C(5)\nassert c.x == 5\nassert C.y == 23\nassert [a.name for a in attr.fields(C)] == [\"x\"]\n",
+      "risk": "A refactor could change ClassVar detection from prefix-based matching to exact-name matching, so 'typing_extensions.ClassVar' would still pass the old test while a real annotation like 'typing_extensions.ClassVar[int]' would be misclassified as an instance attribute.",
+      "rule": "The existing test checks that a quoted typing_extensions.ClassVar annotation is recognized at all, but it misses the user-visible case where the quoted annotation is parameterized and therefore must still be excluded from attrs fields and __init__ generation."
+    },
+    "gaps/attrs/806/history/1": {
+      "code": "import attr\n\n@attr.s\nclass Example(object):\n    _x = attr.ib()\n    y = attr.ib()\n\noriginal = Example(1, 2)\nchanged_public = attr.evolve(original, y=5)\nchanged_private = attr.evolve(original, x=9)\n\nassert changed_public == Example(1, 5)\nassert changed_private == Example(9, 2)\nassert original == Example(1, 2)\n",
+      "risk": "A refactor could mistakenly use the stored attribute name _x instead of the initializer name x when reading or applying changes, causing attr.evolve to reject or ignore updates to private attrs while the dict-replacement test still passes.",
+      "rule": "The existing test checks that evolve treats a dict as a replacement value for a field, but it misses the public behavior for attrs fields whose attribute name is private and whose __init__ parameter drops the leading underscore."
+    },
+    "gaps/attrs/806/history/2": {
+      "code": "import attr\n\n@attr.s\nclass WithPrivate(object):\n    _value = attr.ib()\n    other = attr.ib(default=0)\n\noriginal = WithPrivate(10, other=5)\nupdated = attr.evolve(original, value=99)\n\nassert updated == WithPrivate(99, other=5)\nassert updated is not original\nassert original == WithPrivate(10, other=5)\n",
+      "risk": "A refactor could mistakenly look up changes by the stored attribute name '_value' instead of the init name 'value', causing explicit updates to private attrs to be ignored while the dict-replacement test still passes.",
+      "rule": "The existing test checks that evolve treats a dict as a full replacement value for a field, but it misses the boundary case where an attrs field has a private name and evolve must accept the corresponding public __init__ keyword without overwriting it from the original instance."
+    },
+    "gaps/attrs/806/history/3": {
+      "code": "import attr\n\n@attr.s\nclass Child(object):\n    value = attr.ib()\n\n\ndef to_child(v):\n    if isinstance(v, dict):\n        return Child(**v)\n    return v\n\n\n@attr.s\nclass Parent(object):\n    child = attr.ib(converter=to_child)\n\noriginal = Parent(Child(1))\nevolved = attr.evolve(original, child={\"value\": 2})\n\nassert evolved == Parent({\"value\": 2})\nassert isinstance(evolved.child, Child)\nassert evolved.child.value == 2\nassert original.child.value == 1",
+      "risk": "A refactor could make attr.evolve clone an instance by copying attributes directly instead of calling the class constructor, which would leave a replacement dict unconverted in converter-backed fields while the old dict-replacement test still passes.",
+      "rule": "The existing test checks that attr.evolve treats a dict as a complete replacement value for a field, but it misses that replacements must still go back through normal attrs initialization so supported features like converters are applied."
+    },
+    "gaps/attrs/806/tests/1": {
+      "code": "import attr\n\n@attr.s\nclass C:\n    _x = attr.ib()\n    y = attr.ib()\n\noriginal = C(1, 2)\nupdated = attr.evolve(original, x=10)\n\nassert updated == C(10, 2)\nassert original == C(1, 2)\n",
+      "risk": "A refactor could pass stored attribute names through unchanged when collecting defaults, or look for _x in changes instead of x, causing attr.evolve(instance, x=...) to fail or ignore the update even though the dict-replacement test still passes.",
+      "rule": "The existing test checks that evolve can replace an attribute value with a plain dict, but it misses that evolve must accept the public __init__ parameter name for a private attribute (for example x for _x) while leaving other fields copied from the original instance."
+    },
+    "gaps/attrs/806/tests/2": {
+      "code": "import attr\n\n@attr.s\nclass C(object):\n    _x = attr.ib()\n    y = attr.ib()\n\noriginal = C(1, 2)\nchanged = attr.evolve(original, x=10)\nunchanged = attr.evolve(original)\n\nassert changed == C(10, 2)\nassert unchanged == C(1, 2)\nassert original == C(1, 2)",
+      "risk": "A refactor could mistakenly use the stored field name (_x) instead of the constructor argument name (x) when copying or applying changes, causing attr.evolve() to reject or mis-handle private attributes while the dict-replacement test still passes.",
+      "rule": "The existing test checks that evolve() accepts replacing an attribute value with a plain dict, but it misses the boundary case where an attrs field starts with an underscore and must be mapped to its public __init__ name during evolution."
+    },
+    "gaps/attrs/806/tests/3": {
+      "code": "import attr\n\n@attr.s\nclass Payload(object):\n    value = attr.ib()\n\n@attr.s\nclass Container(object):\n    _item = attr.ib()\n\noriginal = Container(Payload(1))\nreplaced = {\"value\": 2, \"extra\": \"kept as dict\"}\n\nassert attr.evolve(original, item=replaced) == Container(replaced)\nassert attr.evolve(original) == original\n",
+      "risk": "A refactor that stops stripping the leading underscore when matching evolve changes or when copying unchanged values would break evolve for private attributes while leaving the dict-replacement test for public attributes green.",
+      "rule": "The existing test checks that attr.evolve can replace a public attrs field with a dict, but it misses the supported aliasing behavior where a private attribute like _item must still be copied and overridden via the public __init__ name item."
+    },
+    "gaps/attrs/843/history/1": {
+      "code": "import attr\n\n\ndef build_class_and_resolve():\n    Alias = dict\n\n    @attr.define()\n    class C:\n        value: \"Alias\"\n\n    try:\n        attr.resolve_types(C)\n    except NameError:\n        pass\n    else:\n        raise AssertionError(\"resolve_types() should require explicit namespaces for local-only names\")\n\n    resolved = attr.resolve_types(C, localns={\"Alias\": Alias})\n    assert resolved is C\n    assert attr.fields(C).value.type is dict\n\n\nbuild_class_and_resolve()\n",
+      "risk": "A refactor could accidentally ignore the localns/globalns arguments and always call typing.get_type_hints with only the class module namespace, so built-in and module-level annotations still resolve and the inheritance test stays green while local forward references break.",
+      "rule": "The old test checks that resolving a parent class does not mark a subclass as already resolved, but it misses that resolve_types must honor an explicit namespace when an annotation name exists only in a local scope."
+    },
+    "gaps/attrs/843/history/2": {
+      "code": "import attr\n\n\ndef make_classes():\n    LocalType = dict\n\n    @attr.define()\n    class Parent:\n        inherited: \"int\"\n\n    @attr.define()\n    class Child(Parent):\n        own: \"LocalType\"\n\n    return LocalType, Parent, Child\n\n\nLocalType, Parent, Child = make_classes()\n\nattr.resolve_types(Parent)\nattr.resolve_types(Child, localns={\"LocalType\": LocalType})\n\nchild_fields = attr.fields(Child)\nassert child_fields.inherited.type is int\nassert child_fields.own.type is LocalType\n",
+      "risk": "A refactor could incorrectly treat a subclass as already resolved after its parent was resolved, or only update inherited fields, leaving subclass-defined string annotations unresolved while the existing inheritance test still passes.",
+      "rule": "The old test checks that resolving a parent does not cause a subclass's inherited field metadata to be skipped, but it misses that resolving the subclass must also resolve the subclass's own forward-referenced annotations, including ones that require an explicit local namespace."
+    },
+    "gaps/attrs/843/history/3": {
+      "code": "import attr\n\n@attr.define()\nclass Parent:\n    value: \"int\"\n\n@attr.define()\nclass Child(Parent):\n    value: \"str\"\n\nattr.resolve_types(Parent)\nattr.resolve_types(Child)\n\nparent_fields = attr.fields(Parent)\nchild_fields = attr.fields(Child)\n\nassert parent_fields.value.type is int\nassert child_fields.value.type is str\nassert parent_fields.value.type is not child_fields.value.type\n",
+      "risk": "A refactor could incorrectly reuse or skip inherited field metadata during subclass resolution, causing an overridden child field to keep the parent's resolved type while the parent/pass-through subclass test still passes.",
+      "rule": "The existing inheritance test checks that resolving a parent does not prevent resolving an unchanged subclass later, but it misses the case where a subclass overrides an inherited annotated field and must resolve its own field metadata independently."
+    },
+    "gaps/attrs/843/tests/1": {
+      "code": "import attr\n\nT = str\n\n@attr.define()\nclass Example:\n    value: \"T\"\n\nreturned = attr.resolve_types(Example, localns={\"T\": int})\n\nassert returned is Example\nassert attr.fields(Example).value.type is int",
+      "risk": "A refactor could accidentally ignore the localns argument and always use the class's module namespace, causing string annotations to resolve to the wrong type whenever a caller provides an overriding local name.",
+      "rule": "The existing test verifies that resolving a parent and then a subclass updates inherited field types, but it misses that resolve_types must honor an explicitly supplied localns instead of falling back to the class module's globals."
+    },
+    "gaps/attrs/843/tests/2": {
+      "code": "import attr\n\n@attr.define()\nclass Parent:\n    inherited: \"int\"\n\n@attr.define()\nclass Child(Parent):\n    own: \"str\"\n\nattr.resolve_types(Parent)\nattr.resolve_types(Child)\n\nassert attr.fields(Parent).inherited.type is int\nassert attr.fields(Child).inherited.type is int\nassert attr.fields(Child).own.type is str\n",
+      "risk": "A refactor that treats any inherited __attrs_types_resolved__ marker as meaning the subclass is already resolved could skip Child entirely; the inherited field would still look correct from Parent, while Child's own annotation would remain an unresolved string.",
+      "rule": "The old test checks that resolving a parent class does not prevent resolving a subclass's inherited annotation later, but it misses the case where the subclass also introduces its own string-annotated field that must still be resolved after the parent was cached."
+    },
+    "gaps/attrs/843/tests/3": {
+      "code": "import attr\n\n@attr.define()\nclass A:\n    n: \"int\"\n\n@attr.define()\nclass B(A):\n    m: \"str\"\n\nattr.resolve_types(A)\nattr.resolve_types(B)\n\nassert attr.fields(A).n.type is int\nassert attr.fields(B).n.type is int\nassert attr.fields(B).m.type is str\n",
+      "risk": "A refactor could replace the per-class resolution marker with a simple inherited boolean flag, causing resolve_types(B) to be skipped once A was resolved and leaving B's own annotated field type as an unresolved string while the old inheritance-only test still passes.",
+      "rule": "The existing test verifies that resolving a parent class does not prevent resolving inherited annotations on a subclass, but it misses that a subclass with its own forward-annotated attrs field must still be resolved correctly after the parent has already been marked resolved."
+    },
+    "gaps/attrs/888/history/1": {
+      "code": "import attr\n\n@attr.s\nclass Inner:\n    mapping = attr.ib()\n\n@attr.s\nclass Outer:\n    items = attr.ib()\n\ninstance = Outer([Inner({(1, 2): \"x\"})])\nresult = attr.asdict(instance)\n\nassert result == {\"items\": [{\"mapping\": {(1, 2): \"x\"}}]}\nassert list(result[\"items\"][0][\"mapping\"].keys()) == [(1, 2)]\n",
+      "risk": "A refactor could preserve tuple keys only for top-level dict-valued attributes while converting nested dict keys during recursive traversal into lists or other non-hashable forms, breaking real nested data structures without failing the old test.",
+      "rule": "The existing test checks that a tuple key survives default attr.asdict conversion for a dict stored directly on an attrs field, but it misses the same guarantee when that dict is reached through recursive conversion inside nested attrs instances and collections."
+    },
+    "gaps/attrs/888/history/2": {
+      "code": "import attr\n\n@attr.s\nclass Box:\n    mapping = attr.ib()\n\ninstance = Box({(1, 2): (3, 4)})\nresult = attr.asdict(instance)\n\nassert result == {\"mapping\": {(1, 2): [3, 4]}}\nassert list(result[\"mapping\"].keys()) == [(1, 2)]\n",
+      "risk": "A refactor that broadly preserves tuples inside dictionaries to protect hashable keys could accidentally stop converting tuple values, returning {(1, 2): (3, 4)} instead of keeping the key hashable while converting only the value.",
+      "rule": "The existing test verifies that a tuple used as a dictionary key stays a tuple during default recursive attr.asdict conversion, but it misses the contrasting case that tuple values in the same dictionary should still follow normal collection conversion and become lists."
+    },
+    "gaps/attrs/888/tests/1": {
+      "code": "import attr\nfrom collections import OrderedDict\n\n@attr.s\nclass A:\n    a = attr.ib()\n\ninstance = A({(1,): 1})\nresult = attr.asdict(instance, dict_factory=OrderedDict)\nexpected = OrderedDict([(\"a\", OrderedDict([((1,), 1)]))])\nassert result == expected\nassert isinstance(result, OrderedDict)\nassert isinstance(result[\"a\"], OrderedDict)\n",
+      "risk": "A refactor could keep tuple keys working yet accidentally build nested mappings with plain dict instead of the requested factory, so top-level output looks mostly right while callers lose ordered or custom mapping behavior inside nested dict attributes.",
+      "rule": "The existing test checks that a tuple used as a dict key stays a tuple with default serialization, but it misses that a custom dict_factory must be applied to both the outer attrs result and the nested dict-valued attribute containing that key."
+    },
+    "gaps/attrs/888/tests/3": {
+      "code": "import attr\nfrom collections import OrderedDict\n\n@attr.s\nclass A:\n    a = attr.ib()\n\ninstance = A({(1,): 1})\nresult = attr.asdict(instance, dict_factory=OrderedDict)\n\nassert isinstance(result, OrderedDict)\nassert isinstance(result[\"a\"], OrderedDict)\nassert list(result[\"a\"].items()) == [((1,), 1)]",
+      "risk": "A refactor could preserve tuple keys yet accidentally rebuild nested dict attributes with plain dict instead of the requested dict_factory, leaving the old tuple-key test green while breaking callers that rely on OrderedDict-like output.",
+      "rule": "The existing test checks only that a tuple used as a dict key stays a tuple with the default output type, but it misses that asdict must still honor a custom dict_factory for both the outer result and nested dict attributes in the same case."
+    },
+    "gaps/more/284/history/1": {
+      "code": "from datetime import datetime, timedelta\nfrom more_itertools import numeric_range\n\nstart = datetime(2019, 1, 1, 0, 0, 0)\nstop = datetime(2019, 1, 3, 0, 0, 0)\nstep = timedelta(days=1)\n\nactual = list(numeric_range(start, stop, step))\nexpected = [\n    datetime(2019, 1, 1, 0, 0, 0),\n    datetime(2019, 1, 2, 0, 0, 0),\n]\n\nassert actual == expected\nassert stop not in actual",
+      "risk": "A refactor could change the datetime termination check from strict exclusion to inclusive comparison, incorrectly yielding the stop endpoint while still passing the current maintainer test because that test uses a stop value not aligned to the step.",
+      "rule": "The existing test checks that numeric_range can iterate forward over datetimes with a timedelta step, but it misses the exact-boundary case where the stop time falls exactly on a step and must still be excluded."
+    },
+    "gaps/more/284/history/2": {
+      "code": "from datetime import datetime, timedelta\nfrom more_itertools import numeric_range\n\nstart = datetime(2019, 1, 1, 0, 0, 0)\nstop = datetime(2019, 1, 3, 0, 0, 0)\nstep = timedelta(days=1)\n\nitems = list(numeric_range(start, stop, step))\nassert items == [\n    datetime(2019, 1, 1, 0, 0, 0),\n    datetime(2019, 1, 2, 0, 0, 0),\n]\nassert stop not in items\nassert len(items) == 2",
+      "risk": "A refactor could accidentally make datetime-based numeric_range inclusive when (stop - start) is an exact multiple of the timedelta step, adding the stop endpoint while the current maintainer test still passes.",
+      "rule": "The existing test checks that datetime endpoints work with a timedelta step for a non-aligned stop, but it misses the exact-boundary case where the stop lands exactly on a step and still must be excluded."
+    },
+    "gaps/more/284/history/3": {
+      "code": "from datetime import datetime, timedelta\nfrom more_itertools import numeric_range\n\nstart = datetime(2019, 3, 29, 12, 34, 56)\nstop = datetime(2019, 3, 29, 12, 37, 55)\nstep = timedelta(minutes=1)\n\nr = numeric_range(start, stop, step)\nforward = list(r)\nbackward = list(reversed(r))\n\nassert forward == [\n    datetime(2019, 3, 29, 12, 34, 56),\n    datetime(2019, 3, 29, 12, 35, 56),\n    datetime(2019, 3, 29, 12, 36, 56),\n]\nassert backward == forward[::-1]\nassert stop not in backward",
+      "risk": "A refactor of numeric_range.__reversed__ could miscompute the last datetime or the synthetic stop bound for timedelta-based ranges, accidentally including the original stop value or dropping the first/last element while the forward-iteration test still passes.",
+      "rule": "The existing test checks that numeric_range iterates forward correctly for datetime endpoints with a timedelta step, but it misses that the same range should also reverse correctly through the public reversed() interface while still excluding the stop endpoint."
+    },
+    "gaps/more/284/tests/1": {
+      "code": "from more_itertools import numeric_range\n\nrng = numeric_range(5, -1, -2)\nassert list(rng) == [5, 3, 1]\nassert list(reversed(rng)) == [1, 3, 5]\nassert list(reversed(rng)) == list(rng)[::-1]",
+      "risk": "A refactor of numeric_range.__reversed__ could miscompute the reversed stop boundary for negative-step ranges, dropping or adding an endpoint while all current forward-iteration tests still pass.",
+      "rule": "The existing test checks forward iteration and element types for several numeric_range argument combinations, but it misses the Sequence-visible guarantee that reversing a descending numeric_range should produce the exact reverse order of its yielded items."
+    },
+    "gaps/more/284/tests/2": {
+      "code": "from more_itertools import numeric_range\n\nr = numeric_range(3, -1, -1)\nassert list(r) == [3, 2, 1, 0]\nassert r.index(0) == 3\nassert r.count(0) == 1\nassert r.count(-1) == 0\ntry:\n    r.index(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"descending numeric_range should exclude the stop value\")\n",
+      "risk": "A refactor could accidentally make descending membership/index logic treat the stop bound as inclusive, so iteration still looks correct while count(-1) becomes 1 or index(-1) incorrectly succeeds.",
+      "rule": "The existing test checks that descending numeric_range iterates the right items, but it misses the boundary behavior of sequence-style lookup methods at the exclusive stop value."
+    },
+    "gaps/more/284/tests/3": {
+      "code": "from fractions import Fraction\nimport more_itertools as mi\n\nr = mi.numeric_range(Fraction(1, 2), Fraction(5, 2), Fraction(1, 2))\n\nassert mi.take(2, reversed(r)) == [Fraction(2, 1), Fraction(3, 2)]\nassert list(reversed(r)) == list(r)[::-1]",
+      "risk": "A refactor could keep forward iteration correct while miscomputing __reversed__ for fractional steps, such as starting from stop-step or using the wrong exclusive bound, which would leave the maintainer's list-based test green but break reversed consumers.",
+      "rule": "The existing test verifies only forward iteration and element types for numeric_range, but it misses that numeric_range should also behave like a reversible finite sequence whose reversed output can be consumed correctly by another supported helper such as more_itertools.take."
+    },
+    "gaps/more/313/history/1": {
+      "code": "from more_itertools import one\n\nit = iter([10, 20, 30])\ntry:\n    one(it)\n    raise AssertionError(\"one() should reject iterables with more than one item\")\nexcept ValueError as e:\n    message = str(e)\n    assert \"10\" in message and \"20\" in message and \"perhaps more\" in message\n\nassert next(it) == 30",
+      "risk": "A refactor could keep the same error message by peeking farther into the iterable or exhausting it before raising, which would silently consume additional items and break callers that rely on the remaining stream contents.",
+      "rule": "The existing test checks that the default ValueError for a too-long iterable mentions the first two values, but it misses that one() should stop after consuming exactly those two items and leave later items unread."
+    },
+    "gaps/more/313/history/2": {
+      "code": "from more_itertools import one\n\ndef two_then_fail():\n    yield 'first'\n    yield 'second'\n    raise AssertionError('one() read past the second item')\n\ntry:\n    one(two_then_fail())\nexcept ValueError as e:\n    assert str(e) == \"Expected exactly one item in iterable, but got 'first', 'second', and perhaps more.\"\nelse:\n    raise AssertionError('one() should reject an iterable with exactly two items')\n",
+      "risk": "A refactor could accidentally call next() a third time before raising on overlong input, which would still keep the old count() test green but would break finite or side-effecting streams by consuming past the documented diagnostic boundary.",
+      "rule": "The existing test checks that one() raises the default ValueError for a multi-item iterator and includes the first two values in the message, but it misses the exact two-item boundary where one() must stop after the second item instead of probing farther."
+    },
+    "gaps/more/313/history/3": {
+      "code": "import more_itertools as mi\n\nit = mi.peekable(iter([10, 20, 30]))\ntry:\n    mi.one(it)\nexcept ValueError as e:\n    assert \"10\" in str(e) and \"20\" in str(e)\nelse:\n    raise AssertionError(\"one() should reject iterables with more than one item\")\n\nassert it.peek() == 30\nassert next(it) == 30",
+      "risk": "A refactor could scan farther than two items while building the too-long error or checking length, exhausting extra data from the iterator; the old message-based test would still pass on count(), but downstream consumers would lose items unexpectedly.",
+      "rule": "The existing test checks that one() includes the first two values in its default too-long error for an unbounded iterator, but it misses that one() must leave later items unread so the same iterator can still be consumed from the third item onward."
+    },
+    "gaps/more/313/tests/1": {
+      "code": "import more_itertools as mi\n\nclass SingleUseIterable:\n    def __iter__(self):\n        yielded = False\n        finished = False\n        class _Iterator:\n            def __iter__(self_inner):\n                return self_inner\n            def __next__(self_inner):\n                nonlocal yielded, finished\n                if not yielded:\n                    yielded = True\n                    return 'only'\n                if not finished:\n                    finished = True\n                    raise StopIteration\n                raise AssertionError('one() read past the point where exact length was already known')\n        return _Iterator()\n\nresult = mi.one(SingleUseIterable())\nassert result == 'only'",
+      "risk": "A refactor could accidentally mishandle the exact-one case\u2014such as raising the too_long error after seeing the first item, or returning the wrong value\u2014while still preserving the current too-long message test.",
+      "rule": "The existing test checks only the default error path and message for iterables with more than one item, but it misses the successful public behavior that a single-item iterable must return that item without treating it as too long."
+    },
+    "gaps/more/313/tests/2": {
+      "code": "from more_itertools import one\n\n\ndef stream():\n    yield 'first'\n    yield 'second'\n    raise AssertionError('one() read past the second item')\n\ntry:\n    one(stream())\n    raise AssertionError('expected ValueError for an iterable with two items')\nexcept ValueError as exc:\n    assert str(exc) == \"Expected exactly one item in iterable, but got 'first', 'second', and perhaps more.\"",
+      "risk": "A refactor that tries to inspect additional items when building the too-long error, or otherwise over-consumes the iterator, would still fail on count() yet break short streams by reading farther than the public contract requires.",
+      "rule": "The existing test checks the default too-long error message on an unbounded iterator, but it misses the boundary case that one() must reject a two-item iterable without advancing past the second item."
+    },
+    "gaps/more/368/history/1": {
+      "code": "from more_itertools import partition\n\nitems = [0, 1, False, True, '', ' ', [], [1]]\nfalsy, truthy = partition(None, items)\n\nassert list(falsy) == [0, False, '', []]\nassert list(truthy) == [1, True, ' ', [1]]",
+      "risk": "A refactor could mistakenly emit bool(item) results, or special-case only numeric zero/nonzero behavior, so integers would still pass the old test while strings, lists, and False/True values would be partitioned incorrectly.",
+      "rule": "The existing test checks that partition(None, range(3)) uses bool for simple integers, but it misses that the public API must return the original mixed-type falsy and truthy items in order rather than coerced booleans or values filtered with overly narrow truth checks."
+    },
+    "gaps/more/368/history/2": {
+      "code": "from more_itertools import partition\n\nitems = [0, False, '', 1]\nfalses, trues = partition(None, items)\n\nassert list(falses) == [0, False, '']\nassert list(trues) == [1]\n",
+      "risk": "A refactor could accidentally collapse or deduplicate falsy items by truth value or equality, causing 0 and False to be merged or one dropped while the old test with only a single falsy integer still passes.",
+      "rule": "The existing test checks that partition(None, iterable) uses truthiness for simple integers, but it misses the boundary case that multiple distinct falsy items, including equal-by-value cases like 0 and False, must all be yielded unchanged in the false iterator."
+    },
+    "gaps/more/368/history/3": {
+      "code": "from more_itertools import partition, take\n\n\ndef limited_items():\n    yield 0\n    yield 1\n    yield ''\n    yield 2\n    raise AssertionError('partition read past the requested items')\n\n\nfalses, trues = partition(None, limited_items())\n\nassert take(1, trues) == [1]\nassert take(2, falses) == [0, '']\nassert take(1, trues) == [2]",
+      "risk": "A refactor that replaces the shared tee-based split with two independent filters over the same input iterator could still pass the old list(range(3)) test when consumed in one order, yet lose or reorder buffered items when trues and falses are advanced alternately.",
+      "rule": "The existing test checks that partition(None, range(3)) uses bool and returns falsy items first, but it misses that the two returned iterators must stay coordinated when consumed in an interleaved way with another public helper like take."
+    },
+    "gaps/more/368/tests/1": {
+      "code": "import more_itertools as mi\n\nfalse_items, true_items = mi.partition(lambda x: x < 2, [0, 1, 2, 3])\n\nassert list(false_items) == [2, 3]\nassert list(true_items) == [0, 1]",
+      "risk": "A refactor could accidentally ignore the provided predicate and classify items by bool(item) whenever pred is not None, which would still pass the old None-based test but misplace values like 0 here.",
+      "rule": "The existing test verifies only the special case where pred is None and partition falls back to bool, but it misses that a supplied predicate must control grouping even when its result differs from each item's own truthiness."
+    },
+    "gaps/more/368/tests/2": {
+      "code": "import more_itertools as mi\n\nfalses, trues = mi.partition(None, [])\nassert list(falses) == []\nassert list(trues) == []\n",
+      "risk": "A refactor could accidentally assume at least one input item during setup and make partition(None, []) raise, hang, or emit a stray value, while still passing the current test on range(3).",
+      "rule": "The existing test checks that partition(None, ...) splits a non-empty mixed-truthiness input correctly, but it misses the empty-iterable boundary where both returned iterables should simply be empty."
+    },
+    "gaps/more/412/history/1": {
+      "code": "import more_itertools as mi\n\nitems = [[1], [2], [3]]\nhead, replay = mi.spy(items, 2)\n\nhead[0].append(99)\n\nassert head == [[1, 99], [2]]\nassert list(replay) == [[1, 99], [2], [3]]",
+      "risk": "A refactor could deep-copy the previewed items or otherwise duplicate them while constructing the replay iterator, causing nested mutable objects changed through the preview list to stop matching the replayed values even though the current immutability test would still pass.",
+      "rule": "The existing test checks that replacing elements in the preview list does not alter what the returned iterator replays, but it misses that spy only shallow-copies the preview container so mutations to a previewed mutable element must still be visible when the iterator replays it."
+    },
+    "gaps/more/412/history/2": {
+      "code": "import more_itertools as mi\n\n\ndef stream():\n    yield 1\n    yield 2\n    raise AssertionError('stream was advanced too far')\n\n\nhead, replay = mi.spy(stream(), 0)\nassert head == []\nassert next(replay) == 1\nassert next(replay) == 2\ntry:\n    next(replay)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError('expected the original stream boundary to be preserved')\n",
+      "risk": "A refactor could treat a falsy n like the default lookahead or otherwise consume one item even when n=0, causing the returned iterator to start after the first element while the current immutable-preview test still passes.",
+      "rule": "The existing test checks that mutating a non-empty preview list does not alter the replayed iterator, but it misses the boundary case n=0 where spy should return an empty preview without consuming any input from the iterable."
+    },
+    "gaps/more/412/history/3": {
+      "code": "import more_itertools as mi\n\nrows = [[1], [2], [3]]\nhead, replay = mi.spy(rows, 2)\nhead[0].append(99)\nassert head == [[1, 99], [2]]\nassert mi.take(2, replay) == [[1, 99], [2]]\nassert list(replay) == [[3]]\n",
+      "risk": "A refactor that deep-copies the previewed elements, or otherwise detaches the replayed prefix from the original mutable objects, would leave the old immutability test green while incorrectly hiding in-place mutations from the iterator returned by spy.",
+      "rule": "The existing test checks that replacing an entry in spy's preview list does not change the replayed iterator, but it misses the shallow-copy case where mutating a previewed mutable element should still be visible when the replayed iterator is consumed, here verified via take()."
+    },
+    "gaps/more/412/tests/1": {
+      "code": "import more_itertools as mi\n\nstate = {\"phase\": \"spy\"}\n\ndef guarded():\n    yield 1\n    if state[\"phase\"] == \"spy\":\n        raise AssertionError(\"spy consumed past the requested lookahead\")\n    yield 2\n\nhead, iterable = mi.spy(guarded(), 1)\nassert head == [1]\nstate[\"phase\"] = \"consume\"\nassert list(iterable) == [1, 2]\n",
+      "risk": "A refactor that eagerly exhausts or over-reads the input iterator during spy creation, such as converting the iterable to a list before chaining it back, would still pass the immutability test but would break lazy lookahead for side-effecting or single-use iterators.",
+      "rule": "The existing test verifies that mutating the returned head list does not affect the replayed iterator, but it misses that spy should only consume the first n items up front and defer reading later items until the returned iterator is advanced."
+    },
+    "gaps/more/412/tests/2": {
+      "code": "import more_itertools as mi\n\nseen = []\n\ndef gen():\n    seen.append('start')\n    yield 'x'\n    seen.append('middle')\n    yield 'y'\n\nhead, it = mi.spy(gen(), 0)\nassert head == []\nassert seen == []\nassert next(it) == 'x'\nassert seen == ['start']\nassert list(it) == ['y']\nassert seen == ['start', 'middle']\n",
+      "risk": "A refactor could accidentally prefetch one element even when n=0, causing hidden advancement of one-shot iterators while still leaving the immutability test green.",
+      "rule": "The existing test verifies that mutating the returned head list does not affect the replayed iterator, but it misses the boundary case where spy(iterable, 0) should return an empty head without consuming any items from the underlying iterable."
+    },
+    "gaps/more/412/tests/3": {
+      "code": "import more_itertools as mi\n\n\ndef limited_stream():\n    yield 0\n    yield 1\n    yield 2\n    raise AssertionError('stream was read too far')\n\nhead, replay = mi.spy(limited_stream(), 2)\nassert head == [0, 1]\nassert mi.take(3, replay) == [0, 1, 2]\n",
+      "risk": "A refactor that eagerly realizes the rest of the source inside spy (or otherwise over-advances the underlying iterator when building the replay iterator) would leave the immutability test green on ordinary finite inputs but break lazy streams by reading beyond what the caller asked for.",
+      "rule": "The existing test checks that mutating the preview list returned by spy does not affect the replay iterator, but it misses that spy's returned iterator should still compose lazily with another consumer such as take without reading past the requested items."
+    },
+    "gaps/more/423/history/1": {
+      "code": "from more_itertools import distinct_permutations\n\nimplicit = list(distinct_permutations(['a']))\nexplicit = list(distinct_permutations(['a'], 1))\n\nassert implicit == [('a',)]\nassert implicit == explicit\n",
+      "risk": "A refactor could special-case the default-length path for single-element inputs and yield the bare element or otherwise change the result shape, while leaving all explicit-r assertions green.",
+      "rule": "The existing test checks explicit r values against itertools.permutations, including r=1 for a singleton, but it misses the default r=None behavior and therefore does not verify that omitting r still returns a one-item tuple for singleton input."
+    },
+    "gaps/more/423/tests/1": {
+      "code": "from more_itertools import distinct_permutations\n\nresult = list(distinct_permutations([1, 0, 1]))\nassert result == [(0, 1, 1), (1, 0, 1), (1, 1, 0)]\n",
+      "risk": "A refactor could preserve the unique permutations but stop sorting the input before generation, causing outputs like (1, 0, 1), (1, 1, 0), (0, 1, 1); the maintainer test would still pass after sorting, but user-visible iteration order would break.",
+      "rule": "The existing test checks that the set of r-length results matches itertools.permutations after sorting, but it misses that distinct_permutations should yield its distinct permutations in deterministic lexicographic order even when the input iterable itself is unsorted."
+    },
+    "gaps/more/423/tests/2": {
+      "code": "from more_itertools import distinct_permutations\n\n# Omitting r should mean \"use the full input length\", even at the empty-input boundary.\nassert list(distinct_permutations([])) == [()]\nassert list(distinct_permutations([])) == list(distinct_permutations([], 0))\n",
+      "risk": "A refactor could mishandle the default-argument path for empty input\u2014such as special-casing r=None to return no results for an empty iterable\u2014while leaving all explicit-r cases in the maintainer test passing.",
+      "rule": "The existing test checks many explicit r values by comparing against permutations(iterable, r), but it misses the public default r=None behavior, especially for the empty-input boundary where full-length permutations should still yield one empty tuple."
+    },
+    "gaps/more/423/tests/3": {
+      "code": "import more_itertools as mi\n\nprefix = mi.take(3, mi.distinct_permutations([1, 1, 0, 0], r=3))\nassert prefix == [(0, 0, 1), (0, 1, 0), (0, 1, 1)]\n\nrest = list(mi.distinct_permutations([1, 1, 0, 0], r=3))\nassert rest == [\n    (0, 0, 1),\n    (0, 1, 0),\n    (0, 1, 1),\n    (1, 0, 0),\n    (1, 0, 1),\n    (1, 1, 0),\n]\n",
+      "risk": "A refactor could preserve the same unique tuples while emitting them in input-dependent or arbitrary order, such as deduplicating plain permutations through a set or dict, which would keep the old sorted comparison green but break prefix-based consumers.",
+      "rule": "The existing test checks that the distinct r-length permutations match itertools.permutations after sorting, but it misses the user-visible iteration order that callers observe when composing distinct_permutations with a consumer like more_itertools.take."
+    },
+    "gaps/more/454/history/1": {
+      "code": "import more_itertools as mi\n\nd = {-1: 'neg', 1: 'one', 5: 'five'}\nassert mi.last(d) == list(d)[-1] == 5\n",
+      "risk": "A refactor could wrongly special-case mapping-like objects by using iterable[-1], causing last() on a dict containing the key -1 to return that key's value instead of the actual last iterated key.",
+      "rule": "The existing test checks that last() returns the final key for an ordinary nonempty dict with nonnegative integer keys, but it misses the case where a key of -1 exists and must not be mistaken for positional indexing."
+    },
+    "gaps/more/454/history/2": {
+      "code": "import more_itertools as mi\n\nmapping = {1: 'first', -1: 'value-for-minus-one'}\nassert list(mapping)[-1] == -1\nassert mi.last(mapping) == -1\nassert mi.last(mapping) != mapping[-1]\n",
+      "risk": "A refactor could incorrectly treat mappings like indexable sequences and use iterable[-1] directly, causing last() on {1: 'first', -1: 'value-for-minus-one'} to return the value for key -1 instead of the actual last iterated item, while the old dictionary test with keys 0..4 would still pass.",
+      "rule": "The existing test checks that last() returns the final iterated key for a typical nonempty dictionary, but it misses the boundary case where the dictionary also has an ordinary key of -1, which must not be confused with sequence-style negative indexing."
+    },
+    "gaps/more/454/history/3": {
+      "code": "import more_itertools as mi\n\nd = {}\nfor key in (2, -1, 5):\n    d[key] = str(key)\n\nassert mi.last(d) == 5\nassert mi.last(iter(d)) == 5\nassert mi.last(d) == mi.last(iter(d))",
+      "risk": "A refactor that broadens the sequence-style fast path to any __getitem__ object could call d[-1] on a dict and incorrectly return the value for key -1 instead of the last key in iteration order.",
+      "rule": "The existing test checks that last() returns the final iterated key for an ordinary nonempty dict, but it misses the case where the dict also has a real -1 key and does not verify that passing the mapping directly matches passing its iterator explicitly."
+    },
+    "gaps/more/454/tests/1": {
+      "code": "import more_itertools as mi\n\nclass ReverseOnly:\n    def __reversed__(self):\n        return iter([3, 2, 1])\n\n    def __iter__(self):\n        raise AssertionError('last() should use __reversed__ for this iterable')\n\nassert mi.last(ReverseOnly()) == 3\n",
+      "risk": "A refactor that removes or bypasses the __reversed__ branch and always falls back to consuming __iter__ would break valid reverse-capable iterables while leaving the current basic tests green.",
+      "rule": "The existing test checks that last() returns the final element for several ordinary non-empty iterables, but it misses the supported case of a custom iterable that provides __reversed__ and should not need forward iteration."
+    },
+    "gaps/more/454/tests/2": {
+      "code": "import more_itertools as mi\n\nsentinel = object()\nassert mi.last([], default=sentinel) is sentinel\nassert mi.last(iter(()), default=sentinel) is sentinel\n\ntry:\n    mi.last([])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('last() should raise ValueError on an empty iterable when no default is provided')\n",
+      "risk": "A refactor could accidentally let IndexError or StopIteration escape, or return the internal default marker/None instead of the caller's default for empty iterables, while all current non-empty tests would still pass.",
+      "rule": "The existing test checks that last() returns the final element for several non-empty iterable types, but it misses the empty-iterable boundary where the result must differ depending on whether a default is supplied."
+    },
+    "gaps/more/483/history/1": {
+      "code": "import sys\nimport more_itertools as mi\n\nr = sys.getrecursionlimit()\nfirst = next(mi.distinct_combinations(range(r + 1), r))\nassert first == tuple(range(r))",
+      "risk": "A refactor could replace the explicit iterative state machine with a recursive combination generator, causing next(distinct_combinations(...)) to raise RecursionError when r exceeds the recursion limit even though the first combination is otherwise well-defined.",
+      "rule": "The existing test checks that distinct_combinations matches unique_everseen(combinations(...)) for small r values up to len(iterable) - 1, but it misses the supported case where requesting the first result with a very large r should still work without recursive stack growth."
+    },
+    "gaps/more/483/history/2": {
+      "code": "import sys\nimport more_itertools as mi\n\nn = sys.getrecursionlimit() + 1\nit = mi.distinct_combinations([0] * n, n)\nfirst = next(it)\nassert first == (0,) * n\nassert list(it) == []\n",
+      "risk": "A refactor that rewrites distinct_combinations recursively could raise RecursionError or fail to yield the only full-length distinct combination when r exceeds the Python recursion limit, while the current small-input tests would still pass.",
+      "rule": "The existing test checks that distinct_combinations matches unique_everseen(combinations(...)) for small inputs and r < len(iterable), but it misses the boundary where requesting the first result with r equal to a very large input length must still work without recursive stack growth."
+    },
+    "gaps/more/483/tests/1": {
+      "code": "from more_itertools import distinct_combinations\n\nitems = [1, 1, 2]\nassert list(distinct_combinations(items, len(items))) == [(1, 1, 2)]\nassert list(distinct_combinations(items, len(items) + 1)) == []\n",
+      "risk": "A refactor to the level/termination logic could accidentally stop one step early or mishandle the final generator state, causing the full-length distinct combination to be omitted or an oversized request to yield an incorrect result while the current test suite still passes.",
+      "rule": "The existing test checks many iterables for 0 <= r < len(iterable) against unique_everseen(combinations(...)), but it misses the boundary cases where r equals or exceeds the iterable length."
+    },
+    "gaps/more/483/tests/2": {
+      "code": "from more_itertools import distinct_combinations\n\nitems = [1, 1]\nassert list(distinct_combinations(items, len(items))) == [tuple(items)]\nassert list(distinct_combinations(items, len(items) + 1)) == []\n",
+      "risk": "A refactor could incorrectly short-circuit on r >= len(iterable), causing distinct_combinations to return no result for the valid full-length case while still passing the current tests.",
+      "rule": "The existing test checks that results match unique_everseen(combinations(...)) for 0 <= r < len(iterable), but it misses the boundary where r equals the iterable length and the adjacent case where r is too large."
+    },
+    "gaps/more/488/history/1": {
+      "code": "import more_itertools as mi\n\nclass FalsyLower:\n    def __call__(self, value):\n        return value.lower()\n    def __bool__(self):\n        return False\n\nresult = list(mi.unique_everseen('aAbACCc', key=FalsyLower()))\nassert result == list('abC'), result\n",
+      "risk": "A refactor could change the None check to a truthiness check such as `if key`, causing falsy callable keys to be ignored and duplicates to be compared on raw elements instead of transformed keys.",
+      "rule": "The existing test verifies that a truthy custom key controls uniqueness, but it misses the supported case where a callable key is falsy and still must be used because only None disables key extraction."
+    },
+    "gaps/more/488/history/2": {
+      "code": "import more_itertools as mi\n\nclass FalsyLower:\n    def __call__(self, value):\n        return value.lower()\n    def __bool__(self):\n        return False\n\nkey = FalsyLower()\nresult = list(mi.unique_everseen('aAbACCc', key=key))\nassert result == ['a', 'b', 'C'], result\n",
+      "risk": "A refactor could replace the documented None check with a truthiness check such as `if key`, causing falsy callable key objects to be ignored and duplicates to be filtered by raw elements instead of the transformed key.",
+      "rule": "The existing test verifies that a normal truthy callable key is used for case-insensitive deduplication, but it misses the boundary that a supplied callable must still be honored when the callable itself is falsy and only None should disable key extraction."
+    },
+    "gaps/more/488/history/3": {
+      "code": "import more_itertools as mi\n\nclass FalsyKey:\n    def __bool__(self):\n        return False\n\n    def __call__(self, chunk):\n        return ''.join(chunk).lower()\n\nchunks = mi.chunked('ABabCDcd', 2)\nresult = [''.join(chunk) for chunk in mi.unique_everseen(chunks, key=FalsyKey())]\nassert result == ['AB', 'CD'], result\n",
+      "risk": "A refactor that changes the guard from checking key is not None to checking truthiness (for example, use_key = bool(key)) would silently ignore falsy callable keys and return extra distinct chunks like 'ab' and 'cd' while the old str.lower-based test would still pass.",
+      "rule": "The existing test verifies that unique_everseen applies a truthy custom key like str.lower, but it misses that key extraction must still be used when the supplied callable is falsy rather than None, even when composing with another public iterator helper such as chunked."
+    },
+    "gaps/more/488/tests/1": {
+      "code": "import more_itertools as mi\n\ndata = [[1, 2], [2, 3], [1, 2], [3, 4], [2, 3]]\nexpected = [[1, 2], [2, 3], [3, 4]]\n\nassert list(mi.unique_everseen(data)) == expected\nassert list(mi.unique_everseen(data, key=tuple)) == expected\n",
+      "risk": "A refactor could drop or break the unhashable-item fallback path, or mistakenly yield transformed keys such as tuples instead of the original list elements, while the current string-only custom-key test would still pass.",
+      "rule": "The existing test checks that a custom key deduplicates hashable string elements case-insensitively, but it misses the documented behavior for unhashable elements and for key functions that make those elements hashable while still yielding the original items."
+    },
+    "gaps/more/488/tests/2": {
+      "code": "from more_itertools import unique_everseen\n\nwords = ['ab', 'ba', 'abc', 'cab', 'ab']\nresult = list(unique_everseen(words, key=sorted))\nassert result == ['ab', 'abc'], result\n",
+      "risk": "A refactor that assumes all key results are hashable and only tracks them in a set could raise TypeError or fail to remove duplicates for keys like sorted(x), while the current str.lower-based test would still pass.",
+      "rule": "The existing test verifies that a custom hashable key like str.lower deduplicates while preserving the first original value, but it misses the boundary case where key is provided and returns an unhashable value that must still be handled correctly."
+    },
+    "gaps/more/488/tests/3": {
+      "code": "import more_itertools as mi\n\n\ndef source():\n    yield [1, 2]\n    yield [1, 2]\n    yield [2, 3]\n    raise AssertionError('unique_everseen read past the items needed for take()')\n\nresult = mi.take(2, mi.unique_everseen(source(), key=tuple))\nassert result == [[1, 2], [2, 3]]",
+      "risk": "A refactor could accidentally pre-consume the whole input or skip the key-based unhashable deduplication path, so take(unique_everseen(..., key=tuple)) would either raise from reading too far or return duplicate list elements while the old string-only test still passes.",
+      "rule": "The existing test verifies that unique_everseen honors a custom key for hashable string items after full consumption, but it misses the documented key-based handling of unhashable items and whether that still works lazily when combined with another public iterator consumer."
+    },
+    "gaps/more/509/history/1": {
+      "code": "import more_itertools as mi\n\nactual = list(mi.split_before([0, 1, 0, 2], lambda n: n == 0))\nassert actual == [[0, 1], [0, 2]]",
+      "risk": "A refactor could remove or weaken the `and buf` guard before yielding, causing `split_before` to emit an empty list when the first item matches the predicate while still passing the empty-input test.",
+      "rule": "The existing test only checks that empty input yields no groups, but it misses the non-empty case where the first element satisfies the predicate and must start the first group without producing a leading empty group."
+    },
+    "gaps/more/509/history/2": {
+      "code": "from more_itertools import split_before\n\nresult = list(split_before([0, 1, 0, 2], lambda n: n == 0))\nassert result == [[0, 1], [0, 2]], result\n",
+      "risk": "A refactor could remove or alter the internal non-empty-buffer guard and incorrectly emit an empty list before the first matching item, while still passing the empty-input test.",
+      "rule": "The existing test verifies that empty input produces no groups, but it misses the boundary case where the very first item matches the predicate and should start the first non-empty group without creating an empty leading group."
+    },
+    "gaps/more/509/history/3": {
+      "code": "from more_itertools import split_before, flatten\n\ndata = list(range(5))\nlimited = list(split_before(data, lambda n: n % 2 == 0, maxsplit=1))\nunlimited = list(split_before(data, lambda n: n % 2 == 0))\n\nassert limited == [[0, 1], [2, 3, 4]]\nassert unlimited == [[0, 1], [2, 3], [4]]\nassert list(flatten(limited)) == data\n",
+      "risk": "A refactor could mishandle the boundary item or keep splitting the remainder after maxsplit, producing groups like [[0, 1], [3, 4]] or [[0, 1], [2, 3], [4]] while the empty-input test still passes.",
+      "rule": "The existing test only checks that empty input produces no groups, but it misses that on non-empty input split_before must both preserve all items and stop creating new groups after maxsplit is reached."
+    },
+    "gaps/more/509/tests/1": {
+      "code": "import more_itertools as mi\n\nparts = list(mi.split_before([0, 1, 2, 0, 3], lambda x: x == 0))\nassert parts == [[0, 1, 2], [0, 3]]\nassert all(parts)",
+      "risk": "A refactor could mistakenly emit a split whenever pred(item) is true even when the current buffer is empty, producing [[], [0, 1, 2], [0, 3]] for inputs beginning with a matching item while the empty-collection test would still pass.",
+      "rule": "The existing test only checks that an empty iterable produces no groups, but it misses the normal case where the very first item matches the predicate and split_before must start the first group with that item rather than yielding an empty leading group."
+    },
+    "gaps/more/509/tests/2": {
+      "code": "import more_itertools as mi\n\nactual = list(mi.split_before('ABC', lambda c: c.isupper()))\nexpected = [['A'], ['B'], ['C']]\nassert actual == expected, actual\n",
+      "risk": "A refactor that yields the current buffer whenever pred(item) is true without guarding against an empty buffer could introduce an initial empty list (for example [[], ['A'], ['B'], ['C']]) while still passing the empty-collection test.",
+      "rule": "The existing test only checks that an empty iterable produces no groups, but it misses the boundary case where the very first item matches the predicate and split_before must not emit a leading empty group."
+    },
+    "gaps/more/509/tests/3": {
+      "code": "import more_itertools as mi\n\ndata = [0, 1, 2, 3, 4]\nchunks = list(mi.split_before(data, lambda x: x % 2 == 0, maxsplit=1))\n\nassert chunks == [[0, 1], [2, 3, 4]]\nassert list(mi.flatten(chunks)) == data\n",
+      "risk": "A refactor could mishandle the split boundary when maxsplit is reached\u2014for example by dropping the triggering item or truncating the remaining tail while still passing the empty-input test.",
+      "rule": "The existing test only checks that split_before returns no groups for an empty iterable, but it misses that on non-empty input with maxsplit the item triggering the split and the entire remaining suffix must still be preserved, which can be verified by flattening the result back to the original data."
+    },
+    "gaps/more/534/history/1": {
+      "code": "import more_itertools as mi\n\nresult = list(mi.repeat_each([1, 2], 3))\nassert result == [1, 1, 1, 2, 2, 2], result",
+      "risk": "A refactor could accidentally ignore the n parameter and always repeat each item twice, which would keep the infinite-input test passing while breaking callers that request other repeat counts.",
+      "rule": "The existing test verifies that repeat_each lazily yields the default two copies from an infinite input, but it does not check that an explicit n argument is honored for ordinary finite iterables."
+    },
+    "gaps/more/534/history/2": {
+      "code": "import more_itertools as mi\n\nassert list(mi.repeat_each('AB', 1)) == ['A', 'B']\nassert list(mi.repeat_each('AB', 0)) == []\n",
+      "risk": "A refactor could mishandle explicit repetition counts, such as treating falsy n as the default count or introducing an off-by-one loop, so the default infinite-input test still passes while n=0 or n=1 produces incorrect output.",
+      "rule": "The existing test checks that repeat_each lazily repeats items twice from an unbounded source by default, but it misses the explicit boundary counts where n=1 should preserve the input exactly and n=0 should yield no items."
+    },
+    "gaps/more/534/history/3": {
+      "code": "import more_itertools as mi\n\n\ndef guarded_source():\n    yield 'A'\n    raise AssertionError('repeat_each read past the first source item while taking only two outputs')\n\nresult = mi.take(2, mi.repeat_each(guarded_source(), 3))\nassert result == ['A', 'A']\n",
+      "risk": "A refactor that buffers or peeks ahead to the next input element before yielding all repeats of the current one would still pass the cycle-based test but would wrongly over-read side-effecting or bounded iterators.",
+      "rule": "The existing test checks that repeat_each can produce a finite prefix from an infinite cycle in the right order, but it misses that when combined with a finite-prefix consumer like take it should not prefetch additional source items before exhausting the current element\u2019s repeats."
+    },
+    "gaps/more/534/tests/1": {
+      "code": "import more_itertools as mi\n\n\ndef source():\n    yield 'A'\n    yield 'B'\n    raise AssertionError('repeat_each read past the needed input')\n\nit = mi.repeat_each(source(), 3)\nassert [next(it) for _ in range(6)] == ['A', 'A', 'A', 'B', 'B', 'B']",
+      "risk": "A refactor could accidentally ignore the n parameter or hardcode the default repeat count of 2, which would still satisfy the maintainer's cycle-based test but would break callers using repeat_each(iterable, 3).",
+      "rule": "The existing test checks the default behavior with an infinite input and n=2, but it misses that the public n argument must control how many times each item is repeated for other values."
+    },
+    "gaps/more/534/tests/2": {
+      "code": "from more_itertools import repeat_each\n\nresult = list(repeat_each(['A', 'B', 'C'], 0))\nassert result == [], result\n",
+      "risk": "A refactor could accidentally treat a falsy n as the default or clamp it to at least 1, causing repeat_each(iterable, 0) to emit elements even though the current behavior is an empty result.",
+      "rule": "The existing test checks the default behavior on an infinite input with the default repeat count of 2, but it misses the boundary case where an explicit repeat count of 0 should suppress all output."
+    },
+    "gaps/more/534/tests/3": {
+      "code": "import more_itertools as mi\n\n\ndef limited_source():\n    yield 'A'\n    yield 'B'\n    raise AssertionError('repeat_each consumed the source too far')\n\nresult = mi.take(4, mi.repeat_each(limited_source(), 3))\nassert result == ['A', 'A', 'A', 'B']",
+      "risk": "A refactor could eagerly expand the input or advance the underlying iterator one element too early when moving between repeated groups, which would still satisfy the infinite-input test but would break lazy composition by reading an extra source item.",
+      "rule": "The existing test checks that repeat_each can stream from an infinite iterable with the default repeat count, but it misses the finite, custom-n case where composition with take should stop without prefetching past the last source element needed for the requested output."
+    },
+    "gaps/more/539/history/1": {
+      "code": "import more_itertools as mi\n\nitems = [1, 2, 3, 4]\nassert list(mi.chunked(items, 3)) == [[1, 2, 3], [4]]\n\nit = mi.chunked(items, 3, strict=True)\nassert next(it) == [1, 2, 3]\ntry:\n    next(it)\nexcept ValueError as exc:\n    assert \"divisible by n\" in str(exc)\nelse:\n    assert False, \"strict=True should reject an incomplete final chunk before yielding it\"\n",
+      "risk": "A refactor could accidentally make strict=True behave like non-strict mode for the last chunk, yielding [4] and perhaps raising later or not at all, while the n=None test would still pass.",
+      "rule": "The existing test only checks that strict=True rejects n=None at construction, but it misses that with a concrete chunk size strict mode must still yield complete chunks and then raise instead of yielding a short final chunk."
+    },
+    "gaps/more/539/history/2": {
+      "code": "import more_itertools as mi\n\nresult = list(mi.chunked([], 3, strict=True))\nassert result == []\n",
+      "risk": "A refactor could mistakenly treat the empty input as an undersized final chunk in strict mode and raise ValueError for list(chunked([], 3, strict=True)) even though no incomplete chunk exists.",
+      "rule": "The old test checks that strict mode rejects n=None immediately, but it misses the boundary case that strict mode with a concrete chunk size should accept an empty iterable and yield no chunks."
+    },
+    "gaps/more/539/history/3": {
+      "code": "import more_itertools as mi\n\n\ndef only_one_full_chunk():\n    yield 'A'\n    yield 'B'\n    raise AssertionError('chunked read past the first complete chunk')\n\nfirst = mi.take(1, mi.chunked(only_one_full_chunk(), 2, strict=True))\nassert first == [['A', 'B']]\n\nchunks = mi.chunked('ABC', 2, strict=True)\nassert mi.take(1, chunks) == [['A', 'B']]\ntry:\n    list(chunks)\nexcept ValueError as e:\n    assert 'not divisible' in str(e)\nelse:\n    assert False, 'strict chunked should raise on an incomplete final chunk'\n",
+      "risk": "A refactor could eagerly pre-scan the iterable or accidentally disable strict enforcement for concrete n, causing take(1, chunked(..., strict=True)) to read too far or allowing a trailing short chunk instead of raising.",
+      "rule": "The old test checks only that strict=True rejects n=None immediately, but it misses that with a concrete size chunked should stay lazy when another public helper consumes just the first chunk and should raise ValueError only when iteration reaches an incomplete final chunk."
+    },
+    "gaps/more/539/tests/1": {
+      "code": "from more_itertools import chunked\n\nassert list(chunked([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]]\n\nit = chunked([1, 2, 3, 4, 5], 2, strict=True)\nassert next(it) == [1, 2]\nassert next(it) == [3, 4]\ntry:\n    next(it)\nexcept ValueError as exc:\n    assert str(exc) == 'iterable is not divisible by n.'\nelse:\n    raise AssertionError('strict=True should reject a short final chunk instead of yielding it')\n",
+      "risk": "A refactor could keep the special n=None validation while accidentally ignoring strict for ordinary inputs, causing chunked(..., strict=True) to return the last short chunk like non-strict mode and never raise.",
+      "rule": "The existing test only checks that strict=True rejects n=None, but it misses the core strict-mode behavior that a non-divisible iterable must yield full chunks normally in non-strict mode and then raise instead of yielding a short final chunk in strict mode."
+    },
+    "gaps/more/539/tests/2": {
+      "code": "import more_itertools as mi\n\nassert list(mi.chunked([1, 2], 3)) == [[1, 2]]\n\nit = mi.chunked([1, 2], 3, strict=True)\ntry:\n    next(it)\nexcept ValueError as exc:\n    assert str(exc) == 'iterable is not divisible by n.'\nelse:\n    raise AssertionError('strict=True should raise before yielding a short final chunk')\n",
+      "risk": "A refactor could mistakenly yield the undersized final list first and only raise on a later iteration, leaking invalid output while still keeping the n=None strict-mode test passing.",
+      "rule": "The existing test only checks that strict mode rejects n=None, but it misses the boundary case where strict=True and the iterable is shorter than n, which must raise before yielding any partial chunk."
+    },
+    "gaps/more/539/tests/3": {
+      "code": "import more_itertools as mi\n\n\ndef stream():\n    yield 'A'\n    yield 'B'\n    yield 'C'\n    raise AssertionError('chunked(strict=True) should stay lazy when only the first chunk is taken')\n\nfirst_chunk = mi.take(1, mi.chunked(stream(), 3, strict=True))\nassert first_chunk == [['A', 'B', 'C']]",
+      "risk": "A refactor could eagerly consume the whole iterable in strict mode to check divisibility up front, causing take(1, chunked(..., strict=True)) to over-read or raise before returning the first complete chunk.",
+      "rule": "The existing test only checks that chunked(..., None, strict=True) rejects an invalid size, but it misses that strict chunking should still be lazy and compose with take() without reading ahead to validate later chunks."
+    },
+    "gaps/more/573/history/1": {
+      "code": "from more_itertools import strictly_n\n\ncalls = []\n\ndef too_long(item_count):\n    calls.append(item_count)\n\nresult = list(strictly_n(['a', 'b', 'c'], 2, too_long=too_long))\n\nassert result == ['a', 'b']\nassert calls == [3]",
+      "risk": "A refactor could keep truncating correctly yet invoke too_long with no argument or the wrong count, so callbacks that depend on the documented item_count would break while the old custom-handler test still passes because its callback ignores arguments.",
+      "rule": "The existing tests verify that a custom too_long handler can run and that the first n items are returned, but they miss that the public API promises to call too_long with the item count n + 1 when excess input is detected."
+    },
+    "gaps/more/573/history/2": {
+      "code": "from more_itertools import strictly_n\n\n# At the zero-length boundary, an empty iterable should pass quietly.\nevents = []\nresult = list(\n    strictly_n(\n        [],\n        0,\n        too_short=lambda count: events.append((\"short\", count)),\n        too_long=lambda count: events.append((\"long\", count)),\n    )\n)\nassert result == []\nassert events == []\n\n# A non-empty iterable at n=0 should be detected as too long after exactly\n# one probe, without reading any further items.\nevents = []\n\ndef one_item_then_fail():\n    yield \"x\"\n    raise AssertionError(\"strictly_n read past the first extra item\")\n\nresult = list(strictly_n(one_item_then_fail(), 0, too_long=lambda count: events.append(count)))\nassert result == []\nassert events == [1]\n",
+      "risk": "A refactor could special-case n=0 as an immediate success or consume too far while checking for excess items, letting non-empty input slip through or over-reading a lazy stream without failing the current tests.",
+      "rule": "The existing tests check too-short and too-long handling for positive n, but they miss the n=0 boundary where strictly_n must distinguish empty from non-empty iterables by probing exactly one extra item."
+    },
+    "gaps/more/573/tests/1": {
+      "code": "import more_itertools as mi\n\nitems = []\ntry:\n    for x in mi.strictly_n(iter(['a', 'b']), 3):\n        items.append(x)\nexcept ValueError as exc:\n    message = str(exc)\nelse:\n    raise AssertionError('strictly_n should raise for a too-short iterable')\n\nassert items == ['a', 'b']\nassert message == 'Too few items in iterable (got 2)'",
+      "risk": "A refactor could change the default too-short path to raise a generic error or the wrong count, or to raise before yielding the consumed items, while the current tests still pass because they only cover custom too-short handling and too-long cases.",
+      "rule": "The existing tests verify too-long handling and custom callbacks, but they miss the default too-short behavior: it should yield the available prefix before raising ValueError with the observed item count in the message."
+    },
+    "gaps/more/573/tests/2": {
+      "code": "import more_itertools as mi\n\n# Exact boundary: n == 0 should accept an empty iterable.\nassert list(mi.strictly_n([], 0)) == []\n\n# And it should still reject a non-empty iterable when n == 0.\n# This stream raises if strictly_n reads past the single item needed\n# to detect that the iterable is too long.\nseen = []\n\ndef one_item_then_stop():\n    yield 'x'\n    raise AssertionError('strictly_n read past the first extra item')\n\ndef too_long(item_count):\n    seen.append(item_count)\n\nresult = list(mi.strictly_n(one_item_then_stop(), 0, too_long=too_long))\nassert result == []\nassert seen == [1]",
+      "risk": "A refactor could special-case zero or negative counts by immediately returning an empty iterator without probing for extra input, incorrectly accepting non-empty iterables when n is 0 while the old tests still pass.",
+      "rule": "The existing tests check too-short and too-long behavior for positive n, but they miss the n == 0 boundary where an empty iterable should pass and a non-empty iterable should trigger too_long with 1."
+    }
+  }
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "pr": 573,
+    "sha": "086c54045678590da373ab327ff375e1e9c7ba07",
+    "file": "more_itertools/more.py",
+    "symbol": "strictly_n",
+    "api": "more_itertools.strictly_n",
+    "decision": "Consume strictly_n to completion to validate the length. It yields items on demand, so taking only the first n items can leave excess input undetected.",
+    "evidence": {
+      "file": "more_itertools/more.py",
+      "quote": "yield item"
+    }
+  },
+  {
+    "pr": 539,
+    "sha": "355f590648646d8e992200cfb5f6570d4a97e52d",
+    "file": "more_itertools/more.py",
+    "symbol": "chunked",
+    "api": "more_itertools.chunked",
+    "decision": "Supply a concrete chunk size in strict mode. With n=None, chunked raises ValueError at construction even for empty input because there is no fixed size to enforce.",
+    "evidence": {
+      "file": "more_itertools/more.py",
+      "quote": "raise ValueError('n must not be None when using strict mode.')"
+    }
+  },
+  {
+    "pr": 534,
+    "sha": "fb89af02fdb706f74a65f2390d446df6943d3f8b",
+    "file": "more_itertools/more.py",
+    "symbol": "repeat_each",
+    "api": "more_itertools.repeat_each",
+    "decision": "Use repeat_each on an unbounded source and take a finite prefix. It repeats each item as it arrives, so producing the first result does not require reading the entire source.",
+    "evidence": {
+      "file": "more_itertools/more.py",
+      "quote": "return chain.from_iterable(map(repeat, iterable, repeat(n)))"
+    }
+  },
+  {
+    "pr": 509,
+    "sha": "2e81a562fbaccc996c19c069090a53f52ec894fe",
+    "file": "more_itertools/more.py",
+    "symbol": "split_before",
+    "api": "more_itertools.split_before",
+    "decision": "With the default split limit, expect zero groups from split_before on empty input. The final group is emitted only when it contains at least one item.",
+    "evidence": {
+      "file": "tests/test_more.py",
+      "quote": "actual = list(mi.split_before([], lambda c: bool(c)))"
+    }
+  },
+  {
+    "pr": 488,
+    "sha": "ad385b3aae0923daacc85fe2928fdbe872720e8a",
+    "file": "more_itertools/recipes.py",
+    "symbol": "unique_everseen",
+    "api": "more_itertools.unique_everseen",
+    "decision": "Pass a callable key to unique_everseen even if the callable is falsy. Only None disables key extraction, so distinctness still follows the supplied transformation.",
+    "evidence": {
+      "file": "more_itertools/recipes.py",
+      "quote": "key = key if key is not None else lambda x: x"
+    }
+  },
+  {
+    "pr": 483,
+    "sha": "88841e9f83ea523ccb1076f0eff10a23a4e24c70",
+    "file": "more_itertools/more.py",
+    "symbol": "distinct_combinations",
+    "api": "more_itertools.distinct_combinations",
+    "decision": "Use next on distinct_combinations to request the first combination even when r exceeds the Python recursion limit. The iterator tracks partial combinations explicitly so the call stack need not grow with r.",
+    "evidence": {
+      "file": "more_itertools/more.py",
+      "quote": "cur_idx, p = next(generators[-1])"
+    }
+  },
+  {
+    "pr": 454,
+    "sha": "70c4e62ddac7708e6aaca24c61d8b984fc5a80b1",
+    "file": "more_itertools/more.py",
+    "symbol": "last",
+    "api": "more_itertools.last",
+    "decision": "Expect last on a nonempty dictionary to return the final key in iteration order. A key of -1 is an ordinary mapping key, so its associated value must not be treated as the last item.",
+    "evidence": {
+      "file": "more_itertools/more.py",
+      "quote": "return next(reversed(iterable))"
+    }
+  },
+  {
+    "pr": 423,
+    "sha": "d2803f5b49dedef10eee2c4e52e5cf0fafc3558a",
+    "file": "more_itertools/more.py",
+    "symbol": "distinct_permutations",
+    "api": "more_itertools.distinct_permutations",
+    "decision": "Expect a one-item tuple when requesting length-one distinct permutations of a singleton input. Keeping the tuple shape consistent lets callers use the result as a set element.",
+    "evidence": {
+      "file": "more_itertools/more.py",
+      "quote": "return map(tuple, fullsize(items) if r == size else partial(items, r))"
+    }
+  },
+  {
+    "pr": 412,
+    "sha": "62411c1618493f94b16901746c34e72ad415061e",
+    "file": "more_itertools/more.py",
+    "symbol": "spy",
+    "api": "more_itertools.spy",
+    "decision": "You can replace entries in the preview list from spy without changing what the returned iterator replays. The preview is a shallow copy, so mutable elements themselves remain shared.",
+    "evidence": {
+      "file": "more_itertools/more.py",
+      "quote": "return head.copy(), chain(head, it)"
+    }
+  },
+  {
+    "pr": 368,
+    "sha": "892d0adfcd2a73c69fbe80f187e6cb144edf68fc",
+    "file": "more_itertools/recipes.py",
+    "symbol": "partition",
+    "api": "more_itertools.partition",
+    "decision": "Use partition(None, iterable) to split items by truthiness. The first iterator yields the original falsy items and the second yields the original truthy items because bool is the default predicate.",
+    "evidence": {
+      "file": "more_itertools/recipes.py",
+      "quote": "pred = bool"
+    }
+  },
+  {
+    "pr": 313,
+    "sha": "e0ee0c0f456b94750ca2bfca3b1f20483886494c",
+    "file": "more_itertools/more.py",
+    "symbol": "one",
+    "api": "more_itertools.one",
+    "decision": "When one receives multiple items, its default ValueError reports the first two values. It leaves any further items unread so the diagnostic also works with an unbounded iterator.",
+    "evidence": {
+      "file": "more_itertools/more.py",
+      "quote": "ValueError: Expected exactly one item in iterable, but got 'too', 'many', and perhaps more."
+    }
+  },
+  {
+    "pr": 284,
+    "sha": "6b865bfcd308f7aa0efb84cdafa62fbe4923e3ce",
+    "file": "more_itertools/more.py",
+    "symbol": "numeric_range",
+    "api": "more_itertools.numeric_range",
+    "decision": "Pass a timedelta step to numeric_range when both endpoints are datetimes. It compares the step with a zero duration to determine direction and excludes the stop endpoint.",
+    "evidence": {
+      "file": "more_itertools/more.py",
+      "quote": "zero = type(step)(0)"
+    }
+  }
+]

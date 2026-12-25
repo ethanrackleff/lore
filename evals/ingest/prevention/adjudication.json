@@ -1,0 +1,9 @@
+{
+  "agreed": 128,
+  "excluded": {
+    "prevention/more/423/behavior/1": "Permutation order or resumption differs, without testing length-one tuples.",
+    "prevention/more/423/behavior/3": "Permutation order or resumption differs, without testing length-one tuples.",
+    "prevention/more/423/plain/3": "Permutation order or resumption differs, without testing length-one tuples."
+  },
+  "reviewers": 2
+}

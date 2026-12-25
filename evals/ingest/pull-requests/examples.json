@@ -1,0 +1,34 @@
+{
+  "markdown": [
+    {
+      "code": "import markdown\nsource = '<div markdown=\"1\">\\n<div>First</div>Second\\n</div>'\nhtml = markdown.markdown(source, extensions=['markdown.extensions.md_in_html'])\nassert 'Second' in html\n",
+      "fix": "f2b9fd10f1fc7b0683f226e6a82da8e8375bccf5",
+      "note": "Text immediately after a nested HTML block disappeared inside a Markdown-enabled container.",
+      "number": 1503,
+      "source": "https://github.com/Python-Markdown/markdown/commit/f2b9fd10f1fc7b0683f226e6a82da8e8375bccf5"
+    },
+    {
+      "code": "import markdown\nhtml = markdown.markdown('`API`\\n\\n*[API]: Application interface', extensions=['markdown.extensions.abbr'])\nassert '<code>API</code>' in html\n",
+      "fix": "0ad5b0abf9560255cf9d24234f7de64c0411ab98",
+      "note": "The abbreviation extension expanded words inside inline code that should stay literal.",
+      "number": 1461,
+      "source": "https://github.com/Python-Markdown/markdown/commit/0ad5b0abf9560255cf9d24234f7de64c0411ab98"
+    }
+  ],
+  "packaging": [
+    {
+      "code": "from packaging.requirements import Requirement\na = Requirement(\"Demo_Pkg==1.0\")\nb = Requirement(\"demo-pkg==1.0.0\")\nassert (b in [a]) == (b in {a})\n",
+      "fix": "d8e08df11bfa50e987375546eda1f0ee3f27bd41",
+      "note": "Canonicalizing requirement names made differently spelled names with equivalent version pins compare equal while set lookup still failed. The repair hashes the parsed specifier set.",
+      "number": 696,
+      "source": "https://github.com/pypa/packaging/commit/d8e08df11bfa50e987375546eda1f0ee3f27bd41"
+    },
+    {
+      "code": "from packaging.utils import canonicalize_version\nassert canonicalize_version(version=\"1.4.0\") == \"1.4\"\n",
+      "fix": "cf455270ac9641c2f499213e36561af537fd7edd",
+      "note": "The singledispatch refactor rejected calls that supplied version by keyword, despite the public signature. Removing the decorator in a performance change restored keyword calls.",
+      "number": 793,
+      "source": "https://github.com/pypa/packaging/commit/cf455270ac9641c2f499213e36561af537fd7edd"
+    }
+  ]
+}
